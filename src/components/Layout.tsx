@@ -12,12 +12,12 @@ function FooterWrapper() {
         brand="WEBNEX Creative"
         links={[
           {
-            text: t("nav_services"),
-            href: "/#services"
+            text: t("nav_home"),
+            href: "/"
           },
           {
-            text: t("nav_work"),
-            href: "/#gallery"
+            text: t("nav_services"),
+            href: "/services"
           },
           {
             text: t("nav_pricing"),

@@ -37,9 +37,9 @@ const NavbarMenuPill = ({
 
   const navItems: NavItem[] = [
     { name: t("nav_home"), href: "/" },
+    { name: t("nav_services"), href: "/services" },
+    { name: t("nav_process"), href: "/services#process" },
     { name: t("nav_work"), href: "/#gallery" },
-    { name: t("nav_services"), href: "/#services" },
-    { name: t("nav_process"), href: "/#process" },
     { name: t("nav_pricing"), href: "/pricing" },
     { name: t("nav_contact"), href: "/#contact" },
   ];
