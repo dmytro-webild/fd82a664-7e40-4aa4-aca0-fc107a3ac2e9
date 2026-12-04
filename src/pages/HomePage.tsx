@@ -47,6 +47,7 @@ export default function HomePage() {
       <div id="hero" data-webild-section="HeroShapeSplit" data-webild-section-id="HeroShapeSplit-1" data-section="hero" className="relative z-[45]">
         <HeroShapeSplit
           tag={t("hero_tag")}
+          slogan="Technology made practical. Growth made possible."
           title={t("hero_title")}
           description={t("hero_description")}
           primaryButton={{

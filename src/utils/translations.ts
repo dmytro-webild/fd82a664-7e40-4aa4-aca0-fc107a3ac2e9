@@ -15,7 +15,8 @@ export const translations = {
 
     // Hero
     hero_tag: "01 / WEBNEX",
-    hero_title: "Стратегија и дизајн што градат дигитален авторитет.",
+    hero_slogan: "Technology made practical. Growth made possible.",
+    hero_title: "Technology made practical. Growth made possible.",
     hero_description: "Комбинираме стратегија, технологија и дизајн за да им помогнеме на амбициозните брендови да растат глобално.",
     hero_primary_btn: "Започни проект",
     hero_secondary_btn: "Нашите услуги",
@@ -216,7 +217,8 @@ export const translations = {
 
     // Hero
     hero_tag: "01 / WEBNEX",
-    hero_title: "Strategy and design that build digital authority.",
+    hero_slogan: "Technology made practical. Growth made possible.",
+    hero_title: "Technology made practical. Growth made possible.",
     hero_description: "We combine strategy, technology, and design to help ambitious brands scale globally.",
     hero_primary_btn: "Start a project",
     hero_secondary_btn: "Our services",
