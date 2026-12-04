@@ -8,7 +8,7 @@ import FaqHairlineIndex from "@/components/sections/faq/FaqHairlineIndex";
 import TestimonialPortraitQuote from "@/components/sections/testimonial/TestimonialPortraitQuote";
 import ContactUnderlineForm from "@/components/sections/contact/ContactUnderlineForm";
 import ModelStage from "@/components/kit/ModelStage";
-import WebnexAgencyConsole from "@/components/models/WebnexAgencyConsole";
+import CaterpillarToButterflyModel from "@/components/models/CaterpillarToButterflyModel";
 import LoaderWordmarkHandoff from "@/components/loaders/LoaderWordmarkHandoff";
 import { useLanguage } from "@/context/useLanguage";
 
@@ -18,20 +18,20 @@ export default function HomePage() {
   return (
     <>
       <ModelStage
-        model={<WebnexAgencyConsole />}
+        model={<CaterpillarToButterflyModel />}
         fixed={{
           x: 0.72,
           y: 0.5,
-          scale: 0.68,
+          scale: 0.75,
           sm: {
             y: 0.58,
-            scale: 0.72
+            scale: 0.78
           },
           scroll: {
-            rotate: 360,
-            tilt: 18,
-            scale: 0.12,
-            x: 0.08
+            rotate: 180,
+            tilt: 15,
+            scale: 0.1,
+            x: 0.05
           }
         }}
         dpr={{
