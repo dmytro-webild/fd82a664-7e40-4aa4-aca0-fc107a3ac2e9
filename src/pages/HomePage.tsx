@@ -8,7 +8,7 @@ import FaqHairlineIndex from "@/components/sections/faq/FaqHairlineIndex";
 import TestimonialPortraitQuote from "@/components/sections/testimonial/TestimonialPortraitQuote";
 import ContactUnderlineForm from "@/components/sections/contact/ContactUnderlineForm";
 import ModelStage from "@/components/kit/ModelStage";
-import CaterpillarGrowthModel from "@/components/models/CaterpillarGrowthModel";
+import CaterpillarToButterflyModel from "@/components/models/CaterpillarToButterflyModel";
 import LoaderWordmarkHandoff from "@/components/loaders/LoaderWordmarkHandoff";
 import { useLanguage } from "@/context/useLanguage";
 
@@ -18,14 +18,15 @@ export default function HomePage() {
   return (
     <>
       <ModelStage
-        model={<CaterpillarGrowthModel />}
+        model={<CaterpillarToButterflyModel />}
         fixed={{
           x: 0.72,
           y: 0.5,
-          scale: 0.75,
+          scale: 0.88,
           sm: {
-            y: 0.58,
-            scale: 0.78
+            x: 0.5,
+            y: 0.56,
+            scale: 0.82
           },
           scroll: {
             rotate: 180,
