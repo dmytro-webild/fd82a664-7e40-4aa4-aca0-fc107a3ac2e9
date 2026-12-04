@@ -10,6 +10,7 @@ type Button = { text: string; href: string };
 
 type HeroShapeSplitProps = {
   tag?: string;
+  slogan?: string;
   title?: string;
   description?: string;
   primaryButton?: Button;
@@ -56,8 +57,9 @@ const RollLink = ({ text, href, show, delay }: Button & { show: boolean; delay: 
 
 const HeroShapeSplit = ({
   tag = "00 / Intro",
-  title = "Brands people remember.",
-  description = "Identity, websites and digital products for founders with something to say.",
+  slogan = "Technology made practical. Growth made possible.",
+  title = "Technology made practical. Growth made possible.",
+  description = "We combine strategy, technology, and design to help ambitious brands scale globally.",
   primaryButton = { text: "Start a project", href: "#contact" },
   secondaryButton = { text: "See our work", href: "#gallery" },
   scrollLabel = "Scroll to discover",
@@ -69,7 +71,9 @@ const HeroShapeSplit = ({
   const { ease, slow } = useKitMotion();
   const [go, setGo] = useState(introDelay <= 0);
   const tagChars = Array.from(tag);
-  const words = title.trim().split(/\s+/).filter(Boolean);
+
+  const displaySlogan = slogan || title;
+  const isTargetSlogan = displaySlogan.toLowerCase().includes("practical") || displaySlogan.toLowerCase().includes("possible");
 
   useEffect(() => {
     if (go) return;
@@ -107,28 +111,68 @@ const HeroShapeSplit = ({
               </div>
             </div>
 
-            <h1
-              aria-label={title}
-              className="mt-[1.75rem] text-balance text-[length:calc(var(--text-h1)*0.85)] leading-[1] tracking-[-0.05em] [overflow-wrap:anywhere] lg:mt-[2.5rem]"
+            {/* Slogan Pill / Transformation Indicator */}
+            <motion.div
+              initial={reduce ? false : { opacity: 0, scale: 0.9 }}
+              animate={go ? { opacity: 1, scale: 1 } : undefined}
+              transition={{ duration: slow, ease, delay: 0.15 }}
+              className="mt-4 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-xs font-mono uppercase tracking-widest text-accent"
             >
-              {words.map((word, i) => (
-                <div key={i} aria-hidden="true" className="mr-[0.24em] inline-block overflow-hidden align-top pt-[0.08em] -mt-[0.08em] pb-[0.15em] -mb-[0.15em] last:mr-0">
+              <span className="size-1.5 rounded-full bg-accent animate-pulse" />
+              <span>Transformation & Growth</span>
+            </motion.div>
+
+            {/* Main Prominent Slogan Heading */}
+            {isTargetSlogan ? (
+              <h1
+                aria-label="Technology made practical. Growth made possible."
+                className="mt-4 text-balance text-[length:calc(var(--text-h1)*0.85)] font-extrabold leading-[1.08] tracking-[-0.04em] lg:mt-6"
+              >
+                <div className="overflow-hidden pt-1 pb-1">
                   <motion.div
-                    initial={reduce ? false : { y: "110%" }}
+                    initial={reduce ? false : { y: "115%" }}
                     animate={go ? { y: "0%" } : undefined}
-                    transition={{ duration: slow, ease, delay: 0.3 + i * 0.04 }}
+                    transition={{ duration: slow, ease, delay: 0.28 }}
+                    className="text-foreground"
                   >
-                    {word}
+                    Technology made practical.
                   </motion.div>
                 </div>
-              ))}
-            </h1>
+                <div className="overflow-hidden pt-1 pb-1">
+                  <motion.div
+                    initial={reduce ? false : { y: "115%" }}
+                    animate={go ? { y: "0%" } : undefined}
+                    transition={{ duration: slow, ease, delay: 0.42 }}
+                    className="bg-gradient-to-r from-foreground via-foreground/90 to-accent bg-clip-text text-transparent drop-shadow-[0_0_25px_color-mix(in_srgb,var(--accent)_25%,transparent)]"
+                  >
+                    Growth made possible.
+                  </motion.div>
+                </div>
+              </h1>
+            ) : (
+              <h1
+                aria-label={title}
+                className="mt-[1.75rem] text-balance text-[length:calc(var(--text-h1)*0.85)] leading-[1] tracking-[-0.05em] [overflow-wrap:anywhere] lg:mt-[2.5rem]"
+              >
+                {title.trim().split(/\s+/).filter(Boolean).map((word, i) => (
+                  <div key={i} aria-hidden="true" className="mr-[0.24em] inline-block overflow-hidden align-top pt-[0.08em] -mt-[0.08em] pb-[0.15em] -mb-[0.15em] last:mr-0">
+                    <motion.div
+                      initial={reduce ? false : { y: "110%" }}
+                      animate={go ? { y: "0%" } : undefined}
+                      transition={{ duration: slow, ease, delay: 0.3 + i * 0.04 }}
+                    >
+                      {word}
+                    </motion.div>
+                  </div>
+                ))}
+              </h1>
+            )}
 
             {description && (
               <motion.p
                 initial={reduce ? false : { opacity: 0, y: 16 }}
                 animate={go ? { opacity: 1, y: 0 } : undefined}
-                transition={{ duration: slow, ease, delay: 0.12 }}
+                transition={{ duration: slow, ease, delay: 0.5 }}
                 className="mt-[1.25rem] max-w-[34rem] text-balance text-[length:var(--text-body)] leading-[1.5] tracking-[-0.025em] lg:mt-[1.5rem]"
               >
                 {description}
@@ -137,10 +181,36 @@ const HeroShapeSplit = ({
 
             {(primaryButton || secondaryButton) && (
               <div className="mt-[1.5rem] flex w-full flex-col lg:mt-[2.25rem] lg:flex-row lg:flex-wrap lg:gap-x-[1.5rem] lg:gap-y-[1rem]">
-                {primaryButton && <RollLink {...primaryButton} show={go} delay={0.2} />}
-                {secondaryButton && <RollLink {...secondaryButton} show={go} delay={0.26} />}
+                {primaryButton && <RollLink {...primaryButton} show={go} delay={0.56} />}
+                {secondaryButton && <RollLink {...secondaryButton} show={go} delay={0.62} />}
               </div>
             )}
+
+            {/* Subtle 3D Caterpillar-to-Butterfly Transformation Concept Card */}
+            <motion.div
+              initial={reduce ? false : { opacity: 0, y: 20 }}
+              animate={go ? { opacity: 1, y: 0 } : undefined}
+              transition={{ duration: slow, ease, delay: 0.68 }}
+              className="mt-8 flex flex-col gap-2.5 rounded-[var(--radius-card)] border border-accent/25 bg-background/50 p-4.5 backdrop-blur-md w-full max-w-lg shadow-[0_4px_30px_rgba(0,0,0,0.4)]"
+            >
+              <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                <span className="flex items-center gap-2 text-accent">
+                  <span className="size-2 rounded-full bg-accent animate-ping" />
+                  Butterfly Evolution Concept
+                </span>
+                <span className="text-muted-foreground/80">Scroll-Synced 3D</span>
+              </div>
+              <p className="text-xs text-foreground/85 leading-relaxed font-sans">
+                <strong className="text-foreground">"Technology made practical. Growth made possible."</strong> — Watch our 3D background model transform as you scroll, symbolizing your business evolution.
+              </p>
+              <div className="flex items-center justify-between pt-2 border-t border-border/40 font-mono text-[10px] text-muted-foreground uppercase">
+                <span className="text-accent/90 font-semibold">01. Caterpillar</span>
+                <span>→</span>
+                <span>02. Chrysalis</span>
+                <span>→</span>
+                <span className="text-foreground font-semibold">03. Butterfly</span>
+              </div>
+            </motion.div>
           </div>
 
           {scrollLabel && (
