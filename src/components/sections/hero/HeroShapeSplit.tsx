@@ -204,11 +204,11 @@ const HeroShapeSplit = ({
                 <strong className="text-foreground">"Technology made practical. Growth made possible."</strong> — Watch our 3D background model transform as you scroll, symbolizing your business evolution.
               </p>
               <div className="flex items-center justify-between pt-2 border-t border-border/40 font-mono text-[10px] text-muted-foreground uppercase">
-                <span className="text-accent/90 font-semibold">01. Caterpillar</span>
+                <span className="text-foreground font-semibold">01. Butterfly (Hero)</span>
                 <span>→</span>
                 <span>02. Chrysalis</span>
                 <span>→</span>
-                <span className="text-foreground font-semibold">03. Butterfly</span>
+                <span className="text-accent/90 font-semibold">03. Caterpillar</span>
               </div>
             </motion.div>
           </div>
