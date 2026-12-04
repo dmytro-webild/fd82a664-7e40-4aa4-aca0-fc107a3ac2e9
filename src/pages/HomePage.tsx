@@ -9,8 +9,11 @@ import TestimonialPortraitQuote from "@/components/sections/testimonial/Testimon
 import ContactUnderlineForm from "@/components/sections/contact/ContactUnderlineForm";
 import ModelStage from "@/components/kit/ModelStage";
 import LoaderWordmarkHandoff from "@/components/loaders/LoaderWordmarkHandoff";
+import { useLanguage } from "@/context/useLanguage";
 
 export default function HomePage() {
+  const { t, language } = useLanguage();
+
   return (
     <>
       <ModelStage
@@ -39,54 +42,54 @@ export default function HomePage() {
 
       <div id="hero" data-webild-section="HeroShapeSplit" data-webild-section-id="HeroShapeSplit-1" data-section="hero" className="relative z-[45]">
         <HeroShapeSplit
-          tag="01 / WEBNEX"
-          title="Strategy and design that build digital authority."
-          description="We combine strategy, technology, and design to help ambitious brands scale globally."
+          tag={t("hero_tag")}
+          title={t("hero_title")}
+          description={t("hero_description")}
           primaryButton={{
-            text: "Start a project",
+            text: t("hero_primary_btn"),
             href: "#contact"
           }}
           secondaryButton={{
-            text: "Our services",
+            text: t("hero_secondary_btn"),
             href: "#services"
           }}
-          scrollLabel="Scroll to explore"
+          scrollLabel={t("hero_scroll")}
           introDelay={0}
         />
       </div>
 
       <div id="gallery" data-webild-section="GalleryWordPanels" data-webild-section-id="GalleryWordPanels-1" data-section="gallery" className="relative z-[45]" data-scene>
         <GalleryWordPanels
-          label="Selected Concepts"
-          title="Digital experiences crafted with strategy."
+          label={t("gallery_label")}
+          title={t("gallery_title")}
           items={[
             {
-              title: "Kinetix",
-              category: "Brand Concept",
-              description: "A concept brand system built around dynamic typography, dark aesthetic layouts, and interactive visual hierarchy.",
+              title: t("gallery_item1_title"),
+              category: t("gallery_item1_category"),
+              description: t("gallery_item1_desc"),
               imageSrc: "https://img.b2bpic.net/free-photo/3d-geometric-abstract-twist-background_1048-17491.jpg",
               imageAlt: "3D geometric abstract twist in dark ambient lighting"
             },
             {
-              title: "Aura",
-              category: "Web Platform",
-              description: "Custom web interface concept balancing dark minimalism, clear strategic messaging, and responsive modular components.",
+              title: t("gallery_item2_title"),
+              category: t("gallery_item2_category"),
+              description: t("gallery_item2_desc"),
               imageSrc: "https://img.b2bpic.net/free-photo/modern-comfortable-workplace-home-there-are-computer-laptop-table_613910-13268.jpg",
-              imageAlt: "Modern and comfortable workplace at home, there are computer and laptop on the table."
+              imageAlt: "Modern and comfortable workplace at home"
             },
             {
-              title: "Verve",
-              category: "E-Commerce Concept",
-              description: "High-performance digital store architecture with clean product visual focus and seamless mobile user journey design.",
+              title: t("gallery_item3_title"),
+              category: t("gallery_item3_category"),
+              description: t("gallery_item3_desc"),
               imageSrc: "https://img.b2bpic.net/free-photo/person-home-office-desk-using-green-screen-mockup-laptop_482257-121723.jpg",
-              imageAlt: "Person at home office desk using green screen mockup laptop"
+              imageAlt: "Person at home office desk using mockup laptop"
             },
             {
-              title: "Pulse",
-              category: "Digital Strategy",
-              description: "Full-scale corporate website design direction focused on conversion, performance metrics, and modern technical foundations.",
+              title: t("gallery_item4_title"),
+              category: t("gallery_item4_category"),
+              description: t("gallery_item4_desc"),
               imageSrc: "https://img.b2bpic.net/free-photo/aesthetic-circle-frame-background-gray-futuristic-minimal-style_53876-111073.jpg",
-              imageAlt: "Futuristic circle frame background with clean minimalist aesthetics"
+              imageAlt: "Futuristic circle frame background"
             }
           ]}
         />
@@ -94,48 +97,48 @@ export default function HomePage() {
 
       <div id="services" data-webild-section="ServicesGhostList" data-webild-section-id="ServicesGhostList-1" data-section="services" className="relative z-[45]">
         <ServicesGhostList
-          tag="Our Services"
+          tag={t("services_tag")}
           items={[
             {
-              title: "Brand strategy",
-              description: "Positioning, messaging frameworks, and brand architecture tailored for growth."
+              title: t("services_s1_title"),
+              description: t("services_s1_desc")
             },
             {
-              title: "Web development",
-              description: "High-performance custom sites, business platforms, and scalable e-commerce solutions.",
+              title: t("services_s2_title"),
+              description: t("services_s2_desc"),
               button: {
-                text: "View pricing",
-                href: "#pricing"
+                text: t("services_s2_btn"),
+                href: "/pricing"
               }
             },
             {
-              title: "Search & SEO",
-              description: "Search engine optimization and targeted campaign management for measurable reach."
+              title: t("services_s3_title"),
+              description: t("services_s3_desc")
             },
             {
-              title: "Social & content",
-              description: "Social media management alongside custom static, carousel, and video post creation."
+              title: t("services_s4_title"),
+              description: t("services_s4_desc")
             },
             {
-              title: "Analytics & CRM",
-              description: "Data infrastructure setup, user goal tracking, and CRM workflow optimization."
+              title: t("services_s5_title"),
+              description: t("services_s5_desc")
             }
           ]}
-          description="From brand architecture to high-converting websites, we build digital authority."
+          description={t("services_desc")}
         />
       </div>
 
       <div id="cta" data-webild-section="CtaFloatingScreens" data-webild-section-id="CtaFloatingScreens-1" data-section="cta" className="relative z-[45]">
         <CtaFloatingScreens
-          tag="Portfolio Highlights"
-          title="Selected design concepts"
-          word="CREATIVE"
+          tag={t("cta_tag")}
+          title={t("cta_title")}
+          word={t("cta_word")}
           primaryButton={{
-            text: "Start your project",
+            text: t("cta_primary"),
             href: "#contact"
           }}
           secondaryButton={{
-            text: "Explore services",
+            text: t("cta_secondary"),
             href: "#services"
           }}
           items={[
@@ -165,7 +168,7 @@ export default function HomePage() {
             },
             {
               imageSrc: "https://img.b2bpic.net/free-photo/person-using-laptop-table_23-2147962623.jpg",
-              imageAlt: "Person using laptop at table "
+              imageAlt: "Person using laptop at table"
             }
           ]}
         />
@@ -173,25 +176,25 @@ export default function HomePage() {
 
       <div id="process" data-webild-section="ProcessBentoPanels" data-webild-section-id="ProcessBentoPanels-1" data-section="process" className="relative z-[45]">
         <ProcessBentoPanels
-          tag="04 / OUR METHOD"
-          title="Principles behind our craft."
-          description="How we turn bold strategy into digital results."
+          tag={t("process_tag")}
+          title={t("process_title")}
+          description={t("process_desc")}
           items={[
             {
-              title: "Strategy first",
-              description: "We align creative execution with clear commercial objectives before design starts."
+              title: t("process_p1_title"),
+              description: t("process_p1_desc")
             },
             {
-              title: "Precision design",
-              description: "Every component, layout, and pixel serves a practical purpose for your brand."
+              title: t("process_p2_title"),
+              description: t("process_p2_desc")
             },
             {
-              title: "Clean execution",
-              description: "We build modern digital experiences optimized for performance and rapid growth."
+              title: t("process_p3_title"),
+              description: t("process_p3_desc")
             },
             {
-              title: "Direct partnership",
-              description: "You work directly with the strategists and creators building your product."
+              title: t("process_p4_title"),
+              description: t("process_p4_desc")
             }
           ]}
         />
@@ -199,92 +202,92 @@ export default function HomePage() {
 
       <div id="pricing" data-webild-section="PricingScopeColumns" data-webild-section-id="PricingScopeColumns-1" data-section="pricing" className="relative z-[45]">
         <PricingScopeColumns
-          tag="Pricing Plans"
-          title="Clear tiers for your project"
-          description="Choose a foundation for your digital platform or contact us for a custom quote."
+          tag={t("pricing_home_tag")}
+          title={t("pricing_home_title")}
+          description={t("pricing_home_desc")}
           items={[
             {
-              title: "Start",
-              description: "Essential web presence for new ventures.",
+              title: t("pricing_start_title"),
+              description: t("pricing_start_desc"),
               price: "€400",
-              period: "One-time investment",
+              period: t("pricing_start_period"),
               specs: [
                 {
-                  label: "Scope",
-                  value: "Up to 3 key pages"
+                  label: language === "mk" ? "Опсег" : "Scope",
+                  value: language === "mk" ? "До 3 клучни страници" : "Up to 3 key pages"
                 },
                 {
-                  label: "Design",
-                  value: "Custom modern layout"
+                  label: language === "mk" ? "Дизајн" : "Design",
+                  value: language === "mk" ? "Модерен прилагоден распоред" : "Custom modern layout"
                 },
                 {
-                  label: "Strategy",
-                  value: "Analytics setup included"
+                  label: language === "mk" ? "Стратегија" : "Strategy",
+                  value: language === "mk" ? "Поставување аналитика" : "Analytics setup included"
                 },
                 {
-                  label: "Integrations",
-                  value: "SEO setup included"
+                  label: language === "mk" ? "Интеграции" : "Integrations",
+                  value: language === "mk" ? "Базично SEO подесување" : "SEO setup included"
                 }
               ],
               button: {
-                text: "Select plan",
-                href: "#contact"
+                text: t("pricing_view_full"),
+                href: "/pricing"
               }
             },
             {
-              title: "Business",
-              description: "Complete web platform for growing companies.",
+              title: t("pricing_biz_title"),
+              description: t("pricing_biz_desc"),
               price: "€1,000",
-              period: "One-time investment",
+              period: t("pricing_biz_period"),
               specs: [
                 {
-                  label: "Scope",
-                  value: "Up to 7 key pages"
+                  label: language === "mk" ? "Опсег" : "Scope",
+                  value: language === "mk" ? "До 7 клучни страници" : "Up to 7 key pages"
                 },
                 {
-                  label: "Design",
-                  value: "Advanced custom layout"
+                  label: language === "mk" ? "Дизајн" : "Design",
+                  value: language === "mk" ? "Напреден прилагоден распоред" : "Advanced custom layout"
                 },
                 {
-                  label: "Strategy",
-                  value: "Content strategy included"
+                  label: language === "mk" ? "Стратегија" : "Strategy",
+                  value: language === "mk" ? "Стратегија за содржина" : "Content strategy included"
                 },
                 {
-                  label: "Integrations",
-                  value: "CRM and Google profile setup"
+                  label: language === "mk" ? "Интеграции" : "Integrations",
+                  value: language === "mk" ? "CRM и Google профил" : "CRM and Google profile setup"
                 }
               ],
               button: {
-                text: "Select plan",
-                href: "#contact"
+                text: t("pricing_view_full"),
+                href: "/pricing"
               }
             },
             {
-              title: "Signature",
-              description: "Premium experience with custom motion and features.",
-              price: "€1,500",
-              period: "One-time investment",
+              title: t("pricing_sig_title"),
+              description: t("pricing_sig_desc"),
+              price: "€1,500+",
+              period: t("pricing_sig_period"),
               specs: [
                 {
-                  label: "Scope",
-                  value: "Custom site architecture"
+                  label: language === "mk" ? "Опсег" : "Scope",
+                  value: language === "mk" ? "Прилагодена архитектура" : "Custom site architecture"
                 },
                 {
-                  label: "Design",
-                  value: "Signature art direction"
+                  label: language === "mk" ? "Дизајн" : "Design",
+                  value: language === "mk" ? "Премиум уметничка насока" : "Signature art direction"
                 },
                 {
-                  label: "Strategy",
-                  value: "Full brand alignment"
+                  label: language === "mk" ? "Стратегија" : "Strategy",
+                  value: language === "mk" ? "Усогласување на цел бренд" : "Full brand alignment"
                 },
                 {
-                  label: "Integrations",
-                  value: "Complete technical setup"
+                  label: language === "mk" ? "Интеграции" : "Integrations",
+                  value: language === "mk" ? "Комплетно техничко подесување" : "Complete technical setup"
                 }
               ],
               button: {
-                text: "Select plan",
-                href: "#contact"
+                text: t("pricing_view_full"),
+                href: "/pricing"
               }
             }
           ]}
@@ -293,32 +296,32 @@ export default function HomePage() {
 
       <div id="faq" data-webild-section="FaqHairlineIndex" data-webild-section-id="FaqHairlineIndex-1" data-section="faq" className="relative z-[45]">
         <FaqHairlineIndex
-          tag="06 / QUESTIONS"
-          title="Before we begin"
+          tag={t("faq_tag")}
+          title={t("faq_title")}
           items={[
             {
-              title: "What is the project timeline?",
-              description: "Timelines depend on project scope. Web builds range from 2 weeks for Start builds to 6 weeks for custom Signature platforms."
+              title: t("faq_q1"),
+              description: t("faq_a1")
             },
             {
-              title: "Do you offer monthly retainers?",
-              description: "Yes. We manage monthly SEO from €150, analytics from €75, social media from €500, and website maintenance from €30."
+              title: t("faq_q2"),
+              description: t("faq_a2")
             },
             {
-              title: "Are your design projects customized?",
-              description: "We do not use templates. Every visual system, website layout, and campaign structure is designed from scratch for your brand."
+              title: t("faq_q3"),
+              description: t("faq_a3")
             },
             {
-              title: "What is the Complete Digital Package?",
-              description: "It provides 40% off combined eligible services. It excludes hosting, domains, software licences, and advertising budgets."
+              title: t("faq_q4"),
+              description: t("faq_a4")
             },
             {
-              title: "How do project revisions work?",
-              description: "We align on creative direction early through strategy before moving into development to keep project timelines on schedule."
+              title: t("faq_q5"),
+              description: t("faq_a5")
             },
             {
-              title: "Do you provide video reel filming?",
-              description: "No. Reels are built using client-provided footage. Basic Reels are €35 and advanced Reels are €50."
+              title: t("faq_q6"),
+              description: t("faq_a6")
             }
           ]}
         />
@@ -326,29 +329,29 @@ export default function HomePage() {
 
       <div id="testimonial" data-webild-section="TestimonialPortraitQuote" data-webild-section-id="TestimonialPortraitQuote-1" data-section="testimonial" className="relative z-[45]">
         <TestimonialPortraitQuote
-          label="Client Feedback"
-          title="Feedback from partners"
+          label={t("test_tag")}
+          title={t("test_title")}
           items={[
             {
-              quote: "WEBNEX built our custom business website for €1,000 with crisp branding and smooth performance. Their strategic approach doubled our online project inquiries within weeks.",
-              name: "Holly Webb",
-              role: "Marketing Lead, Kinetix",
+              quote: t("test_q1"),
+              name: t("test_name1"),
+              role: t("test_role1"),
               imageSrc: "https://img.b2bpic.net/free-photo/attractive-blond-business-woman-white-shirt-eyeglasses-crossed-arms-grey-background_613910-13618.jpg",
-              imageAlt: "Attractive blond business woman in a white shirt, eyeglasses and crossed arms over grey background."
+              imageAlt: "Business woman"
             },
             {
-              quote: "The brand strategy and custom web design transformed our market position. WEBNEX delivered exact visual identity guidelines and responsive digital assets on time.",
-              name: "Caleb Graham",
-              role: "Founder, Verve Studio",
+              quote: t("test_q2"),
+              name: t("test_name2"),
+              role: t("test_role2"),
               imageSrc: "https://img.b2bpic.net/free-photo/closeup-confident-businessman-turn-face-camera-smiling-selfassured-standing-white-backgro_1258-111972.jpg",
-              imageAlt: "Closeup of confident businessman turn face at camera smiling selfassured standing over white backgro"
+              imageAlt: "Confident businessman"
             },
             {
-              quote: "Their technical expertise in Skopje made launching our signature platform effortless. The social media campaign structure and analytics setup gave us clear growth metrics.",
-              name: "Imogen Patel",
-              role: "Operations Lead, Nordic Craft",
+              quote: t("test_q3"),
+              name: t("test_name3"),
+              role: t("test_role3"),
               imageSrc: "https://img.b2bpic.net/free-photo/shy-girl-grey-outfit-smiling-brown-background-attractive-short-haired-woman-oversize-jacket-laughing-isolated_197531-18579.jpg",
-              imageAlt: "Shy girl in grey outfit smiling on brown background. Attractive short-haired woman in oversize jacket laughing on isolated"
+              imageAlt: "Operations lead"
             }
           ]}
         />
@@ -356,56 +359,56 @@ export default function HomePage() {
 
       <div id="contact" data-webild-section="ContactUnderlineForm" data-webild-section-id="ContactUnderlineForm-1" data-section="contact" className="relative z-[45]">
         <ContactUnderlineForm
-          title="Tell us about your goals"
+          title={t("contact_title")}
           fields={[
             {
               name: "fullName",
-              label: "Full name",
+              label: t("contact_name_label"),
               type: "text",
-              placeholder: "Your full name",
+              placeholder: t("contact_name_ph"),
               required: true
             },
             {
               name: "email",
-              label: "Email address",
+              label: t("contact_email_label"),
               type: "email",
-              placeholder: "hello@webnex.mk",
+              placeholder: t("contact_email_ph"),
               required: true
             },
             {
               name: "company",
-              label: "Company name",
-              placeholder: "Your company name",
+              label: t("contact_company_label"),
+              placeholder: t("contact_company_ph"),
               required: true
             },
             {
               name: "industry",
-              label: "Industry",
-              placeholder: "e.g. Retail, Tech",
+              label: t("contact_industry_label"),
+              placeholder: t("contact_industry_ph"),
               required: false
             },
             {
               name: "message",
-              label: "Project details",
+              label: t("contact_msg_label"),
               type: "textarea",
-              placeholder: "Describe your scope and goals",
+              placeholder: t("contact_msg_ph"),
               required: true
             }
           ]}
-          servicesLabel="Select service"
+          servicesLabel={t("contact_service_label")}
           services={[
-            "Brand Strategy",
-            "Websites",
-            "Social Media",
-            "SEO Services",
-            "Digital Package"
+            t("services_s1_title"),
+            t("services_s2_title"),
+            t("services_s4_title"),
+            t("services_s3_title"),
+            t("allinone_title")
           ]}
           button={{
-            text: "Send inquiry"
+            text: t("contact_submit_btn")
           }}
-          successText="Inquiry sent successfully."
-          sendingText="Sending inquiry..."
-          errorText="Error sending inquiry."
+          successText={t("contact_success")}
+          sendingText={t("contact_sending")}
+          errorText={t("contact_error")}
         />
       </div>
     </>

@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
 import useMenuDialog from "@/components/kit/useMenuDialog";
+import { useLanguage } from "@/context/useLanguage";
 
 type NavItem = { name: string; href: string };
 
@@ -19,20 +20,12 @@ type NavbarMenuPillProps = {
 const EXPO_OUT = [0.19, 1, 0.22, 1] as const;
 
 const NavbarMenuPill = ({
-  brand = "Ostra",
+  brand = "WEBNEX",
   logoSrc,
   mark,
-  navItems = [
-    { name: "Studio", href: "#about" },
-    { name: "Work", href: "#gallery" },
-    { name: "Services", href: "#services" },
-    { name: "Pricing", href: "#pricing" },
-    { name: "Contact", href: "#contact" },
-  ],
-  contact = { text: "hello@ostra.studio", href: "mailto:hello@ostra.studio" },
-  menuText = "Menu",
-  closeText = "Close",
+  contact = { text: "hello@webnex.mk", href: "mailto:hello@webnex.mk" },
 }: NavbarMenuPillProps) => {
+  const { language, setLanguage, t } = useLanguage();
   const reduce = useReducedMotion();
   const [open, setOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -40,6 +33,18 @@ const NavbarMenuPill = ({
   const y = useMotionValue("0%");
   const { scrollY } = useScroll();
   useMenuDialog(open, panelRef, () => setOpen(false));
+
+  const navItems: NavItem[] = [
+    { name: t("nav_home"), href: "/" },
+    { name: t("nav_work"), href: "/#gallery" },
+    { name: t("nav_services"), href: "/#services" },
+    { name: t("nav_process"), href: "/#process" },
+    { name: t("nav_pricing"), href: "/pricing" },
+    { name: t("nav_contact"), href: "/#contact" },
+  ];
+
+  const menuText = t("nav_menu");
+  const closeText = t("nav_close");
 
   useMotionValueEvent(scrollY, "change", (v) => {
     const prev = scrollY.getPrevious() ?? 0;
@@ -52,11 +57,11 @@ const NavbarMenuPill = ({
   return (
     <>
       <motion.nav
-        aria-label="Main"
+        aria-label="Main navigation"
         style={{ y: open ? "0%" : y }}
         className={`fixed inset-x-0 top-0 flex items-center justify-between py-[1.25rem] pl-[0.75rem] pr-[1.25rem] text-foreground lg:pl-[1.5rem] ${open ? "z-[56]" : "z-50"}`}
       >
-        <a href="#" className="flex min-w-0 items-center gap-[0.375rem]">
+        <a href="/" className="flex min-w-0 items-center gap-[0.375rem]">
           {logoSrc ? (
             <img src={logoSrc} alt="" loading="eager" decoding="async" className="size-[1.125rem] object-contain" />
           ) : (
@@ -68,27 +73,59 @@ const NavbarMenuPill = ({
             </svg>
           )}
           <div className="flex items-start">
-            <p className="truncate text-[length:var(--text-body)] leading-[1.5] tracking-[-0.025em]">{brand}</p>
+            <p className="truncate text-[length:var(--text-body)] leading-[1.5] tracking-[-0.025em] font-semibold">{brand}</p>
             {mark && <p className="text-[length:var(--text-label)] leading-none text-accent">{mark}</p>}
           </div>
         </a>
 
-        <button
-          type="button"
-          aria-expanded={open}
-          aria-label={open ? closeText : menuText}
-          onClick={() => setOpen((value) => !value)}
-          className="flex h-[2.75rem] shrink-0 items-center justify-center gap-[0.5625rem] rounded-full border border-foreground px-[1.0625rem] transition-colors duration-300 hover:bg-foreground hover:text-background"
-        >
-          <div aria-hidden="true" className="grid font-mono text-[length:var(--text-label)] uppercase leading-none">
-            <p className={`col-start-1 row-start-1 transition-opacity duration-300 ${open ? "opacity-0" : "opacity-100"}`}>{menuText}</p>
-            <p className={`col-start-1 row-start-1 transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0"}`}>{closeText}</p>
+        <div className="flex items-center gap-2">
+          {/* Minimal MK/EN Language Switcher Pill */}
+          <div className="flex items-center rounded-full border border-foreground/30 bg-background/80 p-0.5 backdrop-blur-md font-mono text-[length:var(--text-label)]">
+            <button
+              type="button"
+              onClick={() => setLanguage("mk")}
+              aria-label="Смени на Македонски"
+              aria-pressed={language === "mk"}
+              className={`px-2.5 py-1 rounded-full text-xs transition-all duration-200 ${
+                language === "mk"
+                  ? "bg-foreground text-background font-bold shadow-sm"
+                  : "text-foreground/70 hover:text-foreground"
+              }`}
+            >
+              MK
+            </button>
+            <button
+              type="button"
+              onClick={() => setLanguage("en")}
+              aria-label="Switch to English"
+              aria-pressed={language === "en"}
+              className={`px-2.5 py-1 rounded-full text-xs transition-all duration-200 ${
+                language === "en"
+                  ? "bg-foreground text-background font-bold shadow-sm"
+                  : "text-foreground/70 hover:text-foreground"
+              }`}
+            >
+              EN
+            </button>
           </div>
-          <div aria-hidden="true" className="relative h-[0.5rem] w-[1.125rem]">
-            <div className={`absolute left-0 h-px w-full bg-current transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] ${open ? "top-1/2 rotate-45" : "top-0"}`} />
-            <div className={`absolute left-0 h-px w-full bg-current transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] ${open ? "top-1/2 -rotate-45" : "bottom-0"}`} />
-          </div>
-        </button>
+
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-label={open ? closeText : menuText}
+            onClick={() => setOpen((value) => !value)}
+            className="flex h-[2.75rem] shrink-0 items-center justify-center gap-[0.5625rem] rounded-full border border-foreground px-[1.0625rem] transition-colors duration-300 hover:bg-foreground hover:text-background"
+          >
+            <div aria-hidden="true" className="grid font-mono text-[length:var(--text-label)] uppercase leading-none">
+              <p className={`col-start-1 row-start-1 transition-opacity duration-300 ${open ? "opacity-0" : "opacity-100"}`}>{menuText}</p>
+              <p className={`col-start-1 row-start-1 transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0"}`}>{closeText}</p>
+            </div>
+            <div aria-hidden="true" className="relative h-[0.5rem] w-[1.125rem]">
+              <div className={`absolute left-0 h-px w-full bg-current transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] ${open ? "top-1/2 rotate-45" : "top-0"}`} />
+              <div className={`absolute left-0 h-px w-full bg-current transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] ${open ? "top-1/2 -rotate-45" : "bottom-0"}`} />
+            </div>
+          </button>
+        </div>
       </motion.nav>
 
       <AnimatePresence>
@@ -129,7 +166,7 @@ const NavbarMenuPill = ({
                 initial={reduce ? false : { opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, ease: EXPO_OUT, delay: 0.4 }}
-                className="mx-auto mt-auto flex w-[var(--container)] justify-between gap-[1rem] pt-[2rem] font-mono text-[length:var(--text-label)] uppercase"
+                className="mx-auto mt-auto flex w-[var(--container)] justify-between items-center gap-[1rem] pt-[2rem] font-mono text-[length:var(--text-label)] uppercase"
               >
                 <a href={contact.href} className="btn-link normal-case">
                   {contact.text}
