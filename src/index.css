@@ -10,11 +10,11 @@
 
 /* webild:theme-ai */
 :root {
-  --primary-cta: #fefefe;
-  --primary-cta-text: #000000;
+  --primary-cta: #FF3131;
+  --primary-cta-text: #ffffff;
   --secondary-cta: #141414;
   --secondary-cta-text: #fefefe;
-  --background-accent: #e5e5e5;
+  --background-accent: #FF3131;
 
   --background: #000000;
   --foreground: #fefefe;
@@ -29,20 +29,20 @@
   --muted: #141414;
   --muted-foreground: #9a9a9a;
   --accent: var(--background-accent);
-  --accent-foreground: #000000;
+  --accent-foreground: #ffffff;
   --deep: #000000;
   --deep-foreground: #fefefe;
   --destructive: #e5484d;
   --destructive-foreground: #161616;
   --border: #1e1e1e;
   --input: #333333;
-  --ring: var(--primary-cta);
+  --ring: #FF3131;
   --tint-1: #737373;
   --tint-2: #505050;
   --tint-3: #2e2e2e;
-  --glow: var(--accent);
+  --glow: #FF3131;
   --glass: var(--background);
-  --accent-glass: color-mix(in srgb, var(--accent) 70%, transparent);
+  --accent-glass: color-mix(in srgb, var(--accent) 25%, transparent);
   --model-tone: dark;
 
   --font-heading: "Space Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -350,11 +350,12 @@
   .kit-ground::before {
     content: "";
     position: absolute;
-    inset: -10%;
+    inset: -20%;
     background:
-      radial-gradient(ellipse 55% 60% at 91% 91%, var(--glow) 0%, var(--tint-2) 38%, transparent 72%),
-      radial-gradient(ellipse 45% 40% at 9% 9%, var(--tint-3) 0%, transparent 70%);
-    opacity: 0.6;
+      radial-gradient(ellipse 60% 55% at 85% 85%, color-mix(in srgb, var(--glow) 30%, transparent) 0%, transparent 65%),
+      radial-gradient(ellipse 50% 45% at 15% 15%, color-mix(in srgb, var(--glow) 18%, transparent) 0%, transparent 70%),
+      radial-gradient(ellipse 45% 40% at 50% 60%, color-mix(in srgb, var(--glow) 12%, transparent) 0%, transparent 80%);
+    opacity: 0.75;
     will-change: transform;
     animation: kit-ground-drift 28s var(--ease-in-out) infinite alternate;
   }
