@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion } from "motion/react";
 import { useLanguage } from "@/context/useLanguage";
 import ModelStage from "@/components/kit/ModelStage";
+import WebnexAgencyConsole from "@/components/models/WebnexAgencyConsole";
 import ContactUnderlineForm from "@/components/sections/contact/ContactUnderlineForm";
 import FaqHairlineIndex from "@/components/sections/faq/FaqHairlineIndex";
 
@@ -259,9 +260,12 @@ export default function PricingPage() {
   return (
     <>
       <ModelStage
-        shape="arcs"
+        model={<WebnexAgencyConsole />}
         fixed={{
-          sm: { y: 0.8, scale: 0.7 },
+          x: 0.72,
+          y: 0.5,
+          scale: 0.68,
+          sm: { y: 0.58, scale: 0.72 },
           scroll: { rotate: 360, tilt: 10, scale: 0.08, x: 0.05 }
         }}
         dpr={{ lg: 1.5, sm: 1.25 }}

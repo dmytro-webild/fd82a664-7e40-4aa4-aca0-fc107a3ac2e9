@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { AnimatePresence, animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
 import useMenuDialog from "@/components/kit/useMenuDialog";
 import { useLanguage } from "@/context/useLanguage";
+import MusicToggle from "@/components/ui/MusicToggle";
 
 type NavItem = { name: string; href: string };
 
@@ -79,6 +80,9 @@ const NavbarMenuPill = ({
         </a>
 
         <div className="flex items-center gap-2">
+          {/* Background Music Toggle */}
+          <MusicToggle />
+
           {/* Minimal MK/EN Language Switcher Pill */}
           <div className="flex items-center rounded-full border border-foreground/30 bg-background/80 p-0.5 backdrop-blur-md font-mono text-[length:var(--text-label)]">
             <button

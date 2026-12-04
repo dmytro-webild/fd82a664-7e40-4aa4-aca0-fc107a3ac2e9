@@ -8,6 +8,7 @@ import FaqHairlineIndex from "@/components/sections/faq/FaqHairlineIndex";
 import TestimonialPortraitQuote from "@/components/sections/testimonial/TestimonialPortraitQuote";
 import ContactUnderlineForm from "@/components/sections/contact/ContactUnderlineForm";
 import ModelStage from "@/components/kit/ModelStage";
+import WebnexAgencyConsole from "@/components/models/WebnexAgencyConsole";
 import LoaderWordmarkHandoff from "@/components/loaders/LoaderWordmarkHandoff";
 import { useLanguage } from "@/context/useLanguage";
 
@@ -17,17 +18,20 @@ export default function HomePage() {
   return (
     <>
       <ModelStage
-        shape="arcs"
+        model={<WebnexAgencyConsole />}
         fixed={{
+          x: 0.72,
+          y: 0.5,
+          scale: 0.68,
           sm: {
-            y: 0.8,
-            scale: 0.7
+            y: 0.58,
+            scale: 0.72
           },
           scroll: {
-            rotate: 540,
-            tilt: 14,
-            scale: 0.08,
-            x: 0.05
+            rotate: 360,
+            tilt: 18,
+            scale: 0.12,
+            x: 0.08
           }
         }}
         dpr={{
