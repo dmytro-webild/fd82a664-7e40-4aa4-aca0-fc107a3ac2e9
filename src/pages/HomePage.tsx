@@ -148,19 +148,19 @@ export default function HomePage() {
           }}
           items={[
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/mockup-copy-space-blank-screen-concept_53876-124218.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/mockup-copy-space-blank-screen-concept_53876-124218.jpg?_wi=1",
               imageAlt: "Mockup Copy Space Blank Screen Concept"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/woman-listening-businessman-office_482257-119431.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/woman-listening-businessman-office_482257-119431.jpg?_wi=1",
               imageAlt: "Woman listening to businessman in office"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/person-reading-online-magazine-using-digital-device_52683-107504.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/person-reading-online-magazine-using-digital-device_52683-107504.jpg?_wi=1",
               imageAlt: "Person reading an online magazine using a digital device"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/studio-arrangement-work_23-2151976862.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/studio-arrangement-work_23-2151976862.jpg?_wi=1",
               imageAlt: "Studio arrangement for work"
             },
             {
