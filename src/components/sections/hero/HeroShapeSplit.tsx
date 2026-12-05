@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { useKitMotion } from "@/components/kit/kitMotion";
+import { useLanguage } from "@/context/useLanguage";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -56,24 +57,28 @@ const RollLink = ({ text, href, show, delay }: Button & { show: boolean; delay: 
 };
 
 const HeroShapeSplit = ({
-  tag = "00 / Intro",
-  slogan = "Technology made practical. Growth made possible.",
-  title = "Technology made practical. Growth made possible.",
-  description = "We combine strategy, technology, and design to help ambitious brands scale globally.",
-  primaryButton = { text: "Start a project", href: "#contact" },
-  secondaryButton = { text: "See our work", href: "#gallery" },
-  scrollLabel = "Scroll to discover",
+  tag = "01 / WEBNEX",
+  slogan,
+  title,
+  description,
+  primaryButton,
+  secondaryButton,
+  scrollLabel,
   introDelay = 0,
   ariaLabel,
   className,
 }: HeroShapeSplitProps) => {
   const reduce = useReducedMotion();
   const { ease, slow } = useKitMotion();
+  const { t } = useLanguage();
   const [go, setGo] = useState(introDelay <= 0);
-  const tagChars = Array.from(tag);
 
-  const displaySlogan = slogan || title;
-  const isTargetSlogan = displaySlogan.toLowerCase().includes("practical") || displaySlogan.toLowerCase().includes("possible");
+  const activeTag = tag || t("hero_tag");
+  const tagChars = Array.from(activeTag);
+
+  const displaySlogan = slogan || title || t("hero_slogan");
+  const sloganParts = displaySlogan.split(/(?<=\.)\s+/).map((s) => s.trim()).filter(Boolean);
+  const isTwoPartSlogan = sloganParts.length >= 2;
 
   useEffect(() => {
     if (go) return;
@@ -95,7 +100,7 @@ const HeroShapeSplit = ({
         <div className="relative mx-auto flex min-h-svh w-[var(--container)] flex-col pb-[clamp(4rem,12svh,7rem)] pt-[clamp(6.5rem,15svh,10rem)] lg:pt-[clamp(7rem,17svh,10rem)]">
           <div className="relative z-10 flex flex-col items-start lg:w-1/2 lg:pr-[var(--gap)]">
             <div className="flex items-center gap-[0.875rem] font-mono text-[length:var(--text-label)] uppercase leading-[1.5]">
-              <p className="sr-only">{tag}</p>
+              <p className="sr-only">{activeTag}</p>
               <div aria-hidden="true" className="flex whitespace-nowrap">
                 {tagChars.map((char, i) => (
                   <motion.div
@@ -123,40 +128,43 @@ const HeroShapeSplit = ({
             </motion.div>
 
             {/* Main Prominent Slogan Heading */}
-            {isTargetSlogan ? (
+            {isTwoPartSlogan ? (
               <h1
-                aria-label="Technology made practical. Growth made possible."
+                aria-label={displaySlogan}
                 className="mt-4 text-balance text-[length:calc(var(--text-h1)*0.85)] font-extrabold leading-[1.08] tracking-[-0.04em] lg:mt-6"
               >
                 <div className="overflow-hidden pt-1 pb-1">
                   <motion.div
+                    key={`p1-${displaySlogan}`}
                     initial={reduce ? false : { y: "115%" }}
                     animate={go ? { y: "0%" } : undefined}
                     transition={{ duration: slow, ease, delay: 0.28 }}
                     className="text-foreground"
                   >
-                    Technology made practical.
+                    {sloganParts[0]}
                   </motion.div>
                 </div>
                 <div className="overflow-hidden pt-1 pb-1">
                   <motion.div
+                    key={`p2-${displaySlogan}`}
                     initial={reduce ? false : { y: "115%" }}
                     animate={go ? { y: "0%" } : undefined}
                     transition={{ duration: slow, ease, delay: 0.42 }}
                     className="bg-gradient-to-r from-foreground via-foreground/90 to-accent bg-clip-text text-transparent drop-shadow-[0_0_25px_color-mix(in_srgb,var(--accent)_25%,transparent)]"
                   >
-                    Growth made possible.
+                    {sloganParts[1]}
                   </motion.div>
                 </div>
               </h1>
             ) : (
               <h1
-                aria-label={title}
+                aria-label={displaySlogan}
                 className="mt-[1.75rem] text-balance text-[length:calc(var(--text-h1)*0.85)] leading-[1] tracking-[-0.05em] [overflow-wrap:anywhere] lg:mt-[2.5rem]"
               >
-                {title.trim().split(/\s+/).filter(Boolean).map((word, i) => (
+                {displaySlogan.trim().split(/\s+/).filter(Boolean).map((word, i) => (
                   <div key={i} aria-hidden="true" className="mr-[0.24em] inline-block overflow-hidden align-top pt-[0.08em] -mt-[0.08em] pb-[0.15em] -mb-[0.15em] last:mr-0">
                     <motion.div
+                      key={`word-${word}-${displaySlogan}`}
                       initial={reduce ? false : { y: "110%" }}
                       animate={go ? { y: "0%" } : undefined}
                       transition={{ duration: slow, ease, delay: 0.3 + i * 0.04 }}
@@ -201,14 +209,14 @@ const HeroShapeSplit = ({
                 <span className="text-muted-foreground/80">Scroll-Synced 3D</span>
               </div>
               <p className="text-xs text-foreground/85 leading-relaxed font-sans">
-                <strong className="text-foreground">"Technology made practical. Growth made possible."</strong> — Watch our 3D background model transform as you scroll, symbolizing your business evolution.
+                <strong className="text-foreground">"{displaySlogan}"</strong> — {t("hero_concept_desc")}
               </p>
               <div className="flex items-center justify-between pt-2 border-t border-border/40 font-mono text-[10px] text-muted-foreground uppercase">
-                <span className="text-foreground font-semibold">01. Butterfly (Hero)</span>
+                <span className="text-foreground font-semibold">{t("hero_concept_step1")}</span>
                 <span>→</span>
-                <span>02. Chrysalis</span>
+                <span>{t("hero_concept_step2")}</span>
                 <span>→</span>
-                <span className="text-accent/90 font-semibold">03. Caterpillar</span>
+                <span className="text-accent/90 font-semibold">{t("hero_concept_step3")}</span>
               </div>
             </motion.div>
           </div>

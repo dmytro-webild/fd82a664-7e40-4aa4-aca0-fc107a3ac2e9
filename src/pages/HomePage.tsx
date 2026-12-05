@@ -48,7 +48,7 @@ export default function HomePage() {
       <div id="hero" data-webild-section="HeroShapeSplit" data-webild-section-id="HeroShapeSplit-1" data-section="hero" className="relative z-[45]">
         <HeroShapeSplit
           tag={t("hero_tag")}
-          slogan="Technology made practical. Growth made possible."
+          slogan={t("hero_slogan")}
           title={t("hero_title")}
           description={t("hero_description")}
           primaryButton={{
@@ -365,7 +365,19 @@ export default function HomePage() {
 
       <div id="contact" data-webild-section="ContactUnderlineForm" data-webild-section-id="ContactUnderlineForm-1" data-section="contact" className="relative z-[45]">
         <ContactUnderlineForm
+          tag={t("contact_tag")}
           title={t("contact_title")}
+          subtitle={t("contact_subtitle")}
+          infoTitle={t("contact_info_title")}
+          emailLabel={t("contact_email_label")}
+          phoneLabel={t("contact_phone_label")}
+          locationLabel={t("contact_location_label")}
+          emailValue={t("contact_email_val")}
+          phoneValue={t("contact_phone_val")}
+          locationValue={t("contact_location_val")}
+          responseTime={t("contact_response_time")}
+          requiredText={t("contact_required")}
+          optionalText={t("contact_optional")}
           fields={[
             {
               name: "fullName",
@@ -375,22 +387,31 @@ export default function HomePage() {
               required: true
             },
             {
-              name: "email",
-              label: t("contact_email_label"),
-              type: "email",
-              placeholder: t("contact_email_ph"),
-              required: true
-            },
-            {
               name: "company",
               label: t("contact_company_label"),
+              type: "text",
               placeholder: t("contact_company_ph"),
               required: true
             },
             {
               name: "industry",
               label: t("contact_industry_label"),
+              type: "text",
               placeholder: t("contact_industry_ph"),
+              required: true
+            },
+            {
+              name: "phone",
+              label: t("contact_phone_input_label"),
+              type: "tel",
+              placeholder: t("contact_phone_input_ph"),
+              required: true
+            },
+            {
+              name: "email",
+              label: t("contact_email_input_label"),
+              type: "email",
+              placeholder: t("contact_email_input_ph"),
               required: false
             },
             {
@@ -398,7 +419,7 @@ export default function HomePage() {
               label: t("contact_msg_label"),
               type: "textarea",
               placeholder: t("contact_msg_ph"),
-              required: true
+              required: false
             }
           ]}
           servicesLabel={t("contact_service_label")}
