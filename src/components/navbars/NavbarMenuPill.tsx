@@ -126,13 +126,13 @@ const NavbarMenuPill = ({
               </svg>
             )}
             <div className="flex items-baseline gap-1">
-              <p className="truncate text-sm sm:text-base font-bold tracking-tight">{brand}</p>
-              {mark && <p className="text-xs font-mono text-accent">{mark}</p>}
+              <p className="truncate text-xs sm:text-sm font-bold tracking-tight">{brand}</p>
+              {mark && <p className="text-[10px] font-mono text-accent">{mark}</p>}
             </div>
           </a>
 
           {/* Desktop Always-Visible Main Navigation Links */}
-          <div className="hidden md:flex items-center gap-1 rounded-full border border-foreground/20 bg-background/60 p-1 backdrop-blur-md font-mono text-xs shadow-inner">
+          <div className="hidden md:flex items-center gap-1 rounded-full border border-foreground/20 bg-background/60 p-1 backdrop-blur-md font-mono text-[11px] shadow-inner">
             {headerLinks.map((link) => {
               const active = isLinkActive(link.href, link.key);
               return (
@@ -159,24 +159,24 @@ const NavbarMenuPill = ({
             <a
               href="/#contact"
               onClick={handleContactClick}
-              className="group relative inline-flex items-center justify-center gap-1.5 rounded-full bg-[#FF3131] px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-white shadow-md shadow-[#FF3131]/30 transition-all duration-200 hover:bg-[#e02626] hover:scale-[1.02] active:scale-95 shrink-0"
+              className="group relative inline-flex items-center justify-center gap-1.5 rounded-full bg-[#FF3131] px-3 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-semibold text-white shadow-md shadow-[#FF3131]/30 transition-all duration-200 hover:bg-[#e02626] hover:scale-[1.02] active:scale-95 shrink-0"
               aria-label={t("nav_request_service")}
             >
               <span>{t("nav_request_service")}</span>
-              <ArrowRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+              <ArrowRight className="size-3 transition-transform duration-200 group-hover:translate-x-0.5" />
             </a>
 
             {/* Background Music Toggle */}
             <MusicToggle />
 
             {/* Language Switcher Pill */}
-            <div className="flex items-center rounded-full border border-foreground/30 bg-background/80 p-0.5 backdrop-blur-md font-mono text-xs">
+            <div className="flex items-center rounded-full border border-foreground/30 bg-background/80 p-0.5 backdrop-blur-md font-mono text-[11px]">
               <button
                 type="button"
                 onClick={() => setLanguage("mk")}
                 aria-label="Смени на Македонски"
                 aria-pressed={language === "mk"}
-                className={`px-2 py-1 rounded-full text-xs transition-all duration-200 ${
+                className={`px-2 py-0.5 rounded-full text-[11px] transition-all duration-200 ${
                   language === "mk"
                     ? "bg-foreground text-background font-bold shadow-sm"
                     : "text-foreground/70 hover:text-foreground"
@@ -189,7 +189,7 @@ const NavbarMenuPill = ({
                 onClick={() => setLanguage("en")}
                 aria-label="Switch to English"
                 aria-pressed={language === "en"}
-                className={`px-2 py-1 rounded-full text-xs transition-all duration-200 ${
+                className={`px-2 py-0.5 rounded-full text-[11px] transition-all duration-200 ${
                   language === "en"
                     ? "bg-foreground text-background font-bold shadow-sm"
                     : "text-foreground/70 hover:text-foreground"
@@ -205,9 +205,9 @@ const NavbarMenuPill = ({
               aria-expanded={open}
               aria-label={open ? closeText : menuText}
               onClick={() => setOpen((value) => !value)}
-              className="flex h-9 shrink-0 items-center justify-center gap-2 rounded-full border border-foreground px-3 transition-colors duration-300 hover:bg-foreground hover:text-background"
+              className="flex h-8 shrink-0 items-center justify-center gap-2 rounded-full border border-foreground px-3 transition-colors duration-300 hover:bg-foreground hover:text-background"
             >
-              <div aria-hidden="true" className="grid font-mono text-xs uppercase leading-none">
+              <div aria-hidden="true" className="grid font-mono text-[11px] uppercase leading-none">
                 <p className={`col-start-1 row-start-1 transition-opacity duration-300 ${open ? "opacity-0" : "opacity-100"}`}>{menuText}</p>
                 <p className={`col-start-1 row-start-1 transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0"}`}>{closeText}</p>
               </div>
@@ -219,7 +219,7 @@ const NavbarMenuPill = ({
           </div>
 
           {/* Mobile Main Navigation Row (Always Visible in Header on Small Screens) */}
-          <div className="flex md:hidden items-center justify-around w-full gap-1 pt-1.5 pb-0.5 border-t border-foreground/10 font-mono text-xs">
+          <div className="flex md:hidden items-center justify-around w-full gap-1 pt-1.5 pb-0.5 border-t border-foreground/10 font-mono text-[11px]">
             {headerLinks.map((link) => {
               const active = isLinkActive(link.href, link.key);
               return (

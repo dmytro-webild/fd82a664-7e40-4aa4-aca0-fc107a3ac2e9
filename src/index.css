@@ -50,14 +50,14 @@
   --heading-weight: 400;
   --heading-tracking: -0.045em;
   --heading-leading: 1;
-  --text-display: clamp(3.625rem, 1.9071rem + 7.048vw, 8.25rem);
-  --text-h1: clamp(2.9375rem, 1.8rem + 4.667vw, 6rem);
-  --text-h2: clamp(2.9375rem, 2.1714rem + 3.143vw, 5rem);
-  --text-h3: clamp(1.5rem, 1.129rem + 1.524vw, 2.5rem);
-  --text-body-lg: clamp(1.1875rem, 1.0946rem + 0.381vw, 1.4375rem);
-  --text-body: 1rem;
-  --text-small: 0.8125rem;
-  --text-label: 0.75rem;
+  --text-display: clamp(3.25rem, 1.7rem + 6.2vw, 7.25rem);
+  --text-h1: clamp(2.5rem, 1.5rem + 4vw, 5.25rem);
+  --text-h2: clamp(2.375rem, 1.8rem + 2.7vw, 4.25rem);
+  --text-h3: clamp(1.35rem, 1.05rem + 1.2vw, 2.125rem);
+  --text-body-lg: clamp(1.0625rem, 0.98rem + 0.3vw, 1.25rem);
+  --text-body: 0.9375rem;
+  --text-small: 0.78125rem;
+  --text-label: 0.71875rem;
   --label-tracking: 0.02em;
   --label-case: uppercase;
 
@@ -157,7 +157,7 @@
     padding: 0.5rem min(1.458vw, 2.333rem);
     border-radius: var(--radius-button);
     font-family: var(--font-label);
-    font-size: 0.6875rem;
+    font-size: 0.65rem;
     font-weight: 600;
     line-height: 1.2;
     letter-spacing: 0.1125rem;
@@ -468,5 +468,18 @@ input[type="range"]::-moz-range-thumb {
 
 input[type="range"]::-moz-range-thumb:hover {
   transform: scale(1.25);
+}
+
+/* Custom Gradient Mouse Cursor Rules */
+@media (hover: hover) and (pointer: fine) {
+  body.custom-cursor-active,
+  body.custom-cursor-active a,
+  body.custom-cursor-active button,
+  body.custom-cursor-active [role="button"],
+  body.custom-cursor-active .btn-primary,
+  body.custom-cursor-active .btn-secondary,
+  body.custom-cursor-active .btn-link {
+    cursor: none !important;
+  }
 }
 
