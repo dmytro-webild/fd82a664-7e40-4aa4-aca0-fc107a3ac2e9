@@ -1,4 +1,5 @@
-import { Outlet } from "react-router-dom";
+import { useEffect } from "react";
+import { Outlet, useLocation } from "react-router-dom";
 import NavbarMenuPill from "@/components/navbars/NavbarMenuPill";
 import FooterWordmarkLanding from "@/components/sections/footer/FooterWordmarkLanding";
 import { LanguageProvider } from "@/context/LanguageProvider";
@@ -37,6 +38,21 @@ function FooterWrapper() {
 }
 
 export default function Layout() {
+  const location = useLocation();
+
+  useEffect(() => {
+    if (location.hash) {
+      const targetId = location.hash.replace("#", "");
+      const timer = setTimeout(() => {
+        const elem = document.getElementById(targetId);
+        if (elem) {
+          elem.scrollIntoView({ behavior: "smooth" });
+        }
+      }, 100);
+      return () => clearTimeout(timer);
+    }
+  }, [location.pathname, location.hash]);
+
   return (
     <LanguageProvider>
       <MusicProvider>
