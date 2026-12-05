@@ -1,8 +1,9 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useLenis } from "lenis/react";
 import useMenuDialog from "@/components/kit/useMenuDialog";
 import { useLanguage } from "@/context/useLanguage";
 import MusicToggle from "@/components/ui/MusicToggle";
@@ -32,10 +33,10 @@ const NavbarMenuPill = ({
   const location = useLocation();
   const navigate = useNavigate();
   const reduce = useReducedMotion();
+  const lenis = useLenis();
   const [open, setOpen] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
-  const { scrollY } = useScroll();
 
   useMenuDialog(open, panelRef, () => setOpen(false));
 
@@ -51,18 +52,26 @@ const NavbarMenuPill = ({
   const menuText = t("nav_menu");
   const closeText = t("nav_close");
 
-  useMotionValueEvent(scrollY, "change", (v) => {
-    if (v > 250 && !showBackToTop) {
-      setShowBackToTop(true);
-    } else if (v <= 250 && showBackToTop) {
-      setShowBackToTop(false);
-    }
-  });
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollYPos = window.scrollY || document.documentElement.scrollTop;
+      setShowBackToTop(scrollYPos > 200);
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [location.pathname]);
 
   const handleHomeClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (location.pathname === "/" && !location.hash) {
       e.preventDefault();
+      if (lenis) {
+        lenis.scrollTo(0, { immediate: false });
+      }
       window.scrollTo({ top: 0, behavior: "smooth" });
+      document.documentElement.scrollTo({ top: 0, behavior: "smooth" });
+      document.body.scrollTo({ top: 0, behavior: "smooth" });
     }
   };
 
@@ -82,8 +91,17 @@ const NavbarMenuPill = ({
     }
   };
 
-  const handleBackToTop = () => {
+  const handleBackToTop = (e?: React.MouseEvent) => {
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    if (lenis) {
+      lenis.scrollTo(0, { immediate: false });
+    }
     window.scrollTo({ top: 0, behavior: "smooth" });
+    document.documentElement.scrollTo({ top: 0, behavior: "smooth" });
+    document.body.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const headerLinks = [
@@ -242,22 +260,22 @@ const NavbarMenuPill = ({
         </div>
       </motion.nav>
 
-      {/* Floating Back to Top / Home Button */}
+      {/* Floating Back to Top Button */}
       <AnimatePresence>
         {showBackToTop && (
           <motion.button
             type="button"
-            initial={{ opacity: 0, scale: 0.8, y: 10 }}
+            initial={{ opacity: 0, scale: 0.8, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.8, y: 10 }}
+            exit={{ opacity: 0, scale: 0.8, y: 16 }}
+            transition={{ duration: 0.25, ease: EXPO_OUT }}
             onClick={handleBackToTop}
             aria-label={t("nav_back_to_top")}
             title={t("nav_back_to_top")}
-            className="fixed bottom-6 right-6 z-40 flex items-center gap-1.5 rounded-full border border-foreground/20 bg-background/90 px-3.5 py-2 text-xs font-mono text-foreground shadow-xl backdrop-blur-md transition-all duration-200 hover:border-accent hover:text-accent hover:scale-105 active:scale-95"
+            className="fixed bottom-6 right-6 z-[50] flex items-center justify-center gap-1.5 rounded-full bg-[#FF3131] px-3 py-3 sm:px-4 sm:py-2.5 text-xs font-mono font-medium text-white shadow-lg shadow-[#FF3131]/40 border border-white/20 backdrop-blur-md transition-all duration-200 hover:bg-[#e02626] hover:scale-105 active:scale-95 group cursor-pointer"
           >
-            <Home className="size-3.5" />
-            <ChevronUp className="size-3.5" />
-            <span className="hidden sm:inline">{t("nav_back_to_top")}</span>
+            <ChevronUp className="size-5 text-white transition-transform duration-200 group-hover:-translate-y-0.5 stroke-[2.5]" />
+            <span className="hidden sm:inline text-white font-semibold">{t("nav_back_to_top")}</span>
           </motion.button>
         )}
       </AnimatePresence>
