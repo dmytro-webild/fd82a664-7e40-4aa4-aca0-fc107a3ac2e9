@@ -1,10 +1,12 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { AnimatePresence, animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
 import useMenuDialog from "@/components/kit/useMenuDialog";
 import { useLanguage } from "@/context/useLanguage";
 import MusicToggle from "@/components/ui/MusicToggle";
+import { Home, ChevronUp, ArrowRight } from "lucide-react";
 
 type NavItem = { name: string; href: string };
 
@@ -27,12 +29,14 @@ const NavbarMenuPill = ({
   contact = { text: "getwebnex@gmail.com", href: "mailto:getwebnex@gmail.com" },
 }: NavbarMenuPillProps) => {
   const { language, setLanguage, t } = useLanguage();
+  const location = useLocation();
+  const navigate = useNavigate();
   const reduce = useReducedMotion();
   const [open, setOpen] = useState(false);
+  const [showBackToTop, setShowBackToTop] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
-  const hidden = useRef(false);
-  const y = useMotionValue("0%");
   const { scrollY } = useScroll();
+
   useMenuDialog(open, panelRef, () => setOpen(false));
 
   const navItems: NavItem[] = [
@@ -48,90 +52,217 @@ const NavbarMenuPill = ({
   const closeText = t("nav_close");
 
   useMotionValueEvent(scrollY, "change", (v) => {
-    const prev = scrollY.getPrevious() ?? 0;
-    const hide = v > 120 && v > prev;
-    if (hide === hidden.current) return;
-    hidden.current = hide;
-    animate(y, hide ? "-110%" : "0%", { duration: reduce ? 0 : 0.6, ease: EXPO_OUT });
+    if (v > 250 && !showBackToTop) {
+      setShowBackToTop(true);
+    } else if (v <= 250 && showBackToTop) {
+      setShowBackToTop(false);
+    }
   });
+
+  const handleHomeClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (location.pathname === "/" && !location.hash) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
+  const handleContactClick = (e: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>) => {
+    if (location.pathname === "/") {
+      const contactElem = document.getElementById("contact");
+      if (contactElem) {
+        e.preventDefault();
+        contactElem.scrollIntoView({ behavior: "smooth" });
+        if (location.hash !== "#contact") {
+          navigate("/#contact", { replace: true });
+        }
+      }
+    } else {
+      e.preventDefault();
+      navigate("/#contact");
+    }
+  };
+
+  const handleBackToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const headerLinks = [
+    { key: "home", label: t("nav_home"), href: "/", icon: true, onClick: handleHomeClick },
+    { key: "services", label: t("nav_services"), href: "/services" },
+    { key: "prices", label: t("nav_prices"), href: "/pricing" },
+    { key: "contact", label: t("nav_contact"), href: "/#contact", onClick: handleContactClick },
+  ];
+
+  const isLinkActive = (href: string, key: string) => {
+    if (key === "home") return location.pathname === "/" && !location.hash;
+    if (key === "services") return location.pathname === "/services";
+    if (key === "prices") return location.pathname === "/pricing";
+    if (key === "contact") return location.pathname === "/" && location.hash === "#contact";
+    return false;
+  };
 
   return (
     <>
       <motion.nav
         aria-label="Main navigation"
-        style={{ y: open ? "0%" : y }}
-        className={`fixed inset-x-0 top-0 flex items-center justify-between py-[1.25rem] pl-[0.75rem] pr-[1.25rem] text-foreground lg:pl-[1.5rem] ${open ? "z-[56]" : "z-50"}`}
+        className={`fixed inset-x-0 top-0 backdrop-blur-md bg-background/85 border-b border-foreground/10 shadow-sm text-foreground transition-all duration-300 ${open ? "z-[56]" : "z-50"}`}
       >
-        <a href="/" className="flex min-w-0 items-center gap-[0.375rem]">
-          {logoSrc ? (
-            <img src={logoSrc} alt="" loading="eager" decoding="async" className="size-[1.125rem] object-contain" />
-          ) : (
-            <svg aria-hidden="true" viewBox="0 0 18 18" className="size-[1.125rem] shrink-0 fill-current">
-              <path d="M0 9a9 9 0 0 1 9-9v5.5A3.5 3.5 0 0 0 5.5 9Z" />
-              <path d="M9 0a9 9 0 0 1 9 9h-5.5A3.5 3.5 0 0 0 9 5.5Z" opacity="0.55" />
-              <path d="M18 9a9 9 0 0 1-9 9v-5.5A3.5 3.5 0 0 0 12.5 9Z" />
-              <path d="M9 18a9 9 0 0 1-9-9h5.5A3.5 3.5 0 0 0 9 12.5Z" opacity="0.55" />
-            </svg>
-          )}
-          <div className="flex items-start">
-            <p className="truncate text-[length:var(--text-body)] leading-[1.5] tracking-[-0.025em] font-semibold">{brand}</p>
-            {mark && <p className="text-[length:var(--text-label)] leading-none text-accent">{mark}</p>}
-          </div>
-        </a>
-
-        <div className="flex items-center gap-2">
-          {/* Background Music Toggle */}
-          <MusicToggle />
-
-          {/* Minimal MK/EN Language Switcher Pill */}
-          <div className="flex items-center rounded-full border border-foreground/30 bg-background/80 p-0.5 backdrop-blur-md font-mono text-[length:var(--text-label)]">
-            <button
-              type="button"
-              onClick={() => setLanguage("mk")}
-              aria-label="Смени на Македонски"
-              aria-pressed={language === "mk"}
-              className={`px-2.5 py-1 rounded-full text-xs transition-all duration-200 ${
-                language === "mk"
-                  ? "bg-foreground text-background font-bold shadow-sm"
-                  : "text-foreground/70 hover:text-foreground"
-              }`}
-            >
-              MK
-            </button>
-            <button
-              type="button"
-              onClick={() => setLanguage("en")}
-              aria-label="Switch to English"
-              aria-pressed={language === "en"}
-              className={`px-2.5 py-1 rounded-full text-xs transition-all duration-200 ${
-                language === "en"
-                  ? "bg-foreground text-background font-bold shadow-sm"
-                  : "text-foreground/70 hover:text-foreground"
-              }`}
-            >
-              EN
-            </button>
-          </div>
-
-          <button
-            type="button"
-            aria-expanded={open}
-            aria-label={open ? closeText : menuText}
-            onClick={() => setOpen((value) => !value)}
-            className="flex h-[2.75rem] shrink-0 items-center justify-center gap-[0.5625rem] rounded-full border border-foreground px-[1.0625rem] transition-colors duration-300 hover:bg-foreground hover:text-background"
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-3 py-2 sm:px-6 sm:py-2.5">
+          {/* Brand Logo & Home Link */}
+          <a
+            href="/"
+            onClick={handleHomeClick}
+            className="flex min-w-0 items-center gap-2 group transition-opacity hover:opacity-90"
+            title={t("nav_home")}
           >
-            <div aria-hidden="true" className="grid font-mono text-[length:var(--text-label)] uppercase leading-none">
-              <p className={`col-start-1 row-start-1 transition-opacity duration-300 ${open ? "opacity-0" : "opacity-100"}`}>{menuText}</p>
-              <p className={`col-start-1 row-start-1 transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0"}`}>{closeText}</p>
+            {logoSrc ? (
+              <img src={logoSrc} alt="" loading="eager" decoding="async" className="size-5 object-contain" />
+            ) : (
+              <svg aria-hidden="true" viewBox="0 0 18 18" className="size-5 shrink-0 fill-accent">
+                <path d="M0 9a9 9 0 0 1 9-9v5.5A3.5 3.5 0 0 0 5.5 9Z" />
+                <path d="M9 0a9 9 0 0 1 9 9h-5.5A3.5 3.5 0 0 0 9 5.5Z" opacity="0.55" />
+                <path d="M18 9a9 9 0 0 1-9 9v-5.5A3.5 3.5 0 0 0 12.5 9Z" />
+                <path d="M9 18a9 9 0 0 1-9-9h5.5A3.5 3.5 0 0 0 9 12.5Z" opacity="0.55" />
+              </svg>
+            )}
+            <div className="flex items-baseline gap-1">
+              <p className="truncate text-sm sm:text-base font-bold tracking-tight">{brand}</p>
+              {mark && <p className="text-xs font-mono text-accent">{mark}</p>}
             </div>
-            <div aria-hidden="true" className="relative h-[0.5rem] w-[1.125rem]">
-              <div className={`absolute left-0 h-px w-full bg-current transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] ${open ? "top-1/2 rotate-45" : "top-0"}`} />
-              <div className={`absolute left-0 h-px w-full bg-current transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] ${open ? "top-1/2 -rotate-45" : "bottom-0"}`} />
+          </a>
+
+          {/* Desktop Always-Visible Main Navigation Links */}
+          <div className="hidden md:flex items-center gap-1 rounded-full border border-foreground/20 bg-background/60 p-1 backdrop-blur-md font-mono text-xs shadow-inner">
+            {headerLinks.map((link) => {
+              const active = isLinkActive(link.href, link.key);
+              return (
+                <a
+                  key={link.key}
+                  href={link.href}
+                  onClick={link.onClick}
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full font-medium transition-all duration-200 ${
+                    active
+                      ? "bg-foreground text-background font-bold shadow-sm"
+                      : "text-foreground/80 hover:text-foreground hover:bg-foreground/10"
+                  }`}
+                >
+                  {link.icon && <Home className="size-3.5" />}
+                  <span>{link.label}</span>
+                </a>
+              );
+            })}
+          </div>
+
+          {/* Right Action Controls: Persistent CTA, Music, MK/EN, Menu */}
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            {/* Persistent Request a Service CTA Button (#FF3131) */}
+            <a
+              href="/#contact"
+              onClick={handleContactClick}
+              className="group relative inline-flex items-center justify-center gap-1.5 rounded-full bg-[#FF3131] px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-white shadow-md shadow-[#FF3131]/30 transition-all duration-200 hover:bg-[#e02626] hover:scale-[1.02] active:scale-95 shrink-0"
+              aria-label={t("nav_request_service")}
+            >
+              <span>{t("nav_request_service")}</span>
+              <ArrowRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+            </a>
+
+            {/* Background Music Toggle */}
+            <MusicToggle />
+
+            {/* Language Switcher Pill */}
+            <div className="flex items-center rounded-full border border-foreground/30 bg-background/80 p-0.5 backdrop-blur-md font-mono text-xs">
+              <button
+                type="button"
+                onClick={() => setLanguage("mk")}
+                aria-label="Смени на Македонски"
+                aria-pressed={language === "mk"}
+                className={`px-2 py-1 rounded-full text-xs transition-all duration-200 ${
+                  language === "mk"
+                    ? "bg-foreground text-background font-bold shadow-sm"
+                    : "text-foreground/70 hover:text-foreground"
+                }`}
+              >
+                MK
+              </button>
+              <button
+                type="button"
+                onClick={() => setLanguage("en")}
+                aria-label="Switch to English"
+                aria-pressed={language === "en"}
+                className={`px-2 py-1 rounded-full text-xs transition-all duration-200 ${
+                  language === "en"
+                    ? "bg-foreground text-background font-bold shadow-sm"
+                    : "text-foreground/70 hover:text-foreground"
+                }`}
+              >
+                EN
+              </button>
             </div>
-          </button>
+
+            {/* Menu Drawer Toggle Button */}
+            <button
+              type="button"
+              aria-expanded={open}
+              aria-label={open ? closeText : menuText}
+              onClick={() => setOpen((value) => !value)}
+              className="flex h-9 shrink-0 items-center justify-center gap-2 rounded-full border border-foreground px-3 transition-colors duration-300 hover:bg-foreground hover:text-background"
+            >
+              <div aria-hidden="true" className="grid font-mono text-xs uppercase leading-none">
+                <p className={`col-start-1 row-start-1 transition-opacity duration-300 ${open ? "opacity-0" : "opacity-100"}`}>{menuText}</p>
+                <p className={`col-start-1 row-start-1 transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0"}`}>{closeText}</p>
+              </div>
+              <div aria-hidden="true" className="relative h-2 w-4">
+                <div className={`absolute left-0 h-px w-full bg-current transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] ${open ? "top-1/2 rotate-45" : "top-0"}`} />
+                <div className={`absolute left-0 h-px w-full bg-current transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] ${open ? "top-1/2 -rotate-45" : "bottom-0"}`} />
+              </div>
+            </button>
+          </div>
+
+          {/* Mobile Main Navigation Row (Always Visible in Header on Small Screens) */}
+          <div className="flex md:hidden items-center justify-around w-full gap-1 pt-1.5 pb-0.5 border-t border-foreground/10 font-mono text-xs">
+            {headerLinks.map((link) => {
+              const active = isLinkActive(link.href, link.key);
+              return (
+                <a
+                  key={`mobile-${link.key}`}
+                  href={link.href}
+                  onClick={link.onClick}
+                  className={`flex items-center gap-1 px-2.5 py-1 rounded-full transition-all duration-200 ${
+                    active
+                      ? "bg-foreground text-background font-bold shadow-sm"
+                      : "text-foreground/80 hover:text-foreground"
+                  }`}
+                >
+                  {link.icon && <Home className="size-3" />}
+                  <span>{link.label}</span>
+                </a>
+              );
+            })}
+          </div>
         </div>
       </motion.nav>
 
+      {/* Floating Back to Top / Home Button */}
+      <AnimatePresence>
+        {showBackToTop && (
+          <motion.button
+            type="button"
+            initial={{ opacity: 0, scale: 0.8, y: 10 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.8, y: 10 }}
+            onClick={handleBackToTop}
+            aria-label={t("nav_back_to_top")}
+            title={t("nav_back_to_top")}
+            className="fixed bottom-6 right-6 z-40 flex items-center gap-1.5 rounded-full border border-foreground/20 bg-background/90 px-3.5 py-2 text-xs font-mono text-foreground shadow-xl backdrop-blur-md transition-all duration-200 hover:border-accent hover:text-accent hover:scale-105 active:scale-95"
+          >
+            <Home className="size-3.5" />
+            <ChevronUp className="size-3.5" />
+            <span className="hidden sm:inline">{t("nav_back_to_top")}</span>
+          </motion.button>
+        )}
+      </AnimatePresence>
+
+      {/* Overlay Menu Drawer */}
       <AnimatePresence>
         {open && (
           <motion.div

@@ -8,9 +8,12 @@ export const translations = {
     nav_services: "Услуги",
     nav_process: "Процес",
     nav_pricing: "Ценовник",
+    nav_prices: "Ценовник",
     nav_contact: "Контакт",
     nav_menu: "Мени",
     nav_close: "Затвори",
+    nav_request_service: "Побарај услуга",
+    nav_back_to_top: "Назад на врв",
     nav_contact_email: "getwebnex@gmail.com",
 
     // Hero
@@ -228,10 +231,13 @@ export const translations = {
     nav_work: "Work",
     nav_services: "Services",
     nav_process: "Process",
-    nav_pricing: "Pricing",
+    nav_pricing: "Prices",
+    nav_prices: "Prices",
     nav_contact: "Contact",
     nav_menu: "Menu",
     nav_close: "Close",
+    nav_request_service: "Request a Service",
+    nav_back_to_top: "Back to top",
     nav_contact_email: "getwebnex@gmail.com",
 
     // Hero
