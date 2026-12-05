@@ -24,7 +24,7 @@ const NavbarMenuPill = ({
   brand = "WEBNEX",
   logoSrc,
   mark,
-  contact = { text: "hello@webnex.mk", href: "mailto:hello@webnex.mk" },
+  contact = { text: "getwebnex@gmail.com", href: "mailto:getwebnex@gmail.com" },
 }: NavbarMenuPillProps) => {
   const { language, setLanguage, t } = useLanguage();
   const reduce = useReducedMotion();
