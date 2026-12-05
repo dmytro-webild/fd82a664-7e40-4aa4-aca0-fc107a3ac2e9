@@ -5,6 +5,7 @@ import FooterWordmarkLanding from "@/components/sections/footer/FooterWordmarkLa
 import { LanguageProvider } from "@/context/LanguageProvider";
 import { useLanguage } from "@/context/useLanguage";
 import { MusicProvider } from "@/context/MusicProvider";
+import CustomCursor from "@/components/ui/CustomCursor";
 
 function FooterWrapper() {
   const { t } = useLanguage();
@@ -56,6 +57,7 @@ export default function Layout() {
   return (
     <LanguageProvider>
       <MusicProvider>
+        <CustomCursor />
         <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="default" data-card="filled" data-pattern="none">
           <div className="kit-ground" aria-hidden="true" />
           <header data-webild-section="Header">
