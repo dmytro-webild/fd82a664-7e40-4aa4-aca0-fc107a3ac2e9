@@ -10,7 +10,7 @@ export default function MusicToggle() {
   const isMk = language === "mk";
 
   return (
-    <div className="group relative flex h-[2.75rem] items-center gap-2 rounded-full border border-foreground/30 bg-background/80 px-3.5 backdrop-blur-md font-mono text-[length:var(--text-label)] transition-all duration-300 hover:border-foreground/60 shadow-sm">
+    <div className="group relative flex h-8 sm:h-9 shrink-0 items-center gap-1.5 sm:gap-2 rounded-full border border-foreground/30 bg-background/80 px-2 sm:px-3 backdrop-blur-md font-mono text-[length:var(--text-label)] transition-all duration-300 hover:border-foreground/60 shadow-sm">
       {/* Play / Pause / Mute Toggle Button */}
       <button
         type="button"
@@ -34,7 +34,7 @@ export default function MusicToggle() {
               ? "Исклучи звук"
               : "Mute music"
         }
-        className="flex size-6 shrink-0 items-center justify-center rounded-full text-foreground/90 transition-colors hover:text-accent focus:outline-none"
+        className="flex size-6 shrink-0 items-center justify-center rounded-full text-foreground/90 transition-colors hover:text-accent focus:outline-none cursor-pointer"
       >
         {!isMuted ? (
           <div className="flex h-3.5 w-3.5 items-end justify-center gap-[2px]">
@@ -68,8 +68,8 @@ export default function MusicToggle() {
         )}
       </button>
 
-      {/* Draggable Volume Slider */}
-      <div className="flex items-center gap-2">
+      {/* Draggable Volume Slider (visible on sm: screens and up) */}
+      <div className="hidden sm:flex items-center gap-2">
         <label htmlFor="bg-music-volume-slider" className="sr-only">
           {isMk ? "Јачина на звук" : "Volume level"}
         </label>
