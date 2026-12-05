@@ -125,18 +125,18 @@ const NavbarMenuPill = ({
         aria-label="Main navigation"
         className={`fixed inset-x-0 top-0 backdrop-blur-md bg-background/85 border-b border-foreground/10 shadow-sm text-foreground transition-all duration-300 ${open ? "z-[56]" : "z-50"}`}
       >
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-3 py-2 sm:px-6 sm:py-2.5">
+        <div className="mx-auto flex max-w-7xl flex-nowrap items-center justify-between gap-1.5 sm:gap-3 px-2.5 py-1.5 sm:px-6 sm:py-2.5 w-full">
           {/* Brand Logo & Home Link */}
           <a
             href="/"
             onClick={handleHomeClick}
-            className="flex min-w-0 items-center gap-2 group transition-opacity hover:opacity-90"
+            className="flex shrink-0 items-center gap-1.5 sm:gap-2 group transition-opacity hover:opacity-90"
             title={t("nav_home")}
           >
             {logoSrc ? (
-              <img src={logoSrc} alt="" loading="eager" decoding="async" className="size-5 object-contain" />
+              <img src={logoSrc} alt="" loading="eager" decoding="async" className="size-4 sm:size-5 object-contain" />
             ) : (
-              <svg aria-hidden="true" viewBox="0 0 18 18" className="size-5 shrink-0 fill-accent">
+              <svg aria-hidden="true" viewBox="0 0 18 18" className="size-4 sm:size-5 shrink-0 fill-accent">
                 <path d="M0 9a9 9 0 0 1 9-9v5.5A3.5 3.5 0 0 0 5.5 9Z" />
                 <path d="M9 0a9 9 0 0 1 9 9h-5.5A3.5 3.5 0 0 0 9 5.5Z" opacity="0.55" />
                 <path d="M18 9a9 9 0 0 1-9 9v-5.5A3.5 3.5 0 0 0 12.5 9Z" />
@@ -172,29 +172,29 @@ const NavbarMenuPill = ({
           </div>
 
           {/* Right Action Controls: Persistent CTA, Music, MK/EN, Menu */}
-          <div className="flex items-center gap-1.5 sm:gap-2">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-2">
             {/* Persistent Request a Service CTA Button (#FF3131) */}
             <a
               href="/#contact"
               onClick={handleContactClick}
-              className="group relative inline-flex items-center justify-center gap-1.5 rounded-full bg-[#FF3131] px-3 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-semibold text-white shadow-md shadow-[#FF3131]/30 transition-all duration-200 hover:bg-[#e02626] hover:scale-[1.02] active:scale-95 shrink-0"
+              className="group relative inline-flex shrink-0 items-center justify-center gap-1 sm:gap-1.5 rounded-full bg-[#FF3131] px-2 sm:px-3 py-1 sm:py-1.5 text-[10px] sm:text-xs font-semibold text-white shadow-md shadow-[#FF3131]/30 transition-all duration-200 hover:bg-[#e02626] hover:scale-[1.02] active:scale-95"
               aria-label={t("nav_request_service")}
             >
-              <span>{t("nav_request_service")}</span>
-              <ArrowRight className="size-3 transition-transform duration-200 group-hover:translate-x-0.5" />
+              <span className="whitespace-nowrap">{t("nav_request_service")}</span>
+              <ArrowRight className="size-3 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" />
             </a>
 
             {/* Background Music Toggle */}
             <MusicToggle />
 
             {/* Language Switcher Pill */}
-            <div className="flex items-center rounded-full border border-foreground/30 bg-background/80 p-0.5 backdrop-blur-md font-mono text-[11px]">
+            <div className="flex shrink-0 items-center rounded-full border border-foreground/30 bg-background/80 p-0.5 backdrop-blur-md font-mono text-[10px] sm:text-[11px]">
               <button
                 type="button"
                 onClick={() => setLanguage("mk")}
                 aria-label="Смени на Македонски"
                 aria-pressed={language === "mk"}
-                className={`px-2 py-0.5 rounded-full text-[11px] transition-all duration-200 ${
+                className={`px-1.5 sm:px-2 py-0.5 rounded-full transition-all duration-200 ${
                   language === "mk"
                     ? "bg-foreground text-background font-bold shadow-sm"
                     : "text-foreground/70 hover:text-foreground"
@@ -207,7 +207,7 @@ const NavbarMenuPill = ({
                 onClick={() => setLanguage("en")}
                 aria-label="Switch to English"
                 aria-pressed={language === "en"}
-                className={`px-2 py-0.5 rounded-full text-[11px] transition-all duration-200 ${
+                className={`px-1.5 sm:px-2 py-0.5 rounded-full transition-all duration-200 ${
                   language === "en"
                     ? "bg-foreground text-background font-bold shadow-sm"
                     : "text-foreground/70 hover:text-foreground"
@@ -223,21 +223,25 @@ const NavbarMenuPill = ({
               aria-expanded={open}
               aria-label={open ? closeText : menuText}
               onClick={() => setOpen((value) => !value)}
-              className="flex h-8 shrink-0 items-center justify-center gap-2 rounded-full border border-foreground px-3 transition-colors duration-300 hover:bg-foreground hover:text-background"
+              className={`flex h-8 sm:h-9 shrink-0 items-center justify-center gap-1.5 sm:gap-2 rounded-full border transition-all duration-300 px-2.5 sm:px-3.5 cursor-pointer shadow-sm z-20 ${
+                open
+                  ? "border-accent bg-accent text-white hover:bg-[#e02626]"
+                  : "border-foreground/40 bg-background text-foreground hover:bg-foreground hover:text-background"
+              }`}
             >
-              <div aria-hidden="true" className="grid font-mono text-[11px] uppercase leading-none">
+              <div aria-hidden="true" className="grid font-mono text-[10px] sm:text-[11px] font-bold uppercase leading-none">
                 <p className={`col-start-1 row-start-1 transition-opacity duration-300 ${open ? "opacity-0" : "opacity-100"}`}>{menuText}</p>
                 <p className={`col-start-1 row-start-1 transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0"}`}>{closeText}</p>
               </div>
-              <div aria-hidden="true" className="relative h-2 w-4">
-                <div className={`absolute left-0 h-px w-full bg-current transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] ${open ? "top-1/2 rotate-45" : "top-0"}`} />
-                <div className={`absolute left-0 h-px w-full bg-current transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] ${open ? "top-1/2 -rotate-45" : "bottom-0"}`} />
+              <div aria-hidden="true" className="relative h-2 w-3.5 shrink-0">
+                <div className={`absolute left-0 h-0.5 w-full bg-current transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] ${open ? "top-1/2 -translate-y-1/2 rotate-45" : "top-0"}`} />
+                <div className={`absolute left-0 h-0.5 w-full bg-current transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] ${open ? "top-1/2 -translate-y-1/2 -rotate-45" : "bottom-0"}`} />
               </div>
             </button>
           </div>
 
           {/* Mobile Main Navigation Row (Always Visible in Header on Small Screens) */}
-          <div className="flex md:hidden items-center justify-around w-full gap-1 pt-1.5 pb-0.5 border-t border-foreground/10 font-mono text-[11px]">
+          <div className="flex md:hidden items-center justify-around w-full gap-1 pt-1.5 pb-1 border-t border-foreground/10 font-mono text-[10px] sm:text-[11px] bg-background/50">
             {headerLinks.map((link) => {
               const active = isLinkActive(link.href, link.key);
               return (
@@ -245,7 +249,7 @@ const NavbarMenuPill = ({
                   key={`mobile-${link.key}`}
                   href={link.href}
                   onClick={link.onClick}
-                  className={`flex items-center gap-1 px-2.5 py-1 rounded-full transition-all duration-200 ${
+                  className={`flex items-center gap-1 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full transition-all duration-200 ${
                     active
                       ? "bg-foreground text-background font-bold shadow-sm"
                       : "text-foreground/80 hover:text-foreground"
