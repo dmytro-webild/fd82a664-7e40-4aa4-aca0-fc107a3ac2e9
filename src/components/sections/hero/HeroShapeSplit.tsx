@@ -209,7 +209,7 @@ const HeroShapeSplit = ({
                 <span className="text-muted-foreground/80">Scroll-Synced 3D</span>
               </div>
               <p className="text-xs text-foreground/85 leading-relaxed font-sans">
-                <strong className="text-foreground">"{displaySlogan}"</strong> — {t("hero_concept_desc")}
+                {t("hero_concept_desc")}
               </p>
               <div className="flex items-center justify-between pt-2 border-t border-border/40 font-mono text-[10px] text-muted-foreground uppercase">
                 <span className="text-foreground font-semibold">{t("hero_concept_step1")}</span>
