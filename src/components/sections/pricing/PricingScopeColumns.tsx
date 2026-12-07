@@ -4,7 +4,7 @@ import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { useLanguage } from "@/context/useLanguage";
 import { useKitMotion } from "@/components/kit/kitMotion";
-import { ChevronDown, ChevronUp, Check, Plus, Trash2, Sparkles, ArrowRight, ShieldCheck, Zap } from "lucide-react";
+import { ChevronDown, ChevronUp, Check, Plus, Trash2, Sparkles, ArrowRight, ShieldCheck, Zap, RefreshCw } from "lucide-react";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -1333,6 +1333,38 @@ const PricingScopeColumns = ({
               </button>
             ))}
           </div>
+
+          {/* Visual Legend for Payment Type Visual Distinction */}
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 p-3.5 border border-foreground/15 bg-card/60 backdrop-blur-md">
+            <div className="flex items-center gap-2">
+              <span className="font-mono text-xs uppercase font-bold text-foreground">
+                {isMk ? "Видови на плаќање:" : "Payment Structure Legend:"}
+              </span>
+            </div>
+            <div className="flex flex-wrap items-center gap-3 font-mono text-[11px]">
+              {/* One-Time Legend Item */}
+              <div className="flex items-center gap-2 px-3 py-1 border border-[var(--onetime-card-border)] bg-[var(--onetime-card-bg)] border-l-4 border-l-purple-500">
+                <Zap className="size-3 text-purple-400 shrink-0" />
+                <span className="font-bold text-[var(--onetime-badge-text)]">
+                  {isMk ? "⚡ ЕДНОКРАТНА ИСПЛАТА" : "⚡ ONE-TIME PAYMENT"}
+                </span>
+                <span className="text-muted-foreground text-[10px] hidden md:inline">
+                  ({isMk ? "Проект & Подесување" : "Project & Setup"})
+                </span>
+              </div>
+
+              {/* Monthly Legend Item */}
+              <div className="flex items-center gap-2 px-3 py-1 border border-[var(--monthly-card-border)] bg-[var(--monthly-card-bg)] border-l-4 border-l-cyan-500">
+                <RefreshCw className="size-3 text-cyan-400 shrink-0" />
+                <span className="font-bold text-[var(--monthly-badge-text)]">
+                  {isMk ? "🔄 МЕСЕЧНА НАТПЛАТА" : "🔄 MONTHLY SUBSCRIPTION"}
+                </span>
+                <span className="text-muted-foreground text-[10px] hidden md:inline">
+                  ({isMk ? "Месечен менаџмент & раст" : "Recurring Growth & Support"})
+                </span>
+              </div>
+            </div>
+          </div>
         </div>
 
         {/* 20% DISCOUNT ALL-IN-ONE COMPLETE DIGITAL PACKAGE BANNER */}
@@ -1440,10 +1472,11 @@ const PricingScopeColumns = ({
                     <div
                       key={pkg.id}
                       className={cn(
-                        "relative border transition-colors border-foreground/15",
-                        isInBuilder
-                          ? "bg-accent/10 border-accent/60"
-                          : "bg-card/40 hover:border-foreground/30"
+                        "relative border transition-all duration-300 backdrop-blur-md shadow-xs",
+                        pkg.billingType === "onetime"
+                          ? "bg-[var(--onetime-card-bg)] border-[var(--onetime-card-border)] border-l-4 border-l-purple-500 hover:border-purple-400"
+                          : "bg-[var(--monthly-card-bg)] border-[var(--monthly-card-border)] border-l-4 border-l-cyan-500 hover:border-cyan-400",
+                        isInBuilder && "ring-2 ring-emerald-500 border-emerald-500 shadow-md"
                       )}
                     >
                       {/* Main Aligned Row Content */}
@@ -1451,23 +1484,35 @@ const PricingScopeColumns = ({
 
                         {/* Left: Title, Badges & Client-Friendly Explanatory Sentence */}
                         <div className="flex-1 min-w-0">
-                          <div className="flex flex-wrap items-center gap-2 mb-1">
-                            <span className="text-base sm:text-lg font-medium text-foreground tracking-tight">
+                          <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                            <span className="text-base sm:text-lg font-bold text-foreground tracking-tight">
                               {isMk ? pkg.titleMk : pkg.titleEn}
                             </span>
+
+                            {/* DISTINCT PROMINENT PAYMENT TYPE BADGE */}
                             <span
                               className={cn(
-                                "font-mono text-[10px] uppercase font-semibold px-2 py-0.5 border",
+                                "font-mono text-[10px] sm:text-[11px] uppercase font-bold px-2.5 py-1 border flex items-center gap-1.5 shadow-xs",
                                 pkg.billingType === "onetime"
-                                  ? "bg-foreground/5 border-foreground/15 text-muted-foreground"
-                                  : "bg-blue-500/10 border-blue-500/30 text-blue-400"
+                                  ? "bg-[var(--onetime-badge-bg)] text-[var(--onetime-badge-text)] border-[var(--onetime-badge-border)]"
+                                  : "bg-[var(--monthly-badge-bg)] text-[var(--monthly-badge-text)] border-[var(--monthly-badge-border)]"
                               )}
                             >
-                              {pkg.billingType === "onetime" ? t("type_onetime") : t("type_monthly")}
+                              {pkg.billingType === "onetime" ? (
+                                <>
+                                  <Zap className="size-3 text-purple-400 shrink-0" />
+                                  <span>{isMk ? "⚡ ЕДНОКРАТНА ИСПЛАТА" : "⚡ ONE-TIME PAYMENT"}</span>
+                                </>
+                              ) : (
+                                <>
+                                  <RefreshCw className="size-3 text-cyan-400 shrink-0" />
+                                  <span>{isMk ? "🔄 МЕСЕЧНА НАТПЛАТА" : "🔄 MONTHLY SUBSCRIPTION"}</span>
+                                </>
+                              )}
                             </span>
 
                             {(pkg.badgeEn || pkg.badgeMk) && (
-                              <span className="font-mono text-[10px] uppercase px-2 py-0.5 bg-accent/10 border border-accent/20 text-accent font-semibold">
+                              <span className="font-mono text-[10px] uppercase px-2 py-0.5 bg-accent/15 border border-accent/30 text-accent font-semibold">
                                 {isMk ? pkg.badgeMk : pkg.badgeEn}
                               </span>
                             )}
@@ -1618,12 +1663,21 @@ const PricingScopeColumns = ({
                   {selectedPackages.map((pkg) => (
                     <div
                       key={pkg.id}
-                      className="flex items-center justify-between p-3 border border-foreground/15 bg-card/40 backdrop-blur-md font-mono text-xs text-foreground"
+                      className={cn(
+                        "flex items-center justify-between p-3 border backdrop-blur-md font-mono text-xs text-foreground",
+                        pkg.billingType === "onetime"
+                          ? "bg-[var(--onetime-card-bg)] border-[var(--onetime-card-border)] border-l-4 border-l-purple-500"
+                          : "bg-[var(--monthly-card-bg)] border-[var(--monthly-card-border)] border-l-4 border-l-cyan-500"
+                      )}
                     >
                       <div className="flex flex-col min-w-0 mr-2">
                         <span className="font-bold truncate">{isMk ? pkg.titleMk : pkg.titleEn}</span>
-                        <span className="text-[10px] text-muted-foreground">
-                          {pkg.billingType === "onetime" ? t("type_onetime") : t("type_monthly")} • {isMk ? pkg.priceLabelMk : pkg.priceLabelEn}
+                        <span className="text-[10px] font-semibold flex items-center gap-1">
+                          {pkg.billingType === "onetime" ? (
+                            <span className="text-[var(--onetime-badge-text)]">⚡ {t("type_onetime")}</span>
+                          ) : (
+                            <span className="text-[var(--monthly-badge-text)]">🔄 {t("type_monthly")}</span>
+                          )} • {isMk ? pkg.priceLabelMk : pkg.priceLabelEn}
                         </span>
                       </div>
                       <button
