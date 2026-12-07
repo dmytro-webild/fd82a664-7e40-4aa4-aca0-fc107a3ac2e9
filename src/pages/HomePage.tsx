@@ -13,7 +13,7 @@ import LoaderWordmarkHandoff from "@/components/loaders/LoaderWordmarkHandoff";
 import { useLanguage } from "@/context/useLanguage";
 
 export default function HomePage() {
-  const { t, language } = useLanguage();
+  const { t } = useLanguage();
 
   return (
     <>
@@ -211,92 +211,6 @@ export default function HomePage() {
           tag={t("pricing_home_tag")}
           title={t("pricing_home_title")}
           description={t("pricing_home_desc")}
-          items={[
-            {
-              title: t("pricing_start_title"),
-              description: t("pricing_start_desc"),
-              price: "€400",
-              period: t("pricing_start_period"),
-              specs: [
-                {
-                  label: language === "mk" ? "Опсег" : "Scope",
-                  value: language === "mk" ? "До 3 клучни страници" : "Up to 3 key pages"
-                },
-                {
-                  label: language === "mk" ? "Дизајн" : "Design",
-                  value: language === "mk" ? "Модерен прилагоден распоред" : "Custom modern layout"
-                },
-                {
-                  label: language === "mk" ? "Стратегија" : "Strategy",
-                  value: language === "mk" ? "Поставување аналитика" : "Analytics setup included"
-                },
-                {
-                  label: language === "mk" ? "Интеграции" : "Integrations",
-                  value: language === "mk" ? "Базично SEO подесување" : "SEO setup included"
-                }
-              ],
-              button: {
-                text: t("pricing_view_full"),
-                href: "/pricing"
-              }
-            },
-            {
-              title: t("pricing_biz_title"),
-              description: t("pricing_biz_desc"),
-              price: "€1,000",
-              period: t("pricing_biz_period"),
-              specs: [
-                {
-                  label: language === "mk" ? "Опсег" : "Scope",
-                  value: language === "mk" ? "До 7 клучни страници" : "Up to 7 key pages"
-                },
-                {
-                  label: language === "mk" ? "Дизајн" : "Design",
-                  value: language === "mk" ? "Напреден прилагоден распоред" : "Advanced custom layout"
-                },
-                {
-                  label: language === "mk" ? "Стратегија" : "Strategy",
-                  value: language === "mk" ? "Стратегија за содржина" : "Content strategy included"
-                },
-                {
-                  label: language === "mk" ? "Интеграции" : "Integrations",
-                  value: language === "mk" ? "CRM и Google профил" : "CRM and Google profile setup"
-                }
-              ],
-              button: {
-                text: t("pricing_view_full"),
-                href: "/pricing"
-              }
-            },
-            {
-              title: t("pricing_sig_title"),
-              description: t("pricing_sig_desc"),
-              price: "€1,500+",
-              period: t("pricing_sig_period"),
-              specs: [
-                {
-                  label: language === "mk" ? "Опсег" : "Scope",
-                  value: language === "mk" ? "Прилагодена архитектура" : "Custom site architecture"
-                },
-                {
-                  label: language === "mk" ? "Дизајн" : "Design",
-                  value: language === "mk" ? "Премиум уметничка насока" : "Signature art direction"
-                },
-                {
-                  label: language === "mk" ? "Стратегија" : "Strategy",
-                  value: language === "mk" ? "Усогласување на цел бренд" : "Full brand alignment"
-                },
-                {
-                  label: language === "mk" ? "Интеграции" : "Integrations",
-                  value: language === "mk" ? "Комплетно техничко подесување" : "Complete technical setup"
-                }
-              ],
-              button: {
-                text: t("pricing_view_full"),
-                href: "/pricing"
-              }
-            }
-          ]}
         />
       </div>
 
