@@ -166,27 +166,27 @@ const CATEGORIES_DATA: ServiceCategory[] = [
         noteMk: "Достапни се дополнителни додатоци за дополнителна прилагоденост."
       },
       {
-        id: "web_addon_multilang",
+        id: "web_addon_custom",
         categoryId: "web_dev",
-        titleEn: "Multi-Language Support (Add-on)",
-        titleMk: "Повеќејазична поддршка (Додаток)",
+        titleEn: "Custom Features & Add-ons",
+        titleMk: "Прилагодени функции и додатоци",
         billingType: "onetime",
-        price: 200,
-        priceLabelEn: "€200",
-        priceLabelMk: "€200",
+        price: 0,
+        priceLabelEn: "Upon Request",
+        priceLabelMk: "По барање",
         badgeEn: "Optional Add-on",
         badgeMk: "Опционен додаток",
-        summaryEn: "Expand your audience reach by offering seamless language switching with localized metadata.",
-        summaryMk: "Проширете го досегот со повеќејазична поддршка и локализирани метаподатоци.",
+        summaryEn: "Additional features and custom functionality are available upon request at an individually agreed price.",
+        summaryMk: "Дополнителни функции и прилагодена функционалност се достапни на барање по поединечно договорена цена.",
         deliverablesEn: [
-          "Complete i18n localization framework setup",
-          "Language switcher UI component integration",
-          "Multi-language SEO metadata & URL structure"
+          "Custom feature scoping & technical architecture",
+          "Individually agreed project pricing & milestones",
+          "Dedicated integration, testing & ongoing support"
         ],
         deliverablesMk: [
-          "Комплетна i18n локализациска рамка",
-          "Прекинувач за јазик во навигацијата",
-          "Повеќејазична SEO структура и метаподатоци"
+          "Дефинирање на прилагодени функции и архитектура",
+          "Поединечно договорена цена и временска рамка",
+          "Посветена интеграција, тестирање и поддршка"
         ]
       }
     ]
@@ -315,6 +315,32 @@ const CATEGORIES_DATA: ServiceCategory[] = [
     descEn: "Search engine optimization and organic performance monitoring tailored exclusively for WEBNEX-built websites.",
     descMk: "Оптимизација за пребарувачи и мониторинг на органски раст ексклузивно за веб-страници изработени од WEBNEX.",
     packages: [
+      {
+        id: "seo_setup",
+        categoryId: "seo_services",
+        titleEn: "SEO Setup",
+        titleMk: "SEO Подесување",
+        billingType: "onetime",
+        price: 150,
+        priceLabelEn: "€150",
+        priceLabelMk: "€150",
+        badgeEn: "One-Time Setup",
+        badgeMk: "Еднократно подесување",
+        summaryEn: "Initial technical SEO setup, site indexing, Search Console configuration, and baseline keyword setup for your website.",
+        summaryMk: "Почетно техничко SEO подесување, индексирање, Search Console конфигурација и поставеност на клучни зборови.",
+        deliverablesEn: [
+          "Google Search Console & sitemap submission",
+          "Initial technical SEO audit & site indexing",
+          "Meta tag structure & baseline keyword setup"
+        ],
+        deliverablesMk: [
+          "Google Search Console и поднесување sitemap",
+          "Почетна техничка SEO анализа и индексирање",
+          "Мета тагови и основно подесување на клучни зборови"
+        ],
+        timelineEn: "3 – 5 Days",
+        timelineMk: "3 – 5 Дена"
+      },
       {
         id: "seo_essentials",
         categoryId: "seo_services",
@@ -478,12 +504,12 @@ const CATEGORIES_DATA: ServiceCategory[] = [
         categoryId: "gbp_management",
         titleEn: "Premium Visibility",
         titleMk: "Премиум Видливост",
-        billingType: "onetime",
-        price: 0,
-        priceLabelEn: "Custom Quote",
-        priceLabelMk: "По барање",
-        badgeEn: "Tailored Multi-Location",
-        badgeMk: "Повеќе локации",
+        billingType: "monthly",
+        price: 150,
+        priceLabelEn: "€150 / mo",
+        priceLabelMk: "€150 / мес.",
+        badgeEn: "Premium Tier",
+        badgeMk: "Премиум ниво",
         summaryEn: "Custom strategic visibility plan covering multi-location management, geo-grid tracking, and active local reputation campaigns.",
         summaryMk: "Прилагодена стратегија за управување со повеќе локации, гео-мрежно следење и локална репутација.",
         deliverablesEn: [
@@ -510,101 +536,185 @@ const CATEGORIES_DATA: ServiceCategory[] = [
     descMk: "Архитектура на продажни инки, автоматизација на лидови и сегментација на клиентска база.",
     packages: [
       {
-        id: "crm_setup",
+        id: "crm_basic_setup",
         categoryId: "crm_management",
-        titleEn: "CRM Setup & Automation",
-        titleMk: "CRM Подесување & Автоматизација",
+        titleEn: "Basic CRM Setup & Automation",
+        titleMk: "Основно CRM Подесување & Автоматизација",
         billingType: "onetime",
         price: 150,
         priceLabelEn: "€150",
         priceLabelMk: "€150",
-        badgeEn: "Pipeline Setup",
-        badgeMk: "Подесување инка",
-        summaryEn: "Initial lead pipeline design, web form integration, lead auto-assignment, and automated welcome notifications.",
-        summaryMk: "Креирање на продажна инка, поврзување со веб форми и автоматско распределување на лидови.",
+        badgeEn: "One-Time Setup",
+        badgeMk: "Еднократно подесување",
+        summaryEn: "Initial lead pipeline setup, web form integration, lead auto-assignment, and automated welcome notifications.",
+        summaryMk: "Основно подесување на продажна инка, поврзување веб форми и автоматско доделување на лидови.",
         deliverablesEn: [
-          "Lead pipeline architecture & stage creation",
-          "Website form integration & lead auto-assignment",
-          "Initial welcome email workflow & notification triggers"
+          "Lead pipeline architecture & stage setup",
+          "Website form integration & lead capture",
+          "Initial automated welcome email triggers"
         ],
         deliverablesMk: [
           "Архитектура на продажни инки и фази",
-          "Интеграција со веб форми и доделување лидови",
-          "Подесување на автоматизирани имејл пораки"
+          "Интеграција со веб форми и собирање лидови",
+          "Автоматизирани имејл известувања"
         ],
         timelineEn: "3 – 5 Days",
         timelineMk: "3 – 5 Дена"
       },
       {
-        id: "crm_mgmt",
+        id: "crm_advanced_setup",
         categoryId: "crm_management",
-        titleEn: "CRM Ongoing Management",
-        titleMk: "CRM Месечно управување",
+        titleEn: "Advanced CRM Setup",
+        titleMk: "Напредно CRM Подесување",
+        billingType: "onetime",
+        price: 300,
+        priceLabelEn: "€300",
+        priceLabelMk: "€300",
+        badgeEn: "Full Architecture",
+        badgeMk: "Комплетна архитектура",
+        summaryEn: "Custom multi-pipeline architecture, custom deal stages, advanced contact fields, and multi-channel lead routing.",
+        summaryMk: "Прилагодена архитектура за повеќе продажни инки, напредни полиња за контакти и автоматизирано рутирање.",
+        deliverablesEn: [
+          "Multi-pipeline deal architecture & stages",
+          "Custom contact fields, tags & segmentation",
+          "Multi-channel lead routing & integration"
+        ],
+        deliverablesMk: [
+          "Архитектура со повеќе продажни инки",
+          "Прилагодени полиња, ознаки и сегментација",
+          "Мули-канално рутирање на лидови"
+        ],
+        timelineEn: "1 Week",
+        timelineMk: "1 Недела"
+      },
+      {
+        id: "crm_training",
+        categoryId: "crm_management",
+        titleEn: "CRM Training for Employees",
+        titleMk: "CRM Обука за Вработени",
+        billingType: "onetime",
+        price: 75,
+        priceLabelEn: "€75",
+        priceLabelMk: "€75",
+        badgeEn: "Team Onboarding",
+        badgeMk: "Обука за тим",
+        summaryEn: "Interactive employee training session covering lead management, pipeline updates, contact tagging, and daily CRM workflows.",
+        summaryMk: "Интерактивна обука за вработени за ракување со лидови, ажурирање на продажни фази и секојдневни процеси.",
+        deliverablesEn: [
+          "Live team training session & system walkthrough",
+          "Best practice CRM operational guidelines",
+          "Q&A session & user reference material"
+        ],
+        deliverablesMk: [
+          "Обука во живо за тимот и упатства за работа",
+          "Водич за најдобри практики во CRM",
+          "Сесија за прашања и одговори"
+        ]
+      },
+      {
+        id: "crm_automations_setup",
+        categoryId: "crm_management",
+        titleEn: "CRM Automations Setup",
+        titleMk: "Подесување на CRM Автоматизации",
+        billingType: "onetime",
+        price: 200,
+        priceLabelEn: "€200",
+        priceLabelMk: "€200",
+        badgeEn: "Custom Workflows",
+        badgeMk: "Прилагодени процеси",
+        summaryEn: "Creation of automated task assignment, deal stage movement triggers, follow-up reminders, and team alert notifications.",
+        summaryMk: "Креирање на автоматизирани задачи, движење на зделки по фази, потсетници и известувања за тимот.",
+        deliverablesEn: [
+          "Custom deal stage transition triggers",
+          "Automated follow-up tasks & reminders",
+          "Internal team notifications & alerts"
+        ],
+        deliverablesMk: [
+          "Автоматски тригери за фази на зделки",
+          "Автоматизирани задачи и потсетници",
+          "Известувања и предупредувања за тимот"
+        ]
+      },
+      {
+        id: "crm_care_basic",
+        categoryId: "crm_management",
+        titleEn: "Basic CRM Care",
+        titleMk: "Основна CRM Грижа",
         billingType: "monthly",
-        price: 100,
-        priceLabelEn: "€100 / mo",
-        priceLabelMk: "€100 / мес.",
-        badgeEn: "Monthly Optimization",
-        badgeMk: "Месечна оптимизација",
-        summaryEn: "Lead funnel tracking, database tag segmentation, email automation maintenance, and conversion workflow optimization.",
-        summaryMk: "Следење на продажни инки, сегментација на базата и оптимизација на автоматизирани процеси.",
+        price: 80,
+        priceLabelEn: "€80 / mo",
+        priceLabelMk: "€80 / мес.",
+        badgeEn: "Essential Maintenance",
+        badgeMk: "Основно одржување",
+        summaryEn: "Essential CRM system maintenance, continuous data organization, sales pipeline checks, technical support, and monthly performance reports.",
+        summaryMk: "Основно одржување на CRM системот, организација на податоци, проверка на продажни инки и техничка поддршка.",
         deliverablesEn: [
-          "Lead funnel tracking & conversion monitoring",
-          "Email automation updates & database tag segmentation",
-          "Integration maintenance & workflow optimization"
+          "System checks & regular maintenance",
+          "Data organization & contact updates",
+          "Sales pipeline checks & hygiene",
+          "Technical support & monthly report"
         ],
         deliverablesMk: [
-          "Следење на продажни инки и конверзии",
-          "Надградби на автоматизација и сегментација",
-          "Оптимизација на работните процеси"
+          "Системски проверки и редовно одржување",
+          "Организација и ажурирање на податоци",
+          "Проверка на продажна инка",
+          "Техничка поддршка и месечен извештај"
         ]
       },
       {
-        id: "crm_addon_leadpipe",
+        id: "crm_care_growth",
         categoryId: "crm_management",
-        titleEn: "Lead Pipeline Integration (Add-on)",
-        titleMk: "Интеграција на канали за лидови (Додаток)",
-        billingType: "onetime",
-        price: 100,
-        priceLabelEn: "€100",
-        priceLabelMk: "€100",
-        badgeEn: "Optional Add-on",
-        badgeMk: "Опционен додаток",
-        summaryEn: "Direct connection of external advertising channels (Facebook Ads, LinkedIn, WhatsApp) into your CRM pipeline.",
-        summaryMk: "Директно поврзување на надворешни рекламни канали (Facebook, LinkedIn, WhatsApp) со вашиот CRM.",
-        deliverablesEn: [
-          "Multi-channel ad account integration (Meta/LinkedIn)",
-          "Instant lead capture webhook setup",
-          "Automated lead routing & notification alerts"
-        ],
-        deliverablesMk: [
-          "Интеграција со рекламни сметки (Meta/LinkedIn)",
-          "Моментално зачувување лидови преку webhook",
-          "Автоматизирани известувања до тимот"
-        ]
-      },
-      {
-        id: "crm_addon_workflows",
-        categoryId: "crm_management",
-        titleEn: "Advanced Workflow Automation (Add-on)",
-        titleMk: "Напредна автоматизација (Додаток)",
-        billingType: "onetime",
+        titleEn: "Growth CRM Management",
+        titleMk: "CRM Управување за Раст",
+        billingType: "monthly",
         price: 150,
-        priceLabelEn: "€150",
-        priceLabelMk: "€150",
-        badgeEn: "Optional Add-on",
-        badgeMk: "Опционен додаток",
-        summaryEn: "Build multi-step automated email sequences and deal movement triggers based on customer action points.",
-        summaryMk: "Креирање на автоматизирани имејл серии со повеќе чекори и автоматски задачи за продажба.",
+        priceLabelEn: "€150 / mo",
+        priceLabelMk: "€150 / мес.",
+        badgeEn: "Growth Tier",
+        badgeMk: "Ниво на раст",
+        summaryEn: "Includes all Basic CRM Care features plus active sales pipeline management, contact organization & segmentation, 2 simple custom automations, sales activity monitoring, and monthly strategy support.",
+        summaryMk: "Ги вклучува сите од Основна CRM Грижа плус управување со продажна инка, сегментација, 2 автоматизации и мониторинг.",
         deliverablesEn: [
-          "Multi-branch conditional automation paths",
-          "Custom deal stage triggers & automated task creation",
-          "Internal team reminder notifications & tracking"
+          "Includes all Basic CRM Care features",
+          "Sales pipeline management & deal movement",
+          "Contact organization & targeted segmentation",
+          "2 Simple custom workflow automations",
+          "Sales activity monitoring, monthly analysis & support"
         ],
         deliverablesMk: [
-          "Автоматизирани патеки со повеќе услови",
-          "Креирање автоматски задачи според статус",
-          "Известувања и потсетници за вработените"
+          "Ги вклучува сите карактеристики од Основна CRM Грижа",
+          "Управување со продажна инка и зделки",
+          "Организација и сегментација на контакти",
+          "2 Едностави прилагодени автоматизации",
+          "Мониторинг на продажни активности и анализа"
+        ]
+      },
+      {
+        id: "crm_care_premium",
+        categoryId: "crm_management",
+        titleEn: "Premium CRM Care",
+        titleMk: "Премиум CRM Грижа",
+        billingType: "monthly",
+        price: 250,
+        priceLabelEn: "€250 / mo",
+        priceLabelMk: "€250 / мес.",
+        badgeEn: "Premium Optimization",
+        badgeMk: "Премиум оптимизација",
+        summaryEn: "Includes all Growth CRM Management features plus 5 simple custom automations, advanced customer segmentation, sales process optimization, conversion/sales tracking, and custom reports/dashboards.",
+        summaryMk: "Ги вклучува сите од CRM за Раст плус 5 автоматизации, напредна сегментација, оптимизација на процеси и извештаи.",
+        deliverablesEn: [
+          "Includes all Growth CRM Management features",
+          "5 Simple custom workflow automations",
+          "Advanced customer segmentation & profiling",
+          "Sales process optimization & funnel tuning",
+          "Conversion & sales tracking with custom dashboards"
+        ],
+        deliverablesMk: [
+          "Ги вклучува сите карактеристики од CRM Управување за Раст",
+          "5 Едностави прилагодени автоматизации",
+          "Напредна сегментација и профилирање",
+          "Оптимизација на продажен процес",
+          "Следење на конверзии и контролни табли"
         ]
       }
     ]
@@ -620,78 +730,94 @@ const CATEGORIES_DATA: ServiceCategory[] = [
     descMk: "Стратешко позиционирање на бренд, дефинирање пораки и архитектура за пазарен авторитет.",
     packages: [
       {
-        id: "brand_positioning",
+        id: "brand_foundation",
         categoryId: "brand_strategy",
-        titleEn: "Brand Strategy & Positioning",
-        titleMk: "Стратегија на бренд & Позиционирање",
+        titleEn: "Brand Foundation",
+        titleMk: "Основа на Бренд",
         billingType: "onetime",
-        price: 1000,
-        priceLabelEn: "€1,000",
-        priceLabelMk: "€1,000",
-        badgeEn: "Core Foundation",
+        price: 300,
+        priceLabelEn: "€300",
+        priceLabelMk: "€300",
+        badgeEn: "Essential Foundation",
         badgeMk: "Основен систем",
-        summaryEn: "Comprehensive strategic brand architecture defining core market positioning, target audience personas, and messaging framework.",
-        summaryMk: "Сеопфатна рамка за дефинирање на пазарната позиција, целната публика и клучните пораки.",
+        summaryEn: "Essential brand framework including brand analysis, target audience definition, purpose/values, unique value proposition, basic competitor analysis, positioning recommendations, and a strategic document.",
+        summaryMk: "Основна бренд рамка: анализа на бренд, дефинирање целна публика, вредности, уникатна вредност, анализа на конкуренција и стратешки документ.",
         deliverablesEn: [
-          "Complete brand positioning & value proposition matrix",
-          "Target audience persona mapping & core messaging",
-          "Brand voice, identity direction & market analysis"
+          "Brand analysis & target audience identification",
+          "Brand purpose, core values & unique value proposition",
+          "Basic competitor analysis & positioning recommendations",
+          "Comprehensive strategic brand document"
         ],
         deliverablesMk: [
-          "Матрица за позиционирање на бренд и вредности",
-          "Мапирање на целна публика и пораки",
-          "Глас на брендот, визуелна насока и пазарна анализа"
+          "Анализа на бренд и дефинирање на целна публика",
+          "Цел, вредности и уникатна вредност на брендот",
+          "Основна анализа на конкуренција и препораки",
+          "Сеопфатен стратешки документ за брендот"
+        ],
+        timelineEn: "1 – 2 Weeks",
+        timelineMk: "1 – 2 Недели"
+      },
+      {
+        id: "brand_strategy_full",
+        categoryId: "brand_strategy",
+        titleEn: "Brand Strategy",
+        titleMk: "Стратегија на Бренд",
+        billingType: "onetime",
+        price: 500,
+        priceLabelEn: "€500",
+        priceLabelMk: "€500",
+        badgeEn: "Complete Strategy",
+        badgeMk: "Комплетна стратегија",
+        summaryEn: "Includes everything in Brand Foundation, plus detailed market research, analysis of 3–5 competitors, ideal customer profile, positioning statement, brand personality/archetype, brand voice/tone, key messages, communication guidelines, and differentiation recommendations.",
+        summaryMk: "Ги вклучува сите точки од Основа на Бренд, плус детално истражување, анализа на 3-5 конкуренти, профил на купувач, глас/тон и насоки.",
+        deliverablesEn: [
+          "Includes all Brand Foundation deliverables",
+          "Detailed market research & analysis of 3–5 competitors",
+          "Ideal customer profile & positioning statement",
+          "Brand personality/archetype, tone of voice & key messages",
+          "Communication guidelines & market differentiation recommendations"
+        ],
+        deliverablesMk: [
+          "Ги вклучува сите испораки од Основа на Бренд",
+          "Детално истражување и анализа на 3–5 конкуренти",
+          "Профил на идеален купувач и позиционирање",
+          "Архетип на бренд, глас/тон и клучни пораки",
+          "Упатства за комуникација и диференцијација"
         ],
         timelineEn: "2 – 3 Weeks",
         timelineMk: "2 – 3 Недели"
       },
       {
-        id: "brand_addon_book",
+        id: "brand_development",
         categoryId: "brand_strategy",
-        titleEn: "Brand Book & Identity Guidelines (Add-on)",
-        titleMk: "Бренд Книга & Правила за Идентитет (Додаток)",
+        titleEn: "Brand Development",
+        titleMk: "Развој на Бренд",
         billingType: "onetime",
-        price: 500,
-        priceLabelEn: "€500",
-        priceLabelMk: "€500",
-        badgeEn: "Optional Add-on",
-        badgeMk: "Опционен додаток",
-        summaryEn: "An official PDF brand manual specifying logo clear space, typography rules, color tokens, and design standards.",
-        summaryMk: "Официјален PDF прирачник со сите правила за логото, боите, типографијата и дизајнот.",
+        price: 850,
+        priceLabelEn: "€850",
+        priceLabelMk: "€850",
+        badgeEn: "Full Brand System",
+        badgeMk: "Комплетен бренд систем",
+        summaryEn: "Includes everything in Brand Strategy, plus in-depth market research, audience segmentation, customer personas, customer journey mapping, differentiation strategy, brand architecture, messaging framework, multi-channel communication strategy, 90-day action plan, and final presentation/consultation.",
+        summaryMk: "Ги вклучува сите точки од Стратегија на Бренд, плус длабоко истражување, сегментација, мапирање на патеката, 90-дневен план и презентација.",
         deliverablesEn: [
-          "Official brand identity PDF guidelines document",
-          "Logo sizing, spacing & clear space rules",
-          "Typography hierarchy & color palette tokens"
+          "Includes all Brand Strategy deliverables",
+          "In-depth market research & advanced audience segmentation",
+          "Detailed customer personas & customer journey mapping",
+          "Differentiation strategy & full brand architecture",
+          "Complete messaging framework & multi-channel strategy",
+          "90-day execution action plan & final presentation consultation"
         ],
         deliverablesMk: [
-          "Официјален PDF водич за брендирање",
-          "Правила за димензии и користење на логото",
-          "Типографска хиерархија и бои"
-        ]
-      },
-      {
-        id: "brand_addon_visual",
-        categoryId: "brand_strategy",
-        titleEn: "Visual Tone & Asset Directions (Add-on)",
-        titleMk: "Визуелен Тон & Упатства за Слики (Додаток)",
-        billingType: "onetime",
-        price: 400,
-        priceLabelEn: "€400",
-        priceLabelMk: "€400",
-        badgeEn: "Optional Add-on",
-        badgeMk: "Опционен додаток",
-        summaryEn: "Curated imagery moodboards, custom icon style guidelines, and social media media asset direction.",
-        summaryMk: "Селектирани идеи за фотографии, илустрации, стил на икони и темплејти за социјални мрежи.",
-        deliverablesEn: [
-          "Photography & imagery visual direction moodboards",
-          "Custom iconography style & illustration guidelines",
-          "Social media visual template layout directions"
+          "Ги вклучува сите испораки од Стратегија на Бренд",
+          "Длабоко истражување и напредна сегментација",
+          "Персони на купувачи и мапирање на патувањето",
+          "Стратегија за диференцијација и архитектура",
+          "Рамка за пораки и мулти-канална стратегија",
+          "90-дневен акционен план и финална презентација"
         ],
-        deliverablesMk: [
-          "Табли со идеи за визуелната насока на сликите",
-          "Стилски упатства за икони и илустрации",
-          "Упатства за дизајн на социјалните мрежи"
-        ]
+        timelineEn: "3 – 4 Weeks",
+        timelineMk: "3 – 4 Недели"
       }
     ]
   },
@@ -704,31 +830,65 @@ const CATEGORIES_DATA: ServiceCategory[] = [
     titleMk: "Маркетинг стратегија и планирање",
     descEn: "Strategic marketing roadmaps, campaign funnel architecture, acquisition channel selection, and scaling plans.",
     descMk: "Маркетинг мапи, архитектура на кампањи, избор на канали и развојни стратегии за раст.",
-    rangeBadgeEn: "Range: €900 – €1,200",
-    rangeBadgeMk: "Опсег: €900 – €1,200",
+    rangeBadgeEn: "Range: €300 – €1,200",
+    rangeBadgeMk: "Опсег: €300 – €1,200",
     packages: [
+      {
+        id: "mkt_foundation",
+        categoryId: "marketing_strategy",
+        titleEn: "Marketing Foundation",
+        titleMk: "Маркетинг Основа",
+        billingType: "onetime",
+        price: 300,
+        priceLabelEn: "€300",
+        priceLabelMk: "€300",
+        badgeEn: "Starter Strategy",
+        badgeMk: "Почетна стратегија",
+        summaryEn: "Basic marketing analysis, target audience analysis, basic competitor analysis, clear marketing goals, recommended promotional channels, basic strategy, and a 30-day action plan.",
+        summaryMk: "Основна анализа на маркетинг, целна публика, анализа на конкуренција, цели, препорачани канали и 30-дневен план.",
+        deliverablesEn: [
+          "Basic marketing environment & target audience analysis",
+          "Basic competitor analysis & marketing goals definition",
+          "Recommended channel selection & basic execution strategy",
+          "Structured 30-day marketing action plan"
+        ],
+        deliverablesMk: [
+          "Основна анализа на маркетинг и целна публика",
+          "Анализа на конкуренција и дефинирање цели",
+          "Избор на канали и основна извршна стратегија",
+          "Структуиран 30-дневен акционен план"
+        ],
+        timelineEn: "1 Week",
+        timelineMk: "1 Недела"
+      },
       {
         id: "mkt_strategy",
         categoryId: "marketing_strategy",
         titleEn: "Marketing Strategy",
         titleMk: "Маркетинг Стратегија",
         billingType: "onetime",
-        price: 900,
-        priceLabelEn: "€900",
-        priceLabelMk: "€900",
+        price: 600,
+        priceLabelEn: "€600",
+        priceLabelMk: "€600",
         badgeEn: "Core Strategy",
         badgeMk: "Основна стратегија",
-        summaryEn: "A structured marketing roadmap defining key promotional channels, campaign funnels, and initial budget allocation.",
-        summaryMk: "Структуиран план за маркетинг кој ги дефинира каналите, инките за кампањи и буџетот.",
+        summaryEn: "Includes everything in Marketing Foundation, plus in-depth market research, up to 5 competitor analyses, customer segmentation, customer journey mapping, objectives/KPIs, channel strategy, content/campaign direction, paid advertising strategy, basic budget planning, 60-day action plan, and final presentation/consultation.",
+        summaryMk: "Ги вклучува сите точки од Маркетинг Основа, плус длабоко истражување, 5 конкуренти, KPI метрики, платено рекламирање и 60-дневен план.",
         deliverablesEn: [
-          "Comprehensive marketing strategy roadmap",
-          "Target channel evaluation & audience profiling",
-          "Campaign funnel architecture & budget allocation"
+          "Includes all Marketing Foundation deliverables",
+          "In-depth market research & analysis of up to 5 competitors",
+          "Customer segmentation & customer journey mapping",
+          "Marketing objectives, KPIs & channel strategy matrix",
+          "Content & campaign direction with paid advertising strategy",
+          "Basic budget planning, 60-day action plan & final presentation consultation"
         ],
         deliverablesMk: [
-          "Сеопфатна стратешка мапа за маркетинг",
-          "Избор на канали и профилирање на публика",
-          "Архитектура на кампањи и распределба на буџет"
+          "Ги вклучува сите испораки од Маркетинг Основа",
+          "Длабоко истражување и анализа на до 5 конкуренти",
+          "Сегментација на купувачи и мапирање на патеката",
+          "Маркетинг цели, KPI и матрица на канали",
+          "Насока за содржина и стратегија за рекламирање",
+          "Планирање буџет, 60-дневен план и консултација"
         ],
         timelineEn: "2 Weeks",
         timelineMk: "2 Недели"
@@ -740,21 +900,27 @@ const CATEGORIES_DATA: ServiceCategory[] = [
         titleMk: "Маркетинг Стратегија за Раст",
         billingType: "onetime",
         price: 1200,
-        priceLabelEn: "€1,200",
-        priceLabelMk: "€1,200",
+        priceLabelEn: "€900 – €1,200",
+        priceLabelMk: "€900 – €1,200",
         badgeEn: "Full Scale Growth",
         badgeMk: "Комплетен раст",
-        summaryEn: "Expanded growth marketing strategy featuring conversion rate optimization, omni-channel acquisition, and 12-month scaling targets.",
-        summaryMk: "Проширена стратегија за раст со оптимизација на конверзии, аквизиција на клиенти и развојни патеки.",
+        summaryEn: "Includes everything in Marketing Strategy, plus in-depth competitor analysis, advanced audience segmentation, multi-channel strategy, customer acquisition/retention, campaign funnel planning, paid media budget allocation, 6-month roadmap, KPI performance framework, and consultation/presentation.",
+        summaryMk: "Ги вклучува сите точки од Маркетинг Стратегија, плус мулти-канална стратегија, аквизиција/задржување, буџет за медиуми и 6-месечна мапа.",
         deliverablesEn: [
-          "Full-scale growth marketing plan & execution framework",
-          "Conversion Rate Optimization (CRO) architecture",
-          "Omni-channel expansion roadmap & performance KPIs"
+          "Includes all Marketing Strategy deliverables",
+          "In-depth competitor analysis & advanced audience segmentation",
+          "Multi-channel strategy for customer acquisition & retention",
+          "Campaign funnel planning & paid media budget allocation",
+          "6-month strategic execution roadmap & KPI performance framework",
+          "Dedicated strategy consultation & executive presentation"
         ],
         deliverablesMk: [
-          "Комплетен план за раст и рамка за изведба",
-          "Оптимизација на конверзии (CRO)",
-          "Мапа за проширување на канали и KPI метрики"
+          "Ги вклучува сите испораки од Маркетинг Стратегија",
+          "Длабока анализа на конкуренција и сегментација",
+          "Мулти-канална стратегија за аквизиција и задржување",
+          "Планирање на инки за кампањи и алокација на буџет",
+          "6-месечна стратешка мапа и KPI рамка за перформанси",
+          "Посветена консултација и финална презентација"
         ],
         timelineEn: "2 – 3 Weeks",
         timelineMk: "2 – 3 Недели"
@@ -1048,9 +1214,9 @@ const PricingScopeColumns = ({
   // Claim 20% Discount All-In-One Complete Digital Package Handler
   const handleClaimAllInOne = () => {
     const allInOneIds = [
-      "brand_positioning",
+      "brand_foundation",
       "web_business",
-      "seo_essentials",
+      "seo_setup",
       "mkt_strategy",
       "gbp_setup",
       "ga4_setup"
