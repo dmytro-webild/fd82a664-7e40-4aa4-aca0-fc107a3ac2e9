@@ -100,41 +100,71 @@ export const translations = {
     // Dedicated Pricing Page (/pricing)
     pricing_page_tag: "05 / ЦЕНОВНИК И КРЕАТОР",
     pricing_page_title: "Транспарентно одредување цени за сите бизнис потреби.",
-    pricing_page_subtitle: "Истражете ги нашите поединечни услуги, креирајте сопствен пакет или искористете го нашиот Complete Digital Package со 40% попуст.",
+    pricing_page_subtitle: "Истражете ги нашите поединечни 9 категории на услуги, креирајте сопствен пакет со во живо пресметка или искористете го нашиот Complete Digital Package со 40% попуст.",
 
-    // Stage 1 - Price List
-    stage1_title: "ФАЗА 1 – ЛИСТА НА УСЛУГИ И ЦЕНИ",
-    stage1_subtitle: "Сите поединечни услуги со почетни цени и модели на плаќање.",
-    cat_all: "Сите услуги",
-    cat_web: "Веб развој",
-    cat_strategy: "Стратегија & Брендирање",
-    cat_marketing: "Маркетинг & Содржина",
-    cat_maintenance: "Одржување & Претплати",
-    cat_seo_analytics: "SEO & Аналитика",
+    // 9 Categories
+    cat_1_title: "1. Веб развој",
+    cat_1_desc: "Прилагодени веб-страници со високи перформанси, деловни платформи и скалабилни е-трговија решенија.",
+    cat_1_range: "Опсег: €500 – €2,000+",
+
+    cat_2_title: "2. Дигитална аналитика и перформанси",
+    cat_2_desc: "GA4 подесување, следење на конверзии, оптимизација на инки и извештаи за деловен раст.",
+
+    cat_3_title: "3. SEO Услуги",
+    cat_3_desc: "Технички аудити, оптимизација за пребарувачи, рангирање на клучени зборови и авторитет.",
+
+    cat_4_title: "4. Управување со Google Business Profile",
+    cat_4_desc: "Локална пребарувачка видливост, верификација на профил, Google Maps и оптимизација на рецензии.",
+
+    cat_5_title: "5. CRM Управување",
+    cat_5_desc: "Архитектура на продажни инки, автоматизација на лидови и сегментација на клиентска база.",
+
+    cat_6_title: "6. Брендирање и позиционирање",
+    cat_6_desc: "Стратешко позиционирање на бренд, дефинирање пораки и архитектура за пазарен авторитет.",
+
+    cat_7_title: "7. Маркетинг стратегија и планирање",
+    cat_7_desc: "Маркетинг мапи, архитектура на кампањи, избор на канали и развојни стратегии за раст.",
+
+    cat_8_title: "8. Стратегија и планирање содржина",
+    cat_8_desc: "Таргетирана содржина за социјални мрежи, графички објави, карусели и рилс видео стратегија.",
+
+    cat_9_title: "9. Одржување и поддршка на веб-страница",
+    cat_9_desc: "Редовни безбедносни ажурирања, резервни копии во облак, 24/7 мониторинг и технички измени.",
+
+    // General Row & Builder terms
     type_onetime: "Еднократна инвестиција",
     type_monthly: "Месечна претплата",
     btn_add_to_builder: "Додај во креатор",
     btn_in_builder: "Додадено во креатор",
     starting_from: "од",
+    view_deliverables: "Прикажи детали & испораки",
+    hide_deliverables: "Сокриј детали",
 
-    // Stage 2 - Build Your Own Package
-    stage2_title: "ФАЗА 2 – КРЕАТОР НА ПАКЕТ ПО ВАША МЕРКА",
-    stage2_subtitle: "Изберете ги потребните услуги и пресметајте ја вашата вкупна инвестиција во реално време.",
-    builder_onetime_total: "Вкупно еднократна инвестиција",
-    builder_monthly_total: "Вкупно месечна претплата",
-    builder_selected_items: "Избрани услуги",
-    builder_empty_msg: "Немате избрано услуги. Кликнете 'Додај во креатор' од листата погоре или изберете услуги од табелата.",
+    // Subscription Options
+    sub_monthly: "Месечно плаќање (Редовно)",
+    sub_flex: "Annual Flex (-20% попуст)",
+    sub_prepaid: "Annual Prepaid (-40% попуст)",
+    sub_flex_desc: "20% попуст со 12-месечен договор, плаќање месечно",
+    sub_prepaid_desc: "40% попуст при целосно годишно уплаќање однапред",
+
+    // Package Builder
+    stage2_title: "КРЕАТОР НА ПАКЕТ ПО ВАША МЕРКА",
+    stage2_subtitle: "Изберете ги потребните услуги, поставете го моделот на претплата и пресметајте ја вашата инвестиција во реално време.",
+    builder_onetime_total: "Еднократна инвестиција:",
+    builder_monthly_total: "Месечна претплата:",
+    builder_savings: "Вкупна годишна заштеда:",
+    builder_due_today: "Вкупно за уплата денес:",
+    builder_selected_items: "Избрани услуги во вашиот пакет",
+    builder_empty_msg: "Немате избрано услуги. Кликнете 'Додај во креатор' на некоја од услугите погоре.",
     builder_order_btn: "Порачај прилагоден пакет",
     builder_reset_btn: "Ресетирај избор",
     per_month: "/месец",
 
-    // Stage 3 - All-In-One Package & Subscriptions
-    stage3_title: "ФАЗА 3 – ALL-IN-ONE ПАКЕТ И МЕСЕЧНИ ПРЕТПЛАТИ",
-    stage3_subtitle: "Заштедете 40% со нашиот комплетен пакет или изберете флексибилна месечна поддршка.",
+    // All-in-One Digital Package
     allinone_badge: "40% ПОПУСТ",
-    allinone_title: "Комплетен дигитален пакет",
+    allinone_title: "Complete Digital Package",
     allinone_desc: "Сеопфатно дигитално решение кое ги комбинира сите клучни стратешки, дизајнерски и маркетинг услуги за максимален авторитет.",
-    allinone_includes: "Вклучува: Стратегија на бренд + Business Веб платформа + SEO Подесување + Маркетинг стратегија + Google Business Profile + GA4 Аналитика",
+    allinone_includes: "Вклучува: Стратегија на бренд (€1,000) + Business Веб платформа (€800) + SEO Подесување (€200) + Маркетинг стратегија (€900) + Google Business Profile (€100) + GA4 Аналитика (€200)",
     allinone_excludes_note: "*Забелешка: Пакетот не вклучува трошоци за хостинг, домен, лиценци за софтвер и рекламни буџети.",
     allinone_original: "Стандардна вредност:",
     allinone_discounted: "Промотивна цена:",
@@ -324,41 +354,71 @@ export const translations = {
     // Dedicated Pricing Page (/pricing)
     pricing_page_tag: "05 / PRICING & CONFIGURATOR",
     pricing_page_title: "Transparent pricing for all business ambitions.",
-    pricing_page_subtitle: "Explore individual services, configure your tailored package, or claim our All-in-One Complete Digital Package with a 40% discount.",
+    pricing_page_subtitle: "Explore our 9 structured service categories, build your tailored package with live calculation, or claim our All-in-One Complete Digital Package with a 40% discount.",
 
-    // Stage 1 - Price List
-    stage1_title: "STAGE 1 – SERVICE PRICE LIST",
-    stage1_subtitle: "Browse individual services with starting prices and investment structure.",
-    cat_all: "All Services",
-    cat_web: "Web Development",
-    cat_strategy: "Strategy & Branding",
-    cat_marketing: "Marketing & Content",
-    cat_maintenance: "Maintenance & Subscriptions",
-    cat_seo_analytics: "SEO & Analytics",
+    // 9 Categories
+    cat_1_title: "1. Web Development",
+    cat_1_desc: "High-performance custom sites, business platforms, and scalable e-commerce solutions.",
+    cat_1_range: "Range: €500 – €2,000+",
+
+    cat_2_title: "2. Digital Analytics and Performance",
+    cat_2_desc: "Custom GA4 property setup, GTM containers, conversion tracking, and monthly growth reporting.",
+
+    cat_3_title: "3. SEO Services",
+    cat_3_desc: "Comprehensive technical SEO health audits, keyword ranking, and link building authority.",
+
+    cat_4_title: "4. Google Business Profile Management",
+    cat_4_desc: "Local search presence, profile verification, maps optimization, and review management.",
+
+    cat_5_title: "5. CRM Management",
+    cat_5_desc: "Sales pipeline architecture, lead auto-assignment, and customer database segmentation.",
+
+    cat_6_title: "6. Brand Positioning and Strategy",
+    cat_6_desc: "Strategic positioning, messaging frameworks, target audience persona mapping, and brand architecture.",
+
+    cat_7_title: "7. Marketing Strategy and Planning",
+    cat_7_desc: "Strategic marketing roadmaps, campaign funnel architecture, channel selection, and growth scaling plans.",
+
+    cat_8_title: "8. Content Strategy and Planning",
+    cat_8_desc: "Targeted social media content creation, static graphics, carousel posts, and video strategy.",
+
+    cat_9_title: "9. Website Maintenance and Support",
+    cat_9_desc: "Technical security updates, continuous cloud backups, performance monitoring, and content edits.",
+
+    // General Row & Builder terms
     type_onetime: "One-time investment",
     type_monthly: "Monthly subscription",
     btn_add_to_builder: "Add to Builder",
     btn_in_builder: "Added in Builder",
     starting_from: "from",
+    view_deliverables: "View details & deliverables",
+    hide_deliverables: "Hide details",
 
-    // Stage 2 - Build Your Own Package
-    stage2_title: "STAGE 2 – BUILD YOUR OWN PACKAGE",
-    stage2_subtitle: "Select the exact services you need and calculate your total investment in real time.",
-    builder_onetime_total: "Total One-time Investment",
-    builder_monthly_total: "Total Monthly Subscription",
-    builder_selected_items: "Selected Services",
-    builder_empty_msg: "No services selected. Click 'Add to Builder' above or select services below.",
+    // Subscription Options
+    sub_monthly: "Monthly Billing (Regular)",
+    sub_flex: "Annual Flex (-20% discount)",
+    sub_prepaid: "Annual Prepaid (-40% discount)",
+    sub_flex_desc: "20% discount with 12-month commitment, paid monthly",
+    sub_prepaid_desc: "40% discount when paying full 12 months upfront",
+
+    // Package Builder
+    stage2_title: "BUILD YOUR CUSTOM PACKAGE",
+    stage2_subtitle: "Select the services you need, set your subscription plan, and calculate your total investment in real time.",
+    builder_onetime_total: "One-time Investment:",
+    builder_monthly_total: "Monthly Subscription:",
+    builder_savings: "Total Annual Savings:",
+    builder_due_today: "Total Due Today:",
+    builder_selected_items: "Selected Services in Your Package",
+    builder_empty_msg: "No services selected. Click 'Add to Builder' on any service above.",
     builder_order_btn: "Order Custom Package",
     builder_reset_btn: "Reset Selection",
     per_month: "/month",
 
-    // Stage 3 - All-In-One Package & Subscriptions
-    stage3_title: "STAGE 3 – ALL-IN-ONE PACKAGE & MONTHLY SUBSCRIPTIONS",
-    stage3_subtitle: "Save 40% with our complete package or choose flexible monthly retainer plans.",
+    // All-in-One Digital Package
     allinone_badge: "40% DISCOUNT",
     allinone_title: "Complete Digital Package",
     allinone_desc: "All-inclusive digital suite combining essential strategy, custom website build, and targeted growth services for maximum digital authority.",
-    allinone_includes: "Includes: Brand Strategy + Business Web Platform + SEO Setup + Marketing Strategy + Google Business Profile + GA4 Analytics",
+    allinone_includes: "Includes: Brand Strategy (€1,000) + Business Web Platform (€800) + SEO Setup (€200) + Marketing Strategy (€900) + Google Business Profile (€100) + GA4 Analytics (€200)",
     allinone_excludes_note: "*Note: Excludes hosting, domains, software licences, and advertising budgets.",
     allinone_original: "Standard Value:",
     allinone_discounted: "Discounted Price:",

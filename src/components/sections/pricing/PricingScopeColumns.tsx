@@ -1,407 +1,657 @@
 import { Fragment, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { useLanguage } from "@/context/useLanguage";
 import { useKitMotion } from "@/components/kit/kitMotion";
+import { ChevronDown, ChevronUp, Check, Plus, Trash2, Sparkles, ArrowRight, ShieldCheck, Zap } from "lucide-react";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-export interface ServiceTier {
-  labelEn: string;
-  labelMk: string;
-  price: number;
-  descEn?: string;
-  descMk?: string;
-}
-
-export interface ServiceFlipItem {
+export interface PackageItem {
   id: string;
-  category: "web" | "digital" | "maintenance" | "content";
+  categoryId: string;
   titleEn: string;
   titleMk: string;
-  
-  // Front details (One-Time Setup)
-  setupPrice: number | null; // null for custom quote or package-only
-  setupPriceLabelEn: string;
-  setupPriceLabelMk: string;
+  billingType: "onetime" | "monthly";
+  price: number;
+  priceLabelEn: string;
+  priceLabelMk: string;
+  badgeEn?: string;
+  badgeMk?: string;
   deliverablesEn: string[];
   deliverablesMk: string[];
-  pageCapacityEn: string;
-  pageCapacityMk: string;
-  timelineEn: string;
-  timelineMk: string;
-  addonsNoteEn?: string;
-  addonsNoteMk?: string;
-
-  // Back details (Monthly Recurring / Ongoing Management)
-  hasMonthlyOption: boolean;
-  monthlyPrice: number | null;
-  monthlyPriceLabelEn: string;
-  monthlyPriceLabelMk: string;
-  monthlyTiers?: ServiceTier[];
-  monthlyDescEn: string;
-  monthlyDescMk: string;
-  diffNoteEn?: string;
-  diffNoteMk?: string;
+  timelineEn?: string;
+  timelineMk?: string;
+  noteEn?: string;
+  noteMk?: string;
 }
 
-const SERVICES_DATA: ServiceFlipItem[] = [
-  // 1. WEB DEVELOPMENT (€500–€2,000+ Range)
+export interface ServiceCategory {
+  id: string;
+  numberTag: string;
+  titleEn: string;
+  titleMk: string;
+  descEn: string;
+  descMk: string;
+  rangeBadgeEn?: string;
+  rangeBadgeMk?: string;
+  packages: PackageItem[];
+}
+
+const CATEGORIES_DATA: ServiceCategory[] = [
+  // 1. Web Development
   {
-    id: "web_landing",
-    category: "web",
-    titleEn: "Landing Page",
-    titleMk: "Лендинг страница",
-    setupPrice: 500,
-    setupPriceLabelEn: "€500",
-    setupPriceLabelMk: "€500",
-    deliverablesEn: [
-      "1 High-converting custom landing page",
-      "Fully responsive & speed-optimized layout",
-      "Contact form & lead capture integration"
-    ],
-    deliverablesMk: [
-      "1 Прилагодена лендинг страница со висока конверзија",
-      "Целосно респонзивен и брз распоред",
-      "Интеграција на контакт форма и лидови"
-    ],
-    pageCapacityEn: "1 Core Page",
-    pageCapacityMk: "1 Клучна страница",
-    timelineEn: "1 – 2 Weeks",
-    timelineMk: "1 – 2 Недели",
-    addonsNoteEn: "Optional add-ons are available for further customization.",
-    addonsNoteMk: "Достапни се дополнителни додатоци за дополнителна прилагоденост.",
-    hasMonthlyOption: true,
-    monthlyPrice: 50,
-    monthlyPriceLabelEn: "€50 / mo",
-    monthlyPriceLabelMk: "€50 / мес.",
-    monthlyDescEn: "Basic Website Support & Maintenance: security patches, cloud backups, and uptime monitoring.",
-    monthlyDescMk: "Основно одржување и поддршка: безбедносни ажурирања, бекап и мониторинг.",
-    diffNoteEn: "One-time setup builds and launches your page. Monthly support keeps it secure, updated & online.",
-    diffNoteMk: "Еднократното подесување ја гради страницата. Месечното одржување ја одржува сигурна."
-  },
-  {
-    id: "web_business",
-    category: "web",
-    titleEn: "Business Website",
-    titleMk: "Бизнис веб-страница",
-    setupPrice: 800,
-    setupPriceLabelEn: "€800",
-    setupPriceLabelMk: "€800",
-    deliverablesEn: [
-      "5 – 7 Custom structured business pages",
-      "Modern brand positioning & responsive UI",
-      "CMS integration & basic SEO infrastructure"
-    ],
-    deliverablesMk: [
-      "5 – 7 Структурирани деловни страници",
-      "Модерно брендирање и респонзивен UI",
-      "CMS интеграција и основи за SEO"
-    ],
-    pageCapacityEn: "Up to 7 Pages",
-    pageCapacityMk: "До 7 Страници",
-    timelineEn: "2 – 3 Weeks",
-    timelineMk: "2 – 3 Недели",
-    addonsNoteEn: "Optional add-ons are available for further customization.",
-    addonsNoteMk: "Достапни се дополнителни додатоци за дополнителна прилагоденост.",
-    hasMonthlyOption: true,
-    monthlyPrice: 75,
-    monthlyPriceLabelEn: "€75 / mo",
-    monthlyPriceLabelMk: "€75 / мес.",
-    monthlyDescEn: "Standard Website Support: security updates, backups + 2 hours of monthly content edits.",
-    monthlyDescMk: "Стандардно одржување: безбедност, бекап + 2 часа месечни измени на содржина.",
-    diffNoteEn: "Initial setup delivers complete website platform. Monthly support provides ongoing edits and care.",
-    diffNoteMk: "Почетното подесување ја гради платформата. Месечната поддршка овозможува измени и поддршка."
-  },
-  {
-    id: "web_premium",
-    category: "web",
-    titleEn: "Premium Website",
-    titleMk: "Премиум веб-страница",
-    setupPrice: 1000,
-    setupPriceLabelEn: "€1,000",
-    setupPriceLabelMk: "€1,000",
-    deliverablesEn: [
-      "Up to 15 pages with 3D & interactive animations",
-      "Signature art direction & custom web components",
-      "Priority load speed & complete technical setup"
-    ],
-    deliverablesMk: [
-      "До 15 страници со 3D и интерактивни анимации",
-      "Премиум уметничка насока и прилагодени компоненти",
-      "Приоритетна брзина и комплетно техничко подесување"
-    ],
-    pageCapacityEn: "Up to 15 Pages",
-    pageCapacityMk: "До 15 Страници",
-    timelineEn: "3 – 4 Weeks",
-    timelineMk: "3 – 4 Недели",
-    addonsNoteEn: "Optional add-ons are available for further customization.",
-    addonsNoteMk: "Достапни се дополнителни додатоци за дополнителна прилагоденост.",
-    hasMonthlyOption: true,
-    monthlyPrice: 100,
-    monthlyPriceLabelEn: "€100 / mo",
-    monthlyPriceLabelMk: "€100 / мес.",
-    monthlyDescEn: "Advanced Website Support: priority care, 24/7 uptime monitoring, unlimited minor edits.",
-    monthlyDescMk: "Напредно одржување: приоритетна поддршка, 24/7 мониторинг, неограничени измени.",
-    diffNoteEn: "Setup delivers high-end custom web design. Monthly support guarantees 99.9% uptime & updates.",
-    diffNoteMk: "Подесувањето го испорачува високиот дизајн. Месечното одржување гарантира сигурност."
-  },
-  {
-    id: "web_ecommerce",
-    category: "web",
-    titleEn: "E-Commerce Website",
-    titleMk: "Е-трговија веб-продавница",
-    setupPrice: 2000,
-    setupPriceLabelEn: "From €2,000",
-    setupPriceLabelMk: "од €2,000",
-    deliverablesEn: [
-      "Scalable online store with payment gateway setup",
-      "Product catalog structure & order management",
-      "Mobile-optimized checkout & security setup"
-    ],
-    deliverablesMk: [
-      "Онлајн продавница со платежни картички",
-      "Каталог на производи и менаџмент на нарачки",
-      "Мобилна наплата и безбедносна конфигурација"
-    ],
-    pageCapacityEn: "Unlimited Products",
-    pageCapacityMk: "Неограничени производи",
-    timelineEn: "4 – 6 Weeks",
-    timelineMk: "4 – 6 Недели",
-    addonsNoteEn: "Optional add-ons are available for further customization.",
-    addonsNoteMk: "Достапни се дополнителни додатоци за дополнителна прилагоденост.",
-    hasMonthlyOption: true,
-    monthlyPrice: 150,
-    monthlyPriceLabelEn: "€150 / mo",
-    monthlyPriceLabelMk: "€150 / мес.",
-    monthlyDescEn: "E-Commerce Maintenance & Growth: payment monitoring, catalog updates & speed optimization.",
-    monthlyDescMk: "Одржување на е-продавница: следење на плаќања, каталог ажурирања и оптимизација.",
-    diffNoteEn: "Setup builds product store infrastructure. Monthly management supports live catalog & transactions.",
-    diffNoteMk: "Подесувањето ја гради продавницата. Месечното управување ги одржува трансакциите."
+    id: "web_dev",
+    numberTag: "01",
+    titleEn: "Web Development",
+    titleMk: "Веб развој",
+    descEn: "High-performance custom websites, business platforms, and scalable e-commerce solutions.",
+    descMk: "Прилагодени веб-страници со високи перформанси, деловни платформи и скалабилни е-трговија решенија.",
+    rangeBadgeEn: "Range: €500 – €2,000+",
+    rangeBadgeMk: "Опсег: €500 – €2,000+",
+    packages: [
+      {
+        id: "web_landing",
+        categoryId: "web_dev",
+        titleEn: "Landing Page",
+        titleMk: "Лендинг страница",
+        billingType: "onetime",
+        price: 500,
+        priceLabelEn: "€500",
+        priceLabelMk: "€500",
+        badgeEn: "1 Core Page • 1-2 Weeks",
+        badgeMk: "1 Клучна страница • 1-2 Недели",
+        deliverablesEn: [
+          "1 High-converting custom landing page",
+          "Fully responsive & speed-optimized layout",
+          "Contact form & lead capture integration"
+        ],
+        deliverablesMk: [
+          "1 Прилагодена лендинг страница со висока конверзија",
+          "Целосно респонзивен и брз распоред",
+          "Интеграција на контакт форма и лидови"
+        ],
+        timelineEn: "1 – 2 Weeks",
+        timelineMk: "1 – 2 Недели",
+        noteEn: "Optional add-ons are available for further customization.",
+        noteMk: "Достапни се дополнителни додатоци за дополнителна прилагоденост."
+      },
+      {
+        id: "web_business",
+        categoryId: "web_dev",
+        titleEn: "Business Website",
+        titleMk: "Бизнис веб-страница",
+        billingType: "onetime",
+        price: 800,
+        priceLabelEn: "€800",
+        priceLabelMk: "€800",
+        badgeEn: "Up to 7 Pages • 2-3 Weeks",
+        badgeMk: "До 7 Страници • 2-3 Недели",
+        deliverablesEn: [
+          "5–7 Custom structured business pages",
+          "Modern brand positioning & responsive UI",
+          "CMS integration & basic SEO infrastructure"
+        ],
+        deliverablesMk: [
+          "5–7 Структурирани деловни страници",
+          "Модерно брендирање и респонзивен UI",
+          "CMS интеграција и основи за SEO"
+        ],
+        timelineEn: "2 – 3 Weeks",
+        timelineMk: "2 – 3 Недели",
+        noteEn: "Optional add-ons are available for further customization.",
+        noteMk: "Достапни се дополнителни додатоци за дополнителна прилагоденост."
+      },
+      {
+        id: "web_premium",
+        categoryId: "web_dev",
+        titleEn: "Premium Website",
+        titleMk: "Премиум веб-страница",
+        billingType: "onetime",
+        price: 1000,
+        priceLabelEn: "€1,000",
+        priceLabelMk: "€1,000",
+        badgeEn: "Up to 15 Pages • 3-4 Weeks",
+        badgeMk: "До 15 Страници • 3-4 Недели",
+        deliverablesEn: [
+          "Up to 15 pages with 3D & interactive animations",
+          "Signature art direction & custom web components",
+          "Priority load speed & complete technical setup"
+        ],
+        deliverablesMk: [
+          "До 15 страници со 3D и интерактивни анимации",
+          "Премиум уметничка насока и прилагодени компоненти",
+          "Приоритетна брзина и комплетно техничко подесување"
+        ],
+        timelineEn: "3 – 4 Weeks",
+        timelineMk: "3 – 4 Недели",
+        noteEn: "Optional add-ons are available for further customization.",
+        noteMk: "Достапни се дополнителни додатоци за дополнителна прилагоденост."
+      },
+      {
+        id: "web_ecommerce",
+        categoryId: "web_dev",
+        titleEn: "E-Commerce Website",
+        titleMk: "Е-трговија веб-продавница",
+        billingType: "onetime",
+        price: 2000,
+        priceLabelEn: "from €2,000",
+        priceLabelMk: "од €2,000",
+        badgeEn: "Unlimited Products • 4-6 Weeks",
+        badgeMk: "Неограничени производи • 4-6 Недели",
+        deliverablesEn: [
+          "Scalable online store with payment gateway setup",
+          "Product catalog structure & order management",
+          "Mobile-optimized checkout & security setup"
+        ],
+        deliverablesMk: [
+          "Онлајн продавница со платежни картички",
+          "Каталог на производи и менаџмент на нарачки",
+          "Мобилна наплата и безбедносна конфигурација"
+        ],
+        timelineEn: "4 – 6 Weeks",
+        timelineMk: "4 – 6 Недели",
+        noteEn: "Optional add-ons are available for further customization.",
+        noteMk: "Достапни се дополнителни додатоци за дополнителна прилагоденост."
+      }
+    ]
   },
 
-  // 2. DIGITAL SETUP & MANAGEMENT
+  // 2. Digital Analytics and Performance
   {
-    id: "ds_ga4",
-    category: "digital",
-    titleEn: "Google Analytics (GA4)",
-    titleMk: "Google Аналитика (GA4)",
-    setupPrice: 200,
-    setupPriceLabelEn: "€200",
-    setupPriceLabelMk: "€200",
-    deliverablesEn: [
-      "Custom GA4 property setup & GTM container",
-      "Event conversion tracking & goal funnels",
-      "Custom analytics dashboard reporting"
-    ],
-    deliverablesMk: [
-      "Прилагодено GA4 подесување и GTM контејнер",
-      "Следење на конверзии и цели",
-      "Прилагодени извештаи и контролна табла"
-    ],
-    pageCapacityEn: "Full Site Analytics",
-    pageCapacityMk: "Аналитика на цел сајт",
-    timelineEn: "3 – 5 Days",
-    timelineMk: "3 – 5 Дена",
-    addonsNoteEn: "Optional add-ons available for further customization.",
-    addonsNoteMk: "Достапни се дополнителни додатоци за дополнителна прилагоденост.",
-    hasMonthlyOption: true,
-    monthlyPrice: 150,
-    monthlyPriceLabelEn: "€150 / mo",
-    monthlyPriceLabelMk: "€150 / мес.",
-    monthlyDescEn: "Analytics Management: monthly performance reporting, conversion funnel analysis & custom tracking.",
-    monthlyDescMk: "Управување со аналитика: месечни извештаи за перформанси, анализа на конверзии и следење.",
-    diffNoteEn: "Initial setup builds tracking setup. Monthly management turns raw metrics into strategic growth.",
-    diffNoteMk: "Подесувањето ја гради аналитиката. Месечното управување ги претвора податоците во раст."
-  },
-  {
-    id: "ds_seo",
-    category: "digital",
-    titleEn: "Search Engine Optimization (SEO)",
-    titleMk: "SEO Оптимизација",
-    setupPrice: 200,
-    setupPriceLabelEn: "€200",
-    setupPriceLabelMk: "€200",
-    deliverablesEn: [
-      "Comprehensive technical SEO health audit",
-      "On-page optimization & keyword structure",
-      "XML sitemaps, robots.txt & schema markup"
-    ],
-    deliverablesMk: [
-      "Комплетен технички SEO ревизорски извештај",
-      "On-page оптимизација и структура на клучни зборови",
-      "XML sitemaps, robots.txt и schema маркирање"
-    ],
-    pageCapacityEn: "Site-wide Technical SEO",
-    pageCapacityMk: "SEO на целосна страница",
-    timelineEn: "1 Week",
-    timelineMk: "1 Недела",
-    addonsNoteEn: "Optional add-ons available for further customization.",
-    addonsNoteMk: "Достапни се дополнителни додатоци за дополнителна прилагоденост.",
-    hasMonthlyOption: true,
-    monthlyPrice: 300,
-    monthlyPriceLabelEn: "€300 / mo",
-    monthlyPriceLabelMk: "€300 / мес.",
-    monthlyDescEn: "SEO Management: monthly keyword ranking tracking, backlink authority building & competitor audits.",
-    monthlyDescMk: "SEO Управување: следење на рангирање, градење авторитетни линкови и извештаи за раст.",
-    diffNoteEn: "Initial setup fixes search readability. Monthly management continuously drives domain ranking.",
-    diffNoteMk: "Подесувањето ги средува основите. Месечното управување континуирано го зголемува рангот."
-  },
-  {
-    id: "ds_gbp",
-    category: "digital",
-    titleEn: "Google Business Profile",
-    titleMk: "Google Business Profile",
-    setupPrice: 100,
-    setupPriceLabelEn: "€100",
-    setupPriceLabelMk: "€100",
-    deliverablesEn: [
-      "Local business profile creation & verification",
-      "Service catalog & geo-location tagging",
-      "Optimized photo gallery & business identity"
-    ],
-    deliverablesMk: [
-      "Креирање и верификација на локален профил",
-      "Каталог на услуги и гео-локациски ознаки",
-      "Оптимизирана галерија со слики и податоци"
-    ],
-    pageCapacityEn: "Google Maps Profile",
-    pageCapacityMk: "Профил на Google Maps",
-    timelineEn: "2 – 4 Days",
-    timelineMk: "2 – 4 Дена",
-    addonsNoteEn: "Optional add-ons available for further customization.",
-    addonsNoteMk: "Достапни се дополнителни додатоци за дополнителна прилагоденост.",
-    hasMonthlyOption: true,
-    monthlyPrice: 50,
-    monthlyPriceLabelEn: "€50 / mo",
-    monthlyPriceLabelMk: "€50 / мес.",
-    monthlyDescEn: "GBP Management: review response strategy, weekly updates & local ranking optimization.",
-    monthlyDescMk: "Управување со GBP: одговори на рецензии, неделни објави и оптимизација на локален ранг.",
-    diffNoteEn: "Setup registers your business on Google Maps. Monthly management keeps your profile top-ranked.",
-    diffNoteMk: "Подесувањето ве става на Google Maps. Месечното управување ве одржува на врвот."
-  },
-  {
-    id: "ds_crm",
-    category: "digital",
-    titleEn: "CRM Setup & Automation",
-    titleMk: "CRM Подесување & Автоматизација",
-    setupPrice: 150,
-    setupPriceLabelEn: "€150",
-    setupPriceLabelMk: "€150",
-    deliverablesEn: [
-      "Lead pipeline architecture & stage creation",
-      "Website form integration & lead auto-assignment",
-      "Initial welcome email workflow setup"
-    ],
-    deliverablesMk: [
-      "Архитектура на продажни инки и фази",
-      "Интеграција со веб форми и доделување лидови",
-      "Подесување на автоматизирани е-пошани пораки"
-    ],
-    pageCapacityEn: "CRM Pipeline Architecture",
-    pageCapacityMk: "Архитектура на CRM инка",
-    timelineEn: "3 – 5 Days",
-    timelineMk: "3 – 5 Дена",
-    addonsNoteEn: "Optional add-ons available for further customization.",
-    addonsNoteMk: "Достапни се дополнителни додатоци за дополнителна прилагоденост.",
-    hasMonthlyOption: true,
-    monthlyPrice: 100,
-    monthlyPriceLabelEn: "€100 / mo",
-    monthlyPriceLabelMk: "€100 / мес.",
-    monthlyDescEn: "CRM Management: lead funnel tracking, email automation updates & client database segmentation.",
-    monthlyDescMk: "Управување со CRM: следење на продажни инки, надградби на автоматизација и сегментација.",
-    diffNoteEn: "Setup connects inbound leads into pipelines. Monthly management optimizes automated conversion.",
-    diffNoteMk: "Подесувањето ги поврзува лидовите. Месечното управување ги оптимизира автоматизациите."
+    id: "digital_analytics",
+    numberTag: "02",
+    titleEn: "Digital Analytics and Performance",
+    titleMk: "Дигитална аналитика и перформанси",
+    descEn: "Custom GA4 property setup, GTM container architecture, and monthly analytics reporting.",
+    descMk: "GA4 подесување, следење на конверзии, оптимизација на инки и извештаи за деловен раст.",
+    packages: [
+      {
+        id: "ga4_setup",
+        categoryId: "digital_analytics",
+        titleEn: "GA4 Setup & Integration",
+        titleMk: "GA4 Подесување & Интеграција",
+        billingType: "onetime",
+        price: 200,
+        priceLabelEn: "€200",
+        priceLabelMk: "€200",
+        badgeEn: "One-Time Setup",
+        badgeMk: "Еднократно подесување",
+        deliverablesEn: [
+          "Custom GA4 property setup & GTM container",
+          "Event conversion tracking & goal funnels",
+          "Custom analytics dashboard reporting"
+        ],
+        deliverablesMk: [
+          "Прилагодено GA4 подесување и GTM контејнер",
+          "Следење на конверзии и цели",
+          "Прилагодени извештаи и контролна табла"
+        ],
+        timelineEn: "3 – 5 Days",
+        timelineMk: "3 – 5 Дена"
+      },
+      {
+        id: "analytics_management",
+        categoryId: "digital_analytics",
+        titleEn: "Analytics Management",
+        titleMk: "Управување со аналитика",
+        billingType: "monthly",
+        price: 150,
+        priceLabelEn: "€150 / mo",
+        priceLabelMk: "€150 / мес.",
+        badgeEn: "Monthly Service",
+        badgeMk: "Месечна услуга",
+        deliverablesEn: [
+          "Monthly performance reporting & data insights",
+          "Conversion funnel optimization & custom events",
+          "User flow analysis & strategic recommendations"
+        ],
+        deliverablesMk: [
+          "Месечни извештаи за перформанси и анализи",
+          "Оптимизација на инки за конверзија",
+          "Анализа на однесувањето на корисниците"
+        ]
+      }
+    ]
   },
 
-  // 3. WEBSITE MAINTENANCE
+  // 3. SEO Services
   {
-    id: "monthly_maintenance",
-    category: "maintenance",
-    titleEn: "Website Maintenance & Support",
-    titleMk: "Одржување и поддршка на веб-страница",
-    setupPrice: null,
-    setupPriceLabelEn: "Subscription Tier",
-    setupPriceLabelMk: "Ниво на претплата",
-    deliverablesEn: [
-      "Basic (€50/mo): Security updates & cloud backups",
-      "Standard (€75/mo): Security + 2 hrs monthly content edits",
-      "Advanced (€100/mo): Priority care, 24/7 uptime monitoring"
-    ],
-    deliverablesMk: [
-      "Основен (€50/мес): Безбедносни ажурирања и бекап",
-      "Стандард (€75/мес): Безбедност + 2 часа измени на содржина",
-      "Напреден (€100/мес): Приоритетна нега и 24/7 мониторинг"
-    ],
-    pageCapacityEn: "Ongoing Care",
-    pageCapacityMk: "Континуирана грижа",
-    timelineEn: "Monthly Recurring",
-    timelineMk: "Месечна претплата",
-    addonsNoteEn: "Select the maintenance tier that fits your website operational needs.",
-    addonsNoteMk: "Изберете го нивото на одржување што одговара на вашите оперативни потреби.",
-    hasMonthlyOption: true,
-    monthlyPrice: 50,
-    monthlyPriceLabelEn: "€50 – €100 / mo",
-    monthlyPriceLabelMk: "€50 – €100 / мес.",
-    monthlyTiers: [
-      { labelEn: "Basic", labelMk: "Основен", price: 50, descEn: "Security updates & backups", descMk: "Безбедност и бекап" },
-      { labelEn: "Standard", labelMk: "Стандард", price: 75, descEn: "Security + 2 hrs content edits", descMk: "Безбедност + 2 часа измени" },
-      { labelEn: "Advanced", labelMk: "Напреден", price: 100, descEn: "24/7 Priority care & uptime", descMk: "24/7 Приоритетна нега" }
-    ],
-    monthlyDescEn: "Comprehensive recurring maintenance plans ensuring maximum website security, speed & reliability.",
-    monthlyDescMk: "Месечни плановни за одржување што обезбедуваат безбедност, брзина и сигурност."
+    id: "seo_services",
+    numberTag: "03",
+    titleEn: "SEO Services",
+    titleMk: "SEO Услуги",
+    descEn: "Comprehensive technical health audits, search engine optimization, and keyword ranking.",
+    descMk: "Технички аудити, оптимизација за пребарувачи, рангирање на клучени зборови и авторитет.",
+    packages: [
+      {
+        id: "seo_setup",
+        categoryId: "seo_services",
+        titleEn: "SEO Setup & Optimization",
+        titleMk: "SEO Подесување & Оптимизација",
+        billingType: "onetime",
+        price: 200,
+        priceLabelEn: "€200",
+        priceLabelMk: "€200",
+        badgeEn: "Initial Setup",
+        badgeMk: "Почетно подесување",
+        deliverablesEn: [
+          "Comprehensive technical SEO health audit",
+          "On-page optimization & keyword structure",
+          "XML sitemaps, robots.txt & schema markup"
+        ],
+        deliverablesMk: [
+          "Комплетен технички SEO ревизорски извештај",
+          "On-page оптимизација и структура на клучни зборови",
+          "XML sitemaps, robots.txt и schema маркирање"
+        ],
+        timelineEn: "1 Week",
+        timelineMk: "1 Недела"
+      },
+      {
+        id: "seo_management",
+        categoryId: "seo_services",
+        titleEn: "SEO Management",
+        titleMk: "SEO Управување",
+        billingType: "monthly",
+        price: 300,
+        priceLabelEn: "€300 / mo",
+        priceLabelMk: "€300 / мес.",
+        badgeEn: "Monthly Optimization",
+        badgeMk: "Месечна оптимизација",
+        deliverablesEn: [
+          "Monthly keyword ranking tracking & reports",
+          "Backlink authority building & competitor audits",
+          "Content optimization & technical monitoring"
+        ],
+        deliverablesMk: [
+          "Месечно следење на рангирањето на клучните зборови",
+          "Градење авторитетни линкови и анализа на конкуренција",
+          "Оптимизација на содржина и мониторинг"
+        ]
+      }
+    ]
   },
 
-  // 4. CONTENT PLANNING & STRATEGY
+  // 4. Google Business Profile Management
   {
-    id: "monthly_content",
-    category: "content",
-    titleEn: "Content Planning & Strategy",
+    id: "gbp_management",
+    numberTag: "04",
+    titleEn: "Google Business Profile Management",
+    titleMk: "Управување со Google Business Profile",
+    descEn: "Local search presence, profile verification, Maps optimization, and review management.",
+    descMk: "Локална пребарувачка видливост, верификација на профил, Google Maps и оптимизација на рецензии.",
+    packages: [
+      {
+        id: "gbp_setup",
+        categoryId: "gbp_management",
+        titleEn: "Google Business Profile Setup",
+        titleMk: "Google Business Profile Подесување",
+        billingType: "onetime",
+        price: 100,
+        priceLabelEn: "€100",
+        priceLabelMk: "€100",
+        badgeEn: "One-Time Setup",
+        badgeMk: "Еднократно подесување",
+        deliverablesEn: [
+          "Local business profile creation & verification",
+          "Service catalog & geo-location tagging",
+          "Optimized photo gallery & business identity"
+        ],
+        deliverablesMk: [
+          "Креирање и верификација на локален профил",
+          "Каталог на услуги и гео-локациски ознаки",
+          "Оптимизирана галерија со слики и податоци"
+        ],
+        timelineEn: "2 – 4 Days",
+        timelineMk: "2 – 4 Дена"
+      },
+      {
+        id: "gbp_mgmt",
+        categoryId: "gbp_management",
+        titleEn: "Google Business Profile Management",
+        titleMk: "Google Business Profile Управување",
+        billingType: "monthly",
+        price: 50,
+        priceLabelEn: "€50 / mo",
+        priceLabelMk: "€50 / мес.",
+        badgeEn: "Monthly Management",
+        badgeMk: "Месечно управување",
+        deliverablesEn: [
+          "Review response strategy & profile maintenance",
+          "Weekly updates & optimized photo posts",
+          "Local search ranking optimization"
+        ],
+        deliverablesMk: [
+          "Стратегија за одговор на рецензии и одржување",
+          "Неделни објави и слики",
+          "Оптимизација на локалното рангирање"
+        ]
+      }
+    ]
+  },
+
+  // 5. CRM Management
+  {
+    id: "crm_management",
+    numberTag: "05",
+    titleEn: "CRM Management",
+    titleMk: "CRM Управување",
+    descEn: "Sales pipeline architecture, lead auto-assignment, and customer database segmentation.",
+    descMk: "Архитектура на продажни инки, автоматизација на лидови и сегментација на клиентска база.",
+    packages: [
+      {
+        id: "crm_setup",
+        categoryId: "crm_management",
+        titleEn: "CRM Setup & Automation",
+        titleMk: "CRM Подесување & Автоматизација",
+        billingType: "onetime",
+        price: 150,
+        priceLabelEn: "€150",
+        priceLabelMk: "€150",
+        badgeEn: "Pipeline Architecture",
+        badgeMk: "Архитектура на инка",
+        deliverablesEn: [
+          "Lead pipeline architecture & stage creation",
+          "Website form integration & lead auto-assignment",
+          "Initial welcome email workflow setup"
+        ],
+        deliverablesMk: [
+          "Архитектура на продажни инки и фази",
+          "Интеграција со веб форми и доделување лидови",
+          "Подесување на автоматизирани е-пошани пораки"
+        ],
+        timelineEn: "3 – 5 Days",
+        timelineMk: "3 – 5 Дена"
+      },
+      {
+        id: "crm_mgmt",
+        categoryId: "crm_management",
+        titleEn: "CRM Ongoing Management",
+        titleMk: "CRM Месечно управување",
+        billingType: "monthly",
+        price: 100,
+        priceLabelEn: "€100 / mo",
+        priceLabelMk: "€100 / мес.",
+        badgeEn: "Monthly Management",
+        badgeMk: "Месечно управување",
+        deliverablesEn: [
+          "Lead funnel tracking & conversion monitoring",
+          "Email automation updates & database segmentation",
+          "Integration maintenance & workflow optimization"
+        ],
+        deliverablesMk: [
+          "Следење на продажни инки и конверзии",
+          "Надградби на автоматизација и сегментација",
+          "Оптимизација на работните процеси"
+        ]
+      }
+    ]
+  },
+
+  // 6. Brand Positioning and Strategy
+  {
+    id: "brand_strategy",
+    numberTag: "06",
+    titleEn: "Brand Positioning and Strategy",
+    titleMk: "Брендирање и позиционирање",
+    descEn: "Strategic brand architecture, target persona mapping, positioning matrix, and messaging frameworks.",
+    descMk: "Стратешко позиционирање на бренд, дефинирање пораки и архитектура за пазарен авторитет.",
+    packages: [
+      {
+        id: "brand_positioning",
+        categoryId: "brand_strategy",
+        titleEn: "Brand Strategy & Positioning",
+        titleMk: "Стратегија на бренд & Позиционирање",
+        billingType: "onetime",
+        price: 1000,
+        priceLabelEn: "€1,000",
+        priceLabelMk: "€1,000",
+        badgeEn: "Project Package • 2-3 Weeks",
+        badgeMk: "Проектен пакет • 2-3 Недели",
+        deliverablesEn: [
+          "Complete brand positioning & value matrix",
+          "Target audience persona mapping & messaging",
+          "Visual identity direction & brand guidelines"
+        ],
+        deliverablesMk: [
+          "Комплетна матрица за позиционирање на бренд",
+          "Мапирање на целна публика и пораки",
+          "Визуелна насока и правила за идентитет"
+        ],
+        timelineEn: "2 – 3 Weeks",
+        timelineMk: "2 – 3 Недели"
+      }
+    ]
+  },
+
+  // 7. Marketing Strategy and Planning
+  {
+    id: "marketing_strategy",
+    numberTag: "07",
+    titleEn: "Marketing Strategy and Planning",
+    titleMk: "Маркетинг стратегија и планирање",
+    descEn: "Strategic marketing roadmaps, campaign funnel architecture, channel selection, and growth plans.",
+    descMk: "Маркетинг мапи, архитектура на кампањи, избор на канали и развојни стратегии за раст.",
+    rangeBadgeEn: "Range: €900 – €1,200",
+    rangeBadgeMk: "Опсег: €900 – €1,200",
+    packages: [
+      {
+        id: "mkt_strategy",
+        categoryId: "marketing_strategy",
+        titleEn: "Marketing Strategy",
+        titleMk: "Маркетинг стратегија",
+        billingType: "onetime",
+        price: 900,
+        priceLabelEn: "€900",
+        priceLabelMk: "€900",
+        badgeEn: "Core Strategy",
+        badgeMk: "Основна стратегија",
+        deliverablesEn: [
+          "Comprehensive marketing strategy roadmap",
+          "Target channel selection & audience profiling",
+          "Campaign funnel architecture & budget allocation"
+        ],
+        deliverablesMk: [
+          "Сеопфатна стратешка мапа за маркетинг",
+          "Избор на канали и профилирање на публика",
+          "Архитектура на кампањи и распределба на буџет"
+        ],
+        timelineEn: "2 Weeks",
+        timelineMk: "2 Недели"
+      },
+      {
+        id: "mkt_growth",
+        categoryId: "marketing_strategy",
+        titleEn: "Marketing Growth Strategy",
+        titleMk: "Маркетинг стратегија за раст",
+        billingType: "onetime",
+        price: 1100,
+        priceLabelEn: "€900 – €1,200",
+        priceLabelMk: "€900 – €1,200",
+        badgeEn: "Full Scale Growth",
+        badgeMk: "Комплетен раст",
+        deliverablesEn: [
+          "Full-scale growth marketing plan & execution framework",
+          "Conversion rate optimization (CRO) architecture",
+          "Omni-channel expansion roadmap & performance KPIs"
+        ],
+        deliverablesMk: [
+          "Комплетен план за раст и рамка за изведба",
+          "Оптимизација на конверзии (CRO)",
+          "Мапа за проширување на канали и KPI метрики"
+        ],
+        timelineEn: "2 – 3 Weeks",
+        timelineMk: "2 – 3 Недели"
+      }
+    ]
+  },
+
+  // 8. Content Strategy and Planning
+  {
+    id: "content_strategy",
+    numberTag: "08",
+    titleEn: "Content Strategy and Planning",
     titleMk: "Стратегија и планирање содржина",
-    setupPrice: null,
-    setupPriceLabelEn: "Subscription Tier",
-    setupPriceLabelMk: "Ниво на претплата",
-    deliverablesEn: [
-      "Starter (€200/mo): 4 Graphic posts + 2 Carousel posts",
-      "Growth (€350/mo): 8 Graphic posts + 4 Carousel posts",
-      "Premium (€500/mo): 12 Graphic posts + 6 Carousel + Reels strategy"
-    ],
-    deliverablesMk: [
-      "Стартер (€200/мес): 4 Графички објави + 2 Карусел објави",
-      "Раст (€350/мес): 8 Графички објави + 4 Карусел објави",
-      "Премиум (€500/мес): 12 Графички објави + 6 Карусел + Рилс"
-    ],
-    pageCapacityEn: "Monthly Deliverables",
-    pageCapacityMk: "Месечна испорака",
-    timelineEn: "Monthly Recurring",
-    timelineMk: "Месечна претплата",
-    addonsNoteEn: "Custom video reels creation available upon request.",
-    addonsNoteMk: "Дополнителна изработка на видео рилс по барање.",
-    hasMonthlyOption: true,
-    monthlyPrice: 200,
-    monthlyPriceLabelEn: "€200 – €500 / mo",
-    monthlyPriceLabelMk: "€200 – €500 / мес.",
-    monthlyTiers: [
-      { labelEn: "Starter", labelMk: "Стартер", price: 200, descEn: "4 Graphic posts, 2 Carousels", descMk: "4 Графички, 2 Карусели" },
-      { labelEn: "Growth", labelMk: "Раст", price: 350, descEn: "8 Graphic posts, 4 Carousels", descMk: "8 Графички, 4 Карусели" },
-      { labelEn: "Premium", labelMk: "Премиум", price: 500, descEn: "12 Graphic, 6 Carousels + Reels", descMk: "12 Графички, 6 Карусели + Рилс" }
-    ],
-    monthlyDescEn: "Targeted graphic and carousel social media content creation to establish consistent brand authority.",
-    monthlyDescMk: "Таргетирана содржина за социјални мрежи за конзистентен бренд авторитет."
+    descEn: "Targeted social media graphic creation, carousel posts, and video strategy for digital authority.",
+    descMk: "Таргетирана содржина за социјални мрежи, графички објави, карусели и рилс видео стратегија.",
+    packages: [
+      {
+        id: "content_starter",
+        categoryId: "content_strategy",
+        titleEn: "Starter Content Plan",
+        titleMk: "Стартер план за содржина",
+        billingType: "monthly",
+        price: 200,
+        priceLabelEn: "€200 / mo",
+        priceLabelMk: "€200 / мес.",
+        badgeEn: "Starter Tier",
+        badgeMk: "Стартер ниво",
+        deliverablesEn: [
+          "4 Custom graphic posts per month",
+          "2 Interactive carousel posts per month",
+          "Content calendar & caption copywriting"
+        ],
+        deliverablesMk: [
+          "4 Прилагодени графички објави месечно",
+          "2 Интерактивни карусел објави месечно",
+          "Календар на содржини и копирајтинг"
+        ],
+        noteEn: "Custom video reels creation available upon request.",
+        noteMk: "Дополнителна изработка на видео рилс по барање."
+      },
+      {
+        id: "content_growth",
+        categoryId: "content_strategy",
+        titleEn: "Growth Content Plan",
+        titleMk: "План за содржина за раст",
+        billingType: "monthly",
+        price: 350,
+        priceLabelEn: "€350 / mo",
+        priceLabelMk: "€350 / мес.",
+        badgeEn: "Growth Tier",
+        badgeMk: "Ниво на раст",
+        deliverablesEn: [
+          "8 Custom graphic posts per month",
+          "4 Interactive carousel posts per month",
+          "Targeted audience engagement optimization"
+        ],
+        deliverablesMk: [
+          "8 Прилагодени графички објави месечно",
+          "4 Интерактивни карусел објави месечно",
+          "Оптимизација за ангажман на публиката"
+        ],
+        noteEn: "Custom video reels creation available upon request.",
+        noteMk: "Дополнителна изработка на видео рилс по барање."
+      },
+      {
+        id: "content_premium",
+        categoryId: "content_strategy",
+        titleEn: "Premium Content Plan",
+        titleMk: "Премиум план за содржина",
+        billingType: "monthly",
+        price: 500,
+        priceLabelEn: "€500 / mo",
+        priceLabelMk: "€500 / мес.",
+        badgeEn: "Premium Tier",
+        badgeMk: "Премиум ниво",
+        deliverablesEn: [
+          "12 Custom graphic posts per month",
+          "6 Interactive carousel posts per month",
+          "Video Reels strategy & storytelling direction"
+        ],
+        deliverablesMk: [
+          "12 Прилагодени графички објави месечно",
+          "6 Интерактивни карусел објави месечно",
+          "Рилс видео стратегија и креативна насока"
+        ],
+        noteEn: "Custom video reels creation available upon request (Basic Reels €35, Advanced Reels €50).",
+        noteMk: "Дополнителна изработка на рилс (Основни €35, Напредни €50)."
+      }
+    ]
+  },
+
+  // 9. Website Maintenance and Support
+  {
+    id: "website_maintenance",
+    numberTag: "09",
+    titleEn: "Website Maintenance and Support",
+    titleMk: "Одржување и поддршка на веб-страница",
+    descEn: "Technical security updates, continuous cloud backups, uptime monitoring, and rapid content edits.",
+    descMk: "Редовни безбедносни ажурирања, резервни копии во облак, 24/7 мониторинг и технички измени.",
+    packages: [
+      {
+        id: "maint_basic",
+        categoryId: "website_maintenance",
+        titleEn: "Basic Maintenance",
+        titleMk: "Основно одржување",
+        billingType: "monthly",
+        price: 50,
+        priceLabelEn: "€50 / mo",
+        priceLabelMk: "€50 / мес.",
+        badgeEn: "Basic Care",
+        badgeMk: "Основна поддршка",
+        deliverablesEn: [
+          "Security updates & patch monitoring",
+          "Automated weekly cloud backups",
+          "Uptime & server response monitoring"
+        ],
+        deliverablesMk: [
+          "Безбедносни ажурирања и мониторинг",
+          "Автоматизирани неделни бекапи во облак",
+          "Следење на работата и серверски статус"
+        ]
+      },
+      {
+        id: "maint_standard",
+        categoryId: "website_maintenance",
+        titleEn: "Standard Maintenance",
+        titleMk: "Стандардно одржување",
+        billingType: "monthly",
+        price: 75,
+        priceLabelEn: "€75 / mo",
+        priceLabelMk: "€75 / мес.",
+        badgeEn: "Standard Care",
+        badgeMk: "Стандардна поддршка",
+        deliverablesEn: [
+          "All Basic care features included",
+          "Cloud backups & security monitoring",
+          "Up to 2 hours of monthly content edits"
+        ],
+        deliverablesMk: [
+          "Сите карактеристики од Основното одржување",
+          "Бекапи во облак и безбедност",
+          "До 2 часа месечни измени на содржината"
+        ]
+      },
+      {
+        id: "maint_advanced",
+        categoryId: "website_maintenance",
+        titleEn: "Advanced Maintenance",
+        titleMk: "Напредно одржување",
+        billingType: "monthly",
+        price: 100,
+        priceLabelEn: "€100 / mo",
+        priceLabelMk: "€100 / мес.",
+        badgeEn: "Priority Care",
+        badgeMk: "Приоритетна поддршка",
+        deliverablesEn: [
+          "Priority technical support & 24/7 monitoring",
+          "Unlimited minor content updates & tweaks",
+          "Monthly speed & performance optimization"
+        ],
+        deliverablesMk: [
+          "Приоритетна поддршка и 24/7 мониторинг",
+          "Неограничени мали измени на содржина",
+          "Месечна оптимизација на брзина"
+        ]
+      }
+    ]
   }
 ];
 
 export type SubscriptionOptionKey = "monthly" | "flex" | "prepaid";
-
-type SelectedServiceState = {
-  [key: string]: {
-    serviceId: string;
-    mode: "setup" | "monthly";
-    tierIndex: number;
-    price: number;
-  };
-};
 
 type PricingScopeColumnsProps = {
   tag?: string;
@@ -412,152 +662,94 @@ type PricingScopeColumnsProps = {
 };
 
 const PricingScopeColumns = ({
-  tag = "05 / Liquid Glass Pricing",
+  tag = "05 / Pricing & Calculator",
   title,
   description,
   ariaLabel,
   className,
 }: PricingScopeColumnsProps) => {
-  const { language } = useLanguage();
+  const { language, t } = useLanguage();
   const isMk = language === "mk";
   const reduce = useReducedMotion() ?? false;
-  const { ease, slow } = useKitMotion();
+  const kit = useKitMotion();
 
-  const [activeTab, setActiveTab] = useState<"all" | "web" | "digital" | "maintenance" | "content">("all");
-  const [flippedCards, setFlippedCards] = useState<Record<string, boolean>>({});
-  
-  // Subscription Plan Selection for Client Package Builder
-  // monthly = 0% off, flex = 20% off monthly with 12mo commit, prepaid = 40% off upfront
+  // Active Category Filter Tab ("all" or category id)
+  const [activeCategory, setActiveCategory] = useState<string>("all");
+
+  // Expandable Details State for rows (packageId -> boolean)
+  const [expandedRows, setExpandedRows] = useState<Record<string, boolean>>({});
+
+  // Custom Builder Selected Package IDs
+  const [selectedPackageIds, setSelectedPackageIds] = useState<string[]>([
+    "web_business",
+    "ga4_setup",
+    "seo_setup"
+  ]);
+
+  // Subscription Plan Selection ("monthly" = 0%, "flex" = 20%, "prepaid" = 40%)
   const [subscriptionPlan, setSubscriptionPlan] = useState<SubscriptionOptionKey>("monthly");
 
-  // Package Builder Selected Items State
-  const [selectedServices, setSelectedServices] = useState<SelectedServiceState>({
-    web_business_setup: { serviceId: "web_business", mode: "setup", tierIndex: 0, price: 800 },
-    ds_ga4_setup: { serviceId: "ds_ga4", mode: "setup", tierIndex: 0, price: 200 },
-    ds_seo_setup: { serviceId: "ds_seo", mode: "setup", tierIndex: 0, price: 200 }
-  });
-
-  const sectionTitle = title ?? (isMk ? "Интерактивен ценовник и креатор на пакет" : "Interactive Liquid Glass Pricing & Package Builder");
-  const sectionDesc = description ?? (isMk 
-    ? "Истражете ги поединечните 3D флип картички со еднократни и месечни опции, со опции за годишен попуст до 40%."
-    : "Explore interactive 3D flip cards separating setup costs from monthly subscriptions, with flex and annual prepaid discounts up to 40%.");
-
+  const sectionTitle = title ?? t("pricing_page_title");
+  const sectionDesc = description ?? t("pricing_page_subtitle");
   const words = sectionTitle.split(/\s+/);
   const labelSteps = tag ? tag.length : 0;
 
-  const toggleFlip = (id: string, e?: React.MouseEvent) => {
+  const toggleRowExpanded = (id: string, e?: React.MouseEvent) => {
     if (e) e.stopPropagation();
-    setFlippedCards(prev => ({ ...prev, [id]: !prev[id] }));
+    setExpandedRows(prev => ({ ...prev, [id]: !prev[id] }));
   };
 
-  const toggleServiceInBuilder = (service: ServiceFlipItem, mode: "setup" | "monthly", tierIndex = 0) => {
-    const key = `${service.id}_${mode}`;
-    setSelectedServices(prev => {
-      const next = { ...prev };
-      if (key in next) {
-        delete next[key];
-      } else {
-        let price = 0;
-        if (mode === "setup") {
-          price = service.setupPrice || 0;
-        } else {
-          if (service.monthlyTiers && service.monthlyTiers[tierIndex]) {
-            price = service.monthlyTiers[tierIndex].price;
-          } else {
-            price = service.monthlyPrice || 0;
-          }
-        }
-        next[key] = { serviceId: service.id, mode, tierIndex, price };
-      }
-      return next;
-    });
-  };
-
-  const isSelectedInBuilder = (serviceId: string, mode: "setup" | "monthly") => {
-    return `${serviceId}_${mode}` in selectedServices;
-  };
-
-  const updateTierInBuilder = (service: ServiceFlipItem, mode: "setup" | "monthly", tierIndex: number) => {
-    const key = `${service.id}_${mode}`;
-    let price = 0;
-    if (mode === "monthly" && service.monthlyTiers && service.monthlyTiers[tierIndex]) {
-      price = service.monthlyTiers[tierIndex].price;
-    } else if (mode === "setup") {
-      price = service.setupPrice || 0;
-    } else {
-      price = service.monthlyPrice || 0;
-    }
-
-    setSelectedServices(prev => ({
-      ...prev,
-      [key]: { serviceId: service.id, mode, tierIndex, price }
-    }));
-  };
-
-  const removeBuilderItem = (key: string) => {
-    setSelectedServices(prev => {
-      const next = { ...prev };
-      delete next[key];
-      return next;
-    });
+  const togglePackageInBuilder = (id: string) => {
+    setSelectedPackageIds(prev =>
+      prev.includes(id) ? prev.filter(item => item !== id) : [...prev, id]
+    );
   };
 
   const resetBuilder = () => {
-    setSelectedServices({});
+    setSelectedPackageIds([]);
     setSubscriptionPlan("monthly");
   };
 
-  // --- CALCULATION LOGIC ---
-  // One-time setup sum is NEVER discounted by subscription plan
-  let totalOneTime = 0;
-  // Base monthly sum before plan discount
-  let baseMonthlyTotal = 0;
+  // Helper map for all packages
+  const allPackages = CATEGORIES_DATA.flatMap(cat => cat.packages);
+  const selectedPackages = allPackages.filter(pkg => selectedPackageIds.includes(pkg.id));
 
-  Object.values(selectedServices).forEach((val) => {
-    if (val.mode === "setup") {
-      totalOneTime += val.price;
+  // --- CALCULATION LOGIC ---
+  let totalOneTime = 0;
+  let baseMonthlySubtotal = 0;
+
+  selectedPackages.forEach(pkg => {
+    if (pkg.billingType === "onetime") {
+      totalOneTime += pkg.price;
     } else {
-      baseMonthlyTotal += val.price;
+      baseMonthlySubtotal += pkg.price;
     }
   });
 
-  // Calculate discount percentage for monthly recurring based on subscription plan
-  let recurringDiscountRate = 0; // 0%, 20%, 40%
+  let recurringDiscountRate = 0;
   if (subscriptionPlan === "flex") {
     recurringDiscountRate = 0.20;
   } else if (subscriptionPlan === "prepaid") {
     recurringDiscountRate = 0.40;
   }
 
-  const monthlyDiscountAmount = baseMonthlyTotal * recurringDiscountRate;
-  const discountedMonthlyTotal = baseMonthlyTotal - monthlyDiscountAmount;
-  
-  // Annual savings from subscription plan
+  const monthlyDiscountAmount = baseMonthlySubtotal * recurringDiscountRate;
+  const discountedMonthlyTotal = baseMonthlySubtotal - monthlyDiscountAmount;
   const annualSavings = monthlyDiscountAmount * 12;
 
-  // First payment required:
-  // If prepaid: One-time setup + (discountedMonthlyTotal * 12)
-  // If monthly or flex: One-time setup + discountedMonthlyTotal
-  const firstPaymentTotal = subscriptionPlan === "prepaid"
+  const totalDueToday = subscriptionPlan === "prepaid"
     ? totalOneTime + (discountedMonthlyTotal * 12)
     : totalOneTime + discountedMonthlyTotal;
 
-  const selectedCount = Object.keys(selectedServices).length;
-
-  // Handler for ALL IN ONE DIGITAL (€4,500 value -> 20% off -> €3,600)
+  // Claim 40% Discount All-In-One Package Handler
   const handleClaimAllInOne = () => {
-    const allInOneKeys: SelectedServiceState = {
-      web_business_setup: { serviceId: "web_business", mode: "setup", tierIndex: 0, price: 800 },
-      ds_ga4_setup: { serviceId: "ds_ga4", mode: "setup", tierIndex: 0, price: 200 },
-      ds_seo_setup: { serviceId: "ds_seo", mode: "setup", tierIndex: 0, price: 200 },
-      ds_gbp_setup: { serviceId: "ds_gbp", mode: "setup", tierIndex: 0, price: 100 },
-      ds_crm_setup: { serviceId: "ds_crm", mode: "setup", tierIndex: 0, price: 150 }
-    };
-    setSelectedServices(allInOneKeys);
+    const allInOneIds = ["brand_positioning", "web_business", "seo_setup", "mkt_strategy", "gbp_setup", "ga4_setup"];
+    setSelectedPackageIds(allInOneIds);
+    setSubscriptionPlan("prepaid");
 
-    const contactElem = document.getElementById("contact") || document.getElementById("configurator");
-    if (contactElem) {
-      contactElem.scrollIntoView({ behavior: "smooth" });
+    const builderElem = document.getElementById("package-builder") || document.getElementById("contact");
+    if (builderElem) {
+      builderElem.scrollIntoView({ behavior: "smooth" });
     }
   };
 
@@ -568,40 +760,36 @@ const PricingScopeColumns = ({
     }
   };
 
-  const filteredServices = SERVICES_DATA.filter(service => {
-    if (activeTab === "all") return true;
-    return service.category === activeTab;
+  const filteredCategories = CATEGORIES_DATA.filter(cat => {
+    if (activeCategory === "all") return true;
+    return cat.id === activeCategory;
   });
 
   return (
     <section
       aria-label={ariaLabel ?? sectionTitle}
-      className={cn("relative py-[var(--section-space)] text-foreground overflow-hidden", className)}
+      className={cn("relative py-[var(--section-space)] text-foreground", className)}
     >
-      {/* Background Subtle Ambient Glows matching site tokens */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[45rem] h-[30rem] bg-accent/10 blur-[140px] rounded-full pointer-events-none z-0" />
-      <div className="absolute bottom-10 right-10 w-[35rem] h-[25rem] bg-white/[0.03] blur-[110px] rounded-full pointer-events-none z-0" />
+      {/* Main Glass Outer Container matching site rhythm */}
+      <div className="kit-glass mx-auto flex w-[var(--container)] flex-col gap-[clamp(1.5rem,3vw,3rem)] p-[1.375rem] lg:p-[clamp(2rem,3.5vw,3.5rem)]">
 
-      {/* Primary Outer Container matching site section standard kit-glass */}
-      <div className="kit-glass mx-auto flex w-[var(--container)] flex-col gap-10 p-[1.375rem] lg:p-[clamp(2rem,3vw,3rem)] border border-border/80 backdrop-blur-xl bg-card/60 relative overflow-hidden shadow-2xl">
-        
         {/* Section Header */}
-        <div className="flex flex-col gap-6 relative z-10">
+        <div className="flex flex-col gap-4">
           {tag && (
             <motion.p
               initial={reduce ? false : { clipPath: "inset(0% 100% 0% 0%)" }}
               whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }}
               viewport={{ once: true }}
               transition={{ duration: labelSteps * 0.02, ease: (t: number) => Math.ceil(t * labelSteps) / labelSteps }}
-              className="self-start whitespace-nowrap font-mono text-[length:var(--text-label)] uppercase leading-[1.5] text-accent font-semibold tracking-[var(--label-tracking)]"
+              className="self-start whitespace-nowrap font-mono text-[length:var(--text-label)] uppercase leading-[1.5] text-accent tracking-[var(--label-tracking)]"
             >
               {tag}
             </motion.p>
           )}
 
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-            <div>
-              <h2 className="text-balance text-[length:var(--text-h2)] leading-[1.05] tracking-tight text-foreground font-extrabold">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-[var(--gap)]">
+            <div className="max-w-[42rem]">
+              <h2 className="text-balance text-[length:var(--text-h2)] leading-[1.05] tracking-tight text-foreground">
                 {words.map((word, i) => (
                   <Fragment key={i}>
                     <div className="-mb-[0.15em] inline-block overflow-hidden pb-[0.15em] align-bottom">
@@ -609,7 +797,7 @@ const PricingScopeColumns = ({
                         initial={reduce ? false : { y: "110%" }}
                         whileInView={{ y: "0%" }}
                         viewport={{ once: true }}
-                        transition={{ duration: slow, ease, delay: labelSteps * 0.02 + i * 0.04 }}
+                        transition={{ duration: kit.base, ease: kit.ease, delay: labelSteps * 0.02 + i * 0.04 }}
                         className="inline-block"
                       >
                         {word}
@@ -620,726 +808,482 @@ const PricingScopeColumns = ({
                 ))}
               </h2>
               {sectionDesc && (
-                <p className="mt-3 max-w-2xl text-balance text-[length:var(--text-body-lg)] leading-[1.4] text-muted-foreground">
+                <p className="mt-3 text-balance text-[length:var(--text-body-lg)] leading-[1.4] text-muted-foreground">
                   {sectionDesc}
                 </p>
               )}
             </div>
 
-            {/* Price Range Badge for Web Dev */}
-            <div className="shrink-0 p-3.5 border border-border/80 bg-black/50 backdrop-blur-md flex flex-col items-start lg:items-end">
+            {/* Price Range Highlights Badge */}
+            <div className="shrink-0 p-3.5 border border-foreground/15 bg-card/40 flex flex-col items-start lg:items-end">
               <span className="font-mono text-[10px] uppercase text-muted-foreground tracking-wider">
                 {isMk ? "Веб развој почетен опсег:" : "Web Development Range:"}
               </span>
-              <span className="text-2xl font-bold font-mono text-accent">
+              <span className="text-lg font-mono font-bold text-accent">
                 €500 – €2,000+
               </span>
             </div>
           </div>
 
           {/* Category Filter Tabs */}
-          <div className="mt-4 flex flex-wrap gap-2 pt-6 border-t border-border/60">
-            {[
-              { id: "all", label: isMk ? "Сите услуги" : "All Services" },
-              { id: "web", label: isMk ? "Веб развој (€500–€2k+)" : "Web Dev (€500–€2k+)" },
-              { id: "digital", label: isMk ? "Дигитални услуги & CRM" : "Digital Setup & Management" },
-              { id: "maintenance", label: isMk ? "Одржување веб-сајт" : "Website Maintenance" },
-              { id: "content", label: isMk ? "Планирање содржина" : "Content & Strategy" }
-            ].map(cat => (
+          <div className="mt-2 flex flex-wrap gap-2 pt-6 border-t border-foreground/15">
+            <button
+              type="button"
+              onClick={() => setActiveCategory("all")}
+              className={cn(
+                "font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] px-3.5 py-1.5 border transition-colors cursor-pointer",
+                activeCategory === "all"
+                  ? "bg-accent text-accent-foreground border-accent font-semibold"
+                  : "bg-card/40 border-foreground/15 text-muted-foreground hover:text-foreground hover:border-foreground/30"
+              )}
+            >
+              {isMk ? "Сите 9 категории" : "All 9 Categories"}
+            </button>
+            {CATEGORIES_DATA.map(cat => (
               <button
                 key={cat.id}
                 type="button"
-                onClick={() => setActiveTab(cat.id as typeof activeTab)}
+                onClick={() => setActiveCategory(cat.id)}
                 className={cn(
-                  "font-mono text-[length:var(--text-label)] uppercase tracking-wider px-4 py-2 transition-all border",
-                  activeTab === cat.id
-                    ? "bg-accent text-accent-foreground border-accent font-bold shadow-[0_0_15px_rgba(255,49,49,0.3)]"
-                    : "bg-white/[0.03] border-border text-muted-foreground hover:text-foreground hover:border-foreground/30 hover:bg-white/[0.06]"
+                  "font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] px-3 py-1.5 border transition-colors flex items-center gap-1.5 cursor-pointer",
+                  activeCategory === cat.id
+                    ? "bg-accent text-accent-foreground border-accent font-semibold"
+                    : "bg-card/40 border-foreground/15 text-muted-foreground hover:text-foreground hover:border-foreground/30"
                 )}
               >
-                {cat.label}
+                <span className="text-[10px] text-accent">{cat.numberTag}</span>
+                <span>{isMk ? cat.titleMk : cat.titleEn}</span>
               </button>
             ))}
           </div>
         </div>
 
-        {/* 3. ALL IN ONE DIGITAL LIQUID GLASS HIGHLIGHT PANEL */}
+        {/* 40% DISCOUNT ALL-IN-ONE COMPLETE DIGITAL PACKAGE BANNER */}
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: slow, ease }}
-          className="relative border border-accent/40 bg-gradient-to-br from-accent/10 via-black/80 to-card/90 p-6 lg:p-8 backdrop-blur-2xl shadow-2xl overflow-hidden"
+          transition={{ duration: kit.base, ease: kit.ease }}
+          className="relative border border-accent/40 bg-accent/5 p-6 lg:p-8 backdrop-blur-md"
         >
-          {/* Top Edge Reflection Line */}
-          <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-accent to-transparent pointer-events-none" />
-
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 relative z-10">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
             <div className="flex-1">
-              <div className="flex flex-wrap items-center gap-3 mb-3">
-                <span className="font-mono text-[11px] uppercase text-accent tracking-widest font-bold flex items-center gap-1.5">
-                  <span className="size-2 rounded-full bg-accent animate-ping" />
-                  ✦ {isMk ? "ALL IN ONE DIGITAL ПРЕМИУМ" : "ALL IN ONE DIGITAL BUNDLE"}
+              <div className="flex flex-wrap items-center gap-2.5 mb-3">
+                <span className="font-mono text-[length:var(--text-label)] uppercase text-accent font-semibold tracking-widest flex items-center gap-1.5">
+                  <Sparkles className="size-3.5 text-accent" />
+                  ✦ {t("allinone_title")}
                 </span>
-                <span className="font-mono text-[10px] uppercase px-2.5 py-0.5 bg-accent text-accent-foreground font-bold">
-                  {isMk ? "20% ЕДНОКРАТЕН ПОПУСТ" : "20% ONE-TIME DISCOUNT"}
+                <span className="font-mono text-[10px] uppercase px-2 py-0.5 bg-accent text-accent-foreground font-semibold">
+                  {t("allinone_badge")}
                 </span>
               </div>
 
-              <h3 className="text-[length:var(--text-h3)] leading-[1.1] mb-2 font-bold text-foreground">
-                {isMk ? "Комплетен All-in-One дигитален пакет" : "All-in-One Digital Package"}
+              <h3 className="text-[length:var(--text-h3)] leading-[1.1] mb-2 font-normal text-foreground">
+                {t("allinone_title")}
               </h3>
 
-              <p className="text-[length:var(--text-body)] text-muted-foreground leading-relaxed max-w-2xl mb-6">
-                {isMk 
-                  ? "Целосно стратешко и техничко подесување: ги комбинира сите клучни почетни услуги во една премиум тактичка инвестиција."
-                  : "Comprehensive strategic & technical deployment combining Business Website (€800), GA4 (€200), SEO (€200), GBP (€100) & CRM (€150) setup into one power solution."}
+              <p className="text-[length:var(--text-body)] text-muted-foreground leading-relaxed max-w-3xl mb-4">
+                {t("allinone_desc")}
               </p>
 
-              {/* Package Breakdown Grid */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 font-mono text-xs p-4 border border-border/80 bg-black/60 backdrop-blur-md mb-3">
-                <div className="flex items-center gap-2 text-foreground">
-                  <span className="text-accent font-bold">✓</span>
-                  <span>{isMk ? "Business Веб-страница (Подесување €800)" : "Business Website (€800 setup)"}</span>
-                </div>
-                <div className="flex items-center gap-2 text-foreground">
-                  <span className="text-accent font-bold">✓</span>
-                  <span>{isMk ? "GA4 Аналитика (Подесување €200)" : "GA4 Analytics (€200 setup)"}</span>
-                </div>
-                <div className="flex items-center gap-2 text-foreground">
-                  <span className="text-accent font-bold">✓</span>
-                  <span>{isMk ? "Техничко SEO (Подесување €200)" : "Technical SEO Audit (€200 setup)"}</span>
-                </div>
-                <div className="flex items-center gap-2 text-foreground">
-                  <span className="text-accent font-bold">✓</span>
-                  <span>{isMk ? "Google Business Profile (€100)" : "Google Business Profile (€100 setup)"}</span>
-                </div>
-                <div className="flex items-center gap-2 text-foreground sm:col-span-2">
-                  <span className="text-accent font-bold">✓</span>
-                  <span>{isMk ? "CRM & Софтверска Интеграција (€150)" : "CRM & Automation Setup (€150 setup)"}</span>
-                </div>
+              <div className="p-3.5 border border-foreground/15 bg-card/40 font-mono text-xs text-muted-foreground">
+                <p className="text-foreground font-semibold mb-1">{t("allinone_includes")}</p>
+                <p className="text-[11px] text-muted-foreground/80">{t("allinone_excludes_note")}</p>
               </div>
-
-              <p className="font-mono text-[10px] text-muted-foreground/90 italic">
-                {isMk 
-                  ? "* Забелешка: Ова го покрива почетното еднократно подесување. Идните месечни менаџменти и претплати се избираат одделно и не се трајно вклучени бесплатно."
-                  : "* Note: Covers complete initial setup. Ongoing monthly management is structured separately and is not permanently included."}
-              </p>
             </div>
 
-            {/* Price Box */}
-            <div className="lg:w-[20rem] shrink-0 flex flex-col items-start lg:items-end justify-center border-t lg:border-t-0 lg:border-l border-border/80 pt-6 lg:pt-0 lg:pl-8">
-              <div className="font-mono text-xs text-muted-foreground uppercase mb-1">
-                {isMk ? "Редовна комбинирана вредност:" : "Regular Combined Value:"} <span className="line-through text-muted-foreground/80 font-bold">€4,500</span>
-              </div>
-
-              <div className="font-mono text-xs text-accent uppercase mb-2 font-bold">
-                {isMk ? "Заштеда со 20% попуст:" : "20% Discount Savings:"} <span>-€900</span>
-              </div>
-
-              <div className="mb-6 text-left lg:text-right">
-                <div className="font-mono text-[10px] uppercase text-accent font-semibold mb-0.5">
-                  {isMk ? "Крајна цена за подесување:" : "Final One-time Setup Price:"}
-                </div>
-                <div className="text-4xl lg:text-5xl font-mono font-bold text-foreground tracking-tight">
-                  €3,600
-                </div>
-                <div className="font-mono text-[11px] text-muted-foreground mt-1">
-                  {isMk ? "Еднократно подесување" : "One-time setup investment"}
-                </div>
+            <div className="shrink-0 flex flex-col items-start lg:items-end gap-3 p-5 border border-accent/30 bg-card/60">
+              <div className="flex flex-col items-start lg:items-end">
+                <span className="font-mono text-xs text-muted-foreground line-through">
+                  {t("allinone_original")} €3,200
+                </span>
+                <span className="font-mono text-2xl lg:text-3xl font-bold text-accent">
+                  €1,920
+                </span>
+                <span className="font-mono text-[10px] uppercase text-emerald-400 font-semibold mt-0.5">
+                  ✦ {isMk ? "Заштеда од €1,280 (40% Попуст)" : "Save €1,280 (40% OFF)"}
+                </span>
               </div>
 
               <button
                 type="button"
                 onClick={handleClaimAllInOne}
-                className="w-full btn-primary py-3.5 px-6 font-mono text-xs uppercase tracking-widest font-bold shadow-[0_0_20px_rgba(255,49,49,0.3)]"
+                className="btn-primary group w-full lg:w-auto"
               >
-                {isMk ? "Искористи All-in-One (€3,600)" : "Claim ALL IN ONE (€3,600)"}
+                <span className="btn-label flex items-center gap-2">
+                  <span>{t("allinone_claim_btn")}</span>
+                  <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
+                </span>
               </button>
             </div>
           </div>
         </motion.div>
 
-        {/* 1. 3D FLIP CARDS GRID SECTION */}
-        <div>
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
-            <h3 className="text-[length:var(--text-h3)] leading-[1.1] font-bold text-foreground">
-              {isMk ? "Интерактивни 3D картички за сите услуги" : "Interactive 3D Service Cards"}
-            </h3>
-            <span className="font-mono text-xs text-muted-foreground uppercase flex items-center gap-2">
-              <span className="size-2 rounded-full bg-accent animate-pulse" />
-              {isMk ? "Кликнете 🔄 на картичката за ротација" : "Click 🔄 on card to flip back & forth"}
-            </span>
-          </div>
+        {/* STRUCTURED LIST OF THE 9 SERVICE CATEGORIES */}
+        <div className="flex flex-col gap-10">
+          {filteredCategories.map((category) => (
+            <motion.div
+              key={category.id}
+              initial={reduce ? false : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: kit.base, ease: kit.ease }}
+              className="flex flex-col gap-4 border-b border-foreground/15 pb-8 last:border-b-0"
+            >
+              {/* Category Header */}
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-2 pb-2">
+                <div>
+                  <div className="flex items-center gap-2 mb-1 font-mono text-[length:var(--text-label)] uppercase text-accent font-semibold tracking-widest">
+                    <span>{category.numberTag}</span>
+                    <span>/</span>
+                    <span>WEBNEX SERVICE</span>
+                  </div>
+                  <h3 className="text-[length:var(--text-h2)] font-normal text-foreground">
+                    {isMk ? category.titleMk : category.titleEn}
+                  </h3>
+                  <p className="text-[length:var(--text-body)] text-muted-foreground mt-1 max-w-3xl">
+                    {isMk ? category.descMk : category.descEn}
+                  </p>
+                </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredServices.map((service) => {
-              const isFlipped = !!flippedCards[service.id];
-              const title = isMk ? service.titleMk : service.titleEn;
-              const isSetupSelected = isSelectedInBuilder(service.id, "setup");
-              const isMonthlySelected = isSelectedInBuilder(service.id, "monthly");
+                {category.rangeBadgeEn && (
+                  <div className="shrink-0 font-mono text-[length:var(--text-label)] font-semibold uppercase px-3 py-1 bg-accent/10 border border-accent/30 text-accent self-start md:self-auto">
+                    {isMk ? category.rangeBadgeMk : category.rangeBadgeEn}
+                  </div>
+                )}
+              </div>
 
-              return (
-                <div
-                  key={service.id}
-                  className="perspective-1000 h-[34.5rem] w-full group cursor-pointer"
-                  onClick={(e) => toggleFlip(service.id, e)}
-                >
-                  <div
-                    className={cn(
-                      "relative w-full h-full transform-style-3d transition-transform duration-700 ease-[cubic-bezier(0.19,1,0.22,1)]",
-                      isFlipped && "rotate-y-180"
-                    )}
-                  >
-                    {/* FRONT FACE: ONE-TIME SETUP COST */}
+              {/* Package Rows */}
+              <div className="flex flex-col gap-3 mt-2">
+                {category.packages.map((pkg) => {
+                  const isExpanded = !!expandedRows[pkg.id];
+                  const isInBuilder = selectedPackageIds.includes(pkg.id);
+
+                  return (
                     <div
+                      key={pkg.id}
                       className={cn(
-                        "absolute inset-0 w-full h-full backface-hidden p-6 flex flex-col justify-between border backdrop-blur-xl bg-gradient-to-b from-white/[0.05] via-card/90 to-black transition-all duration-300 shadow-xl",
-                        isSetupSelected
-                          ? "border-accent shadow-[0_0_20px_rgba(255,49,49,0.25)] bg-accent/5"
-                          : "border-border/80 hover:border-border"
+                        "relative border transition-colors border-foreground/15",
+                        isInBuilder
+                          ? "bg-accent/10 border-accent/60"
+                          : "bg-card/40 hover:border-foreground/30"
                       )}
                     >
-                      {/* Glossy top border light */}
-                      <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent pointer-events-none" />
+                      {/* Main Aligned Row Content */}
+                      <div className="p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
 
-                      <div>
-                        {/* Header Badges */}
-                        <div className="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-border/60">
-                          <span className="font-mono text-[10px] tracking-widest uppercase text-foreground/90 font-bold flex items-center gap-1.5">
-                            <span className="size-1.5 rounded-full bg-accent" />
-                            {isMk ? "Еднократно подесување" : "One-Time Setup"}
-                          </span>
-
-                          <button
-                            type="button"
-                            onClick={(e) => toggleFlip(service.id, e)}
-                            className="px-2.5 py-1 font-mono text-[10px] uppercase border border-border hover:border-accent hover:text-accent bg-black/60 text-muted-foreground transition-all flex items-center gap-1"
-                            title={isMk ? "Видете ја месечната претплата" : "View monthly subscription"}
-                          >
-                            <span>🔄</span>
-                            <span>{isMk ? "Месечно" : "Monthly"}</span>
-                          </button>
-                        </div>
-
-                        {/* Title & Price */}
-                        <h4 className="text-[length:var(--text-h3)] leading-[1.15] mb-2 font-bold text-foreground">
-                          {title}
-                        </h4>
-
-                        <div className="flex items-baseline gap-2 mb-4">
-                          <span className="text-3xl font-bold font-mono text-foreground tracking-tight">
-                            {isMk ? service.setupPriceLabelMk : service.setupPriceLabelEn}
-                          </span>
-                          {service.setupPrice !== null && (
-                            <span className="font-mono text-[10px] text-muted-foreground uppercase">
-                              {isMk ? "подесување" : "setup fee"}
+                        {/* Left: Title & Badges */}
+                        <div className="flex-1 min-w-0">
+                          <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                            <span className="text-base sm:text-lg font-medium text-foreground tracking-tight">
+                              {isMk ? pkg.titleMk : pkg.titleEn}
                             </span>
-                          )}
-                        </div>
+                            <span
+                              className={cn(
+                                "font-mono text-[10px] uppercase font-semibold px-2 py-0.5 border",
+                                pkg.billingType === "onetime"
+                                  ? "bg-foreground/5 border-foreground/15 text-muted-foreground"
+                                  : "bg-blue-500/10 border-blue-500/30 text-blue-400"
+                              )}
+                            >
+                              {pkg.billingType === "onetime" ? t("type_onetime") : t("type_monthly")}
+                            </span>
 
-                        {/* Meta Specs */}
-                        <div className="grid grid-cols-2 gap-2 mb-4 p-2.5 bg-black/50 border border-border/80 font-mono text-[11px]">
-                          <div>
-                            <span className="text-muted-foreground block text-[9px] uppercase">{isMk ? "Капацитет" : "Scope"}</span>
-                            <span className="font-medium text-foreground">{isMk ? service.pageCapacityMk : service.pageCapacityEn}</span>
+                            {(pkg.badgeEn || pkg.badgeMk) && (
+                              <span className="font-mono text-[10px] uppercase px-2 py-0.5 bg-accent/10 border border-accent/20 text-accent font-semibold">
+                                {isMk ? pkg.badgeMk : pkg.badgeEn}
+                              </span>
+                            )}
                           </div>
-                          <div>
-                            <span className="text-muted-foreground block text-[9px] uppercase">{isMk ? "Рок" : "Timeline"}</span>
-                            <span className="font-medium text-foreground">{isMk ? service.timelineMk : service.timelineEn}</span>
+
+                          <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground font-sans">
+                            {pkg.timelineEn && (
+                              <span className="font-mono text-[11px] text-foreground/80 flex items-center gap-1">
+                                ⏱ {isMk ? pkg.timelineMk : pkg.timelineEn}
+                              </span>
+                            )}
+                            <button
+                              type="button"
+                              onClick={(e) => toggleRowExpanded(pkg.id, e)}
+                              className="inline-flex items-center gap-1 font-mono text-[11px] text-accent hover:underline cursor-pointer"
+                            >
+                              <span>{isExpanded ? t("hide_deliverables") : t("view_deliverables")}</span>
+                              {isExpanded ? <ChevronUp className="size-3.5" /> : <ChevronDown className="size-3.5" />}
+                            </button>
                           </div>
                         </div>
 
-                        {/* Deliverables List */}
-                        <div className="space-y-2 mb-4">
-                          {(isMk ? service.deliverablesMk : service.deliverablesEn).map((item, idx) => (
-                            <div key={idx} className="flex items-start gap-2 text-xs text-muted-foreground leading-snug">
-                              <span className="text-accent font-bold mt-0.5">•</span>
-                              <span>{item}</span>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
+                        {/* Right: Price & Builder Toggle Button */}
+                        <div className="shrink-0 flex items-center justify-between md:justify-end gap-4 border-t md:border-t-0 border-foreground/15 pt-3 md:pt-0">
+                          <div className="flex flex-col items-start md:items-end font-mono">
+                            <span className="text-lg sm:text-xl font-bold text-foreground">
+                              {isMk ? pkg.priceLabelMk : pkg.priceLabelEn}
+                            </span>
+                            <span className="text-[10px] uppercase text-muted-foreground font-semibold">
+                              {pkg.billingType === "onetime" ? t("type_onetime") : t("per_month")}
+                            </span>
+                          </div>
 
-                      <div>
-                        {/* Optional Add-ons Note */}
-                        {service.addonsNoteEn && (
-                          <p className="font-mono text-[10px] text-muted-foreground/80 italic mb-4">
-                            {isMk ? service.addonsNoteMk : service.addonsNoteEn}
-                          </p>
-                        )}
-
-                        {/* Action Buttons */}
-                        {service.setupPrice !== null ? (
                           <button
                             type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              toggleServiceInBuilder(service, "setup");
-                            }}
+                            onClick={() => togglePackageInBuilder(pkg.id)}
                             className={cn(
-                              "w-full py-2.5 px-4 font-mono text-xs uppercase tracking-wider transition-all duration-200 border flex items-center justify-center gap-2",
-                              isSetupSelected
-                                ? "bg-accent text-accent-foreground border-accent font-bold shadow-[0_0_15px_rgba(255,49,49,0.3)]"
-                                : "bg-white/[0.04] border-border text-foreground hover:bg-foreground hover:text-background"
+                              "inline-flex items-center justify-center gap-1.5 px-4 py-2 font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] font-semibold transition-colors cursor-pointer border",
+                              isInBuilder
+                                ? "bg-emerald-600 text-white border-emerald-500 hover:bg-emerald-700"
+                                : "btn-primary"
                             )}
                           >
-                            {isSetupSelected ? (
+                            {isInBuilder ? (
                               <>
-                                <svg className="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 13l4 4L19 7" />
-                                </svg>
-                                {isMk ? "Во креатор (Еднократно)" : "In Package Builder (Setup)"}
+                                <Check className="size-3.5" />
+                                <span>{t("btn_in_builder")}</span>
                               </>
                             ) : (
                               <>
-                                <span>+</span>
-                                {isMk ? `Додај Подесување (${service.setupPriceLabelMk})` : `Add Setup (${service.setupPriceLabelEn})`}
+                                <Plus className="size-3.5" />
+                                <span>{t("btn_add_to_builder")}</span>
                               </>
                             )}
                           </button>
-                        ) : (
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              handleOrderCustomPackage();
-                            }}
-                            className="w-full btn-secondary py-2.5 px-4 font-mono text-xs uppercase font-bold"
-                          >
-                            {isMk ? "Побарај понуда" : "Request Custom Quote"}
-                          </button>
-                        )}
-                      </div>
-                    </div>
-
-                    {/* BACK FACE: MONTHLY SUBSCRIPTION PACKAGES */}
-                    <div
-                      className={cn(
-                        "absolute inset-0 w-full h-full backface-hidden rotate-y-180 p-6 flex flex-col justify-between border backdrop-blur-xl bg-gradient-to-b from-white/[0.06] via-card/95 to-black transition-all duration-300 shadow-xl",
-                        isMonthlySelected
-                          ? "border-accent shadow-[0_0_20px_rgba(255,49,49,0.25)] bg-accent/5"
-                          : "border-border/80 hover:border-border"
-                      )}
-                    >
-                      {/* Glossy top border light */}
-                      <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-accent/50 to-transparent pointer-events-none" />
-
-                      <div>
-                        {/* Header Badges */}
-                        <div className="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-border/60">
-                          <span className="font-mono text-[10px] tracking-widest uppercase text-accent font-bold flex items-center gap-1.5">
-                            <span className="size-1.5 rounded-full bg-accent animate-pulse" />
-                            {isMk ? "Месечна претплата" : "Monthly Subscription"}
-                          </span>
-
-                          <button
-                            type="button"
-                            onClick={(e) => toggleFlip(service.id, e)}
-                            className="px-2.5 py-1 font-mono text-[10px] uppercase border border-border hover:border-accent hover:text-accent bg-black/60 text-muted-foreground transition-all flex items-center gap-1"
-                            title={isMk ? "Видете го еднократното подесување" : "View one-time setup"}
-                          >
-                            <span>🔄</span>
-                            <span>{isMk ? "Еднократно" : "Setup"}</span>
-                          </button>
                         </div>
 
-                        {/* Title & Monthly Price */}
-                        <h4 className="text-[length:var(--text-h3)] leading-[1.15] mb-2 font-bold text-foreground">
-                          {title}
-                        </h4>
-
-                        <div className="flex items-baseline gap-2 mb-4">
-                          <span className="text-3xl font-bold font-mono text-foreground tracking-tight">
-                            {isMk ? service.monthlyPriceLabelMk : service.monthlyPriceLabelEn}
-                          </span>
-                        </div>
-
-                        {/* Description */}
-                        <p className="text-xs text-muted-foreground leading-relaxed mb-4">
-                          {isMk ? service.monthlyDescMk : service.monthlyDescEn}
-                        </p>
-
-                        {/* Multi-tier choices if present */}
-                        {service.monthlyTiers && service.monthlyTiers.length > 0 && (
-                          <div className="mb-4 space-y-2">
-                            <span className="font-mono text-[10px] uppercase text-muted-foreground block font-bold">
-                              {isMk ? "Изберете ниво на претплата:" : "Select subscription tier:"}
-                            </span>
-                            <div className="flex flex-wrap gap-1.5">
-                              {service.monthlyTiers.map((tier, tIdx) => {
-                                const selectedKey = `${service.id}_monthly`;
-                                const currentTier = selectedServices[selectedKey]?.tierIndex ?? 0;
-                                return (
-                                  <button
-                                    key={tIdx}
-                                    type="button"
-                                    onClick={(e) => {
-                                      e.stopPropagation();
-                                      if (!isMonthlySelected) {
-                                        toggleServiceInBuilder(service, "monthly", tIdx);
-                                      } else {
-                                        updateTierInBuilder(service, "monthly", tIdx);
-                                      }
-                                    }}
-                                    className={cn(
-                                      "px-3 py-1.5 font-mono text-[10px] transition-all border text-left",
-                                      isMonthlySelected && currentTier === tIdx
-                                        ? "bg-accent text-accent-foreground border-accent font-bold shadow-[0_0_10px_rgba(255,49,49,0.3)]"
-                                        : "bg-white/[0.04] border-border text-muted-foreground hover:text-foreground"
-                                    )}
-                                  >
-                                    <div>{isMk ? tier.labelMk : tier.labelEn} (€{tier.price}/mo)</div>
-                                  </button>
-                                );
-                              })}
-                            </div>
-                          </div>
-                        )}
-
-                        {/* Difference Callout Note */}
-                        {service.diffNoteEn && (
-                          <div className="p-3 bg-black/40 border border-border/80 text-[11px] leading-relaxed text-muted-foreground mb-4">
-                            <span className="font-mono text-accent font-bold block mb-0.5 text-[10px] uppercase">
-                              {isMk ? "Разлика од еднократно:" : "Difference from setup:"}
-                            </span>
-                            {isMk ? service.diffNoteMk : service.diffNoteEn}
-                          </div>
-                        )}
                       </div>
 
-                      <div>
-                        {/* Action Button */}
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            toggleServiceInBuilder(service, "monthly");
-                          }}
-                          className={cn(
-                            "w-full py-2.5 px-4 font-mono text-xs uppercase tracking-wider transition-all duration-200 border flex items-center justify-center gap-2",
-                            isMonthlySelected
-                              ? "bg-accent text-accent-foreground border-accent font-bold shadow-[0_0_15px_rgba(255,49,49,0.3)]"
-                              : "bg-white/[0.04] border-border text-foreground hover:bg-foreground hover:text-background"
-                          )}
-                        >
-                          {isMonthlySelected ? (
-                            <>
-                              <svg className="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 13l4 4L19 7" />
-                              </svg>
-                              {isMk ? "Во креатор (Месечно)" : "In Package Builder (Monthly)"}
-                            </>
-                          ) : (
-                            <>
-                              <span>+</span>
-                              {isMk ? "Додај Месечна Претплата" : "Add Monthly Subscription"}
-                            </>
-                          )}
-                        </button>
-                      </div>
+                      {/* Expandable Accordion Panel for Deliverables & Details */}
+                      <AnimatePresence>
+                        {isExpanded && (
+                          <motion.div
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.3, ease: [0.19, 1, 0.22, 1] }}
+                            className="border-t border-foreground/15 bg-foreground/5 p-4 sm:p-5"
+                          >
+                            <h4 className="font-mono text-xs uppercase text-accent font-semibold tracking-wider mb-2.5 flex items-center gap-1.5">
+                              <ShieldCheck className="size-4" />
+                              {isMk ? "Вклучени испораки и фази:" : "Included Deliverables & Scope:"}
+                            </h4>
+
+                            <ul className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs sm:text-sm text-foreground/90 font-sans mb-3">
+                              {(isMk ? pkg.deliverablesMk : pkg.deliverablesEn).map((item, idx) => (
+                                <li key={idx} className="flex items-start gap-2">
+                                  <span className="text-accent font-bold shrink-0 mt-0.5">•</span>
+                                  <span>{item}</span>
+                                </li>
+                              ))}
+                            </ul>
+
+                            {(pkg.noteEn || pkg.noteMk) && (
+                              <p className="mt-2 font-mono text-[11px] text-muted-foreground border-t border-foreground/10 pt-2">
+                                ℹ️ {isMk ? pkg.noteMk : pkg.noteEn}
+                              </p>
+                            )}
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+
                     </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+                  );
+                })}
+              </div>
+
+            </motion.div>
+          ))}
         </div>
 
-        {/* 4. CLIENT PACKAGE BUILDER & SUBSCRIPTION OPTIONS PANEL */}
-        <div id="configurator" className="relative border border-border/80 bg-gradient-to-b from-card/90 via-black/90 to-black p-6 lg:p-8 backdrop-blur-2xl shadow-2xl">
-          {/* Top Edge Reflective Line */}
-          <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent pointer-events-none" />
-
-          {/* Builder Title & Subscription Selector */}
-          <div className="mb-8 pb-6 border-b border-border/60 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div>
-              <div className="flex items-center gap-2 mb-2">
-                <span className="size-2 rounded-full bg-accent animate-pulse" />
-                <p className="font-mono text-xs uppercase text-accent tracking-widest font-bold">
-                  {isMk ? "ФАЗА 2 – КРЕАТОР НА ПАКЕТ ВО РЕАЛНО ВРЕМЕ" : "STAGE 2 – LIVE PACKAGE CALCULATOR"}
+        {/* REFINED CUSTOM PACKAGE BUILDER & LIVE CALCULATOR */}
+        <div id="package-builder" className="mt-8 pt-8 border-t border-foreground/15 relative z-10">
+          <div className="flex flex-col gap-6 p-6 lg:p-8 border border-accent/40 bg-card/60 backdrop-blur-md relative overflow-hidden">
+            
+            {/* Header */}
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-foreground/15">
+              <div>
+                <span className="font-mono text-[length:var(--text-label)] uppercase text-accent font-semibold tracking-widest flex items-center gap-1.5 mb-1">
+                  <Zap className="size-3.5 fill-accent" />
+                  ✦ {t("stage2_title")}
+                </span>
+                <h3 className="text-[length:var(--text-h2)] font-normal text-foreground">
+                  {isMk ? "Креатор на пакет по ваша мерка" : "Custom Package Calculator"}
+                </h3>
+                <p className="text-xs sm:text-sm text-muted-foreground mt-1">
+                  {t("stage2_subtitle")}
                 </p>
               </div>
-              <h3 className="text-[length:var(--text-h2)] leading-[1.05] font-bold tracking-tight text-foreground">
-                {isMk ? "Вашиот прилагоден пакет" : "Client Package Builder"}
-              </h3>
-              <p className="text-xs text-muted-foreground mt-2 max-w-xl leading-relaxed">
-                {isMk 
-                  ? "Пресметката во живо ги раздвојува еднократните почетни трошоци од месечната претплата. Изберете модел за дополнителна заштеда."
-                  : "Live interactive calculator separating one-time setup fees from recurring subscriptions. Select a plan to unlock savings."}
-              </p>
+
+              <button
+                type="button"
+                onClick={resetBuilder}
+                className="self-start md:self-auto font-mono text-xs text-muted-foreground hover:text-accent flex items-center gap-1 px-3 py-1.5 border border-foreground/15 hover:border-accent/40 transition-colors cursor-pointer"
+              >
+                <Trash2 className="size-3.5" />
+                <span>{t("builder_reset_btn")}</span>
+              </button>
             </div>
 
-            {/* 2. SUBSCRIPTION OPTIONS SELECTOR (Monthly / Annual Flex 20% / Annual Prepaid 40%) */}
-            <div className="shrink-0 p-4 border border-border/80 bg-black/40 backdrop-blur-md">
-              <span className="font-mono text-[10px] uppercase text-muted-foreground block mb-2 font-bold tracking-wider">
-                {isMk ? "Модел на претплата (Месечни трошоци):" : "Subscription Model (Recurring Only):"}
-              </span>
+            {/* Selected Items List */}
+            <div>
+              <h4 className="font-mono text-xs uppercase text-muted-foreground font-semibold tracking-wider mb-3">
+                {t("builder_selected_items")} ({selectedPackages.length})
+              </h4>
 
-              <div className="grid grid-cols-3 gap-2 font-mono text-xs">
-                {/* MONTHLY */}
+              {selectedPackages.length === 0 ? (
+                <div className="p-6 border border-dashed border-foreground/15 bg-foreground/[0.02] text-center text-xs text-muted-foreground font-mono">
+                  {t("builder_empty_msg")}
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                  {selectedPackages.map((pkg) => (
+                    <div
+                      key={pkg.id}
+                      className="flex items-center justify-between p-3 border border-foreground/15 bg-card/40 backdrop-blur-md font-mono text-xs text-foreground"
+                    >
+                      <div className="flex flex-col min-w-0 mr-2">
+                        <span className="font-bold truncate">{isMk ? pkg.titleMk : pkg.titleEn}</span>
+                        <span className="text-[10px] text-muted-foreground">
+                          {pkg.billingType === "onetime" ? t("type_onetime") : t("type_monthly")} • {isMk ? pkg.priceLabelMk : pkg.priceLabelEn}
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => togglePackageInBuilder(pkg.id)}
+                        className="text-muted-foreground hover:text-accent p-1 cursor-pointer transition-colors"
+                        aria-label="Remove item"
+                      >
+                        <Trash2 className="size-3.5" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Subscription Plan Selector (0%, 20%, 40% Discounts) */}
+            <div className="p-5 border border-foreground/15 bg-card/40">
+              <h4 className="font-mono text-xs uppercase text-accent font-semibold tracking-wider mb-2">
+                {isMk ? "Изберете модел на месечна претплата:" : "Select Monthly Subscription Plan:"}
+              </h4>
+              <p className="text-xs text-muted-foreground mb-4 font-sans">
+                {isMk
+                  ? "Применете годишен попуст за сите избрани месечни претплати во вашиот пакет."
+                  : "Apply annual flex (20%) or annual prepaid (40%) discounts to all eligible monthly subscription services."}
+              </p>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                {/* Monthly Regular */}
                 <button
                   type="button"
                   onClick={() => setSubscriptionPlan("monthly")}
                   className={cn(
-                    "p-2.5 border transition-all text-center flex flex-col items-center justify-center",
+                    "p-4 border text-left transition-colors font-mono cursor-pointer relative",
                     subscriptionPlan === "monthly"
-                      ? "bg-accent text-accent-foreground border-accent font-bold shadow-[0_0_12px_rgba(255,49,49,0.3)]"
-                      : "bg-white/[0.03] border-border text-muted-foreground hover:text-foreground hover:border-foreground/30"
+                      ? "border-accent bg-accent/10"
+                      : "border-foreground/15 bg-card/20 hover:border-foreground/30"
                   )}
                 >
-                  <span className="font-bold text-[11px]">{isMk ? "Месечно" : "Monthly"}</span>
-                  <span className="text-[9px] opacity-80 mt-0.5">{isMk ? "Редовна цена" : "Regular Price"}</span>
+                  <div className="font-bold text-xs text-foreground mb-1">{t("sub_monthly")}</div>
+                  <div className="text-[11px] text-muted-foreground font-sans">
+                    {isMk ? "Редовна месечна цена, без годишна обврска." : "Standard price, no long-term commitment."}
+                  </div>
                 </button>
 
-                {/* ANNUAL FLEX (-20%) */}
+                {/* Annual Flex */}
                 <button
                   type="button"
                   onClick={() => setSubscriptionPlan("flex")}
                   className={cn(
-                    "p-2.5 border transition-all text-center flex flex-col items-center justify-center relative overflow-hidden",
+                    "p-4 border text-left transition-colors font-mono cursor-pointer relative",
                     subscriptionPlan === "flex"
-                      ? "bg-accent text-accent-foreground border-accent font-bold shadow-[0_0_12px_rgba(255,49,49,0.3)]"
-                      : "bg-white/[0.03] border-border text-muted-foreground hover:text-foreground hover:border-foreground/30"
+                      ? "border-accent bg-accent/10"
+                      : "border-foreground/15 bg-card/20 hover:border-foreground/30"
                   )}
                 >
-                  <span className="font-bold text-[11px]">{isMk ? "Annual Flex" : "Annual Flex"}</span>
-                  <span className="text-[9px] font-bold text-accent-foreground/90 mt-0.5">-20% {isMk ? "Попуст" : "Off"}</span>
-                  <span className="text-[8px] opacity-75">{isMk ? "12м обврска" : "12mo commit"}</span>
+                  <span className="absolute -top-2.5 right-3 font-mono text-[9px] uppercase px-2 py-0.5 bg-accent text-accent-foreground font-semibold">
+                    -20% POPUST
+                  </span>
+                  <div className="font-bold text-xs text-foreground mb-1">{t("sub_flex")}</div>
+                  <div className="text-[11px] text-muted-foreground font-sans">
+                    {t("sub_flex_desc")}
+                  </div>
                 </button>
 
-                {/* ANNUAL PREPAID (-40%) */}
+                {/* Annual Prepaid */}
                 <button
                   type="button"
                   onClick={() => setSubscriptionPlan("prepaid")}
                   className={cn(
-                    "p-2.5 border transition-all text-center flex flex-col items-center justify-center relative overflow-hidden",
+                    "p-4 border text-left transition-colors font-mono cursor-pointer relative",
                     subscriptionPlan === "prepaid"
-                      ? "bg-accent text-accent-foreground border-accent font-bold shadow-[0_0_12px_rgba(255,49,49,0.3)]"
-                      : "bg-white/[0.03] border-border text-muted-foreground hover:text-foreground hover:border-foreground/30"
+                      ? "border-accent bg-accent/10"
+                      : "border-foreground/15 bg-card/20 hover:border-foreground/30"
                   )}
                 >
-                  <span className="font-bold text-[11px]">{isMk ? "Annual Prepaid" : "Annual Prepaid"}</span>
-                  <span className="text-[9px] font-bold mt-0.5">-40% {isMk ? "Попуст" : "Off"}</span>
-                  <span className="text-[8px] opacity-75">{isMk ? "Однапред" : "Upfront"}</span>
+                  <span className="absolute -top-2.5 right-3 font-mono text-[9px] uppercase px-2 py-0.5 bg-emerald-500 text-white font-semibold">
+                    -40% MAX POPUST
+                  </span>
+                  <div className="font-bold text-xs text-foreground mb-1">{t("sub_prepaid")}</div>
+                  <div className="text-[11px] text-muted-foreground font-sans">
+                    {t("sub_prepaid_desc")}
+                  </div>
                 </button>
               </div>
-
-              <p className="font-mono text-[9px] text-muted-foreground/80 mt-2">
-                {isMk 
-                  ? "* Попустите се применуваат исклучиво на месечните претплати, не на еднократните подесувања."
-                  : "* Discounts apply only to recurring monthly subscriptions, never to setup fees."}
-              </p>
             </div>
-          </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            {/* Selected items breakdown */}
-            <div className="lg:col-span-7 flex flex-col gap-3">
-              <span className="font-mono text-[10px] uppercase text-muted-foreground font-bold tracking-wider mb-1">
-                {isMk ? "Избрани услуги и компоненти:" : "Selected Services & Components:"}
-              </span>
-
-              {selectedCount === 0 ? (
-                <div className="p-8 text-center border border-dashed border-border/80 py-12 bg-white/[0.01]">
-                  <p className="text-muted-foreground font-mono text-xs max-w-md mx-auto">
-                    {isMk 
-                      ? "Немате избрано услуги. Кликнете на копчето '+ Додај' на било која од 3D картичките погоре."
-                      : "No services selected. Click '+ Add Setup' or '+ Add Monthly' on any card above to build your custom package."}
-                  </p>
+            {/* LIVE TOTALS BREAKDOWN */}
+            <div className="p-6 border border-foreground/15 bg-card/60 font-mono flex flex-col md:flex-row md:items-center justify-between gap-6">
+              
+              <div className="flex flex-col gap-2">
+                <div className="flex items-center justify-between gap-6 text-xs text-muted-foreground">
+                  <span>{t("builder_onetime_total")}</span>
+                  <span className="font-bold text-foreground">€{totalOneTime}</span>
                 </div>
-              ) : (
-                Object.entries(selectedServices).map(([key, val]) => {
-                  const service = SERVICES_DATA.find(s => s.id === val.serviceId);
-                  if (!service) return null;
 
-                  const title = isMk ? service.titleMk : service.titleEn;
+                <div className="flex items-center justify-between gap-6 text-xs text-muted-foreground">
+                  <span>{t("builder_monthly_total")}</span>
+                  <div className="flex items-center gap-2">
+                    {recurringDiscountRate > 0 && (
+                      <span className="line-through text-muted-foreground/60 text-[11px]">€{baseMonthlySubtotal}</span>
+                    )}
+                    <span className="font-bold text-foreground">
+                      €{Math.round(discountedMonthlyTotal)} {t("per_month")}
+                    </span>
+                  </div>
+                </div>
 
-                  // Compute discounted monthly price for item display if in monthly mode
-                  const itemDiscountedMonthlyPrice = val.mode === "monthly"
-                    ? val.price * (1 - recurringDiscountRate)
-                    : val.price;
+                {recurringDiscountRate > 0 && (
+                  <div className="flex items-center justify-between gap-6 text-xs text-emerald-400 font-semibold">
+                    <span>{t("builder_savings")}</span>
+                    <span>€{Math.round(annualSavings)} / {isMk ? "година" : "yr"}</span>
+                  </div>
+                )}
+              </div>
 
-                  return (
-                    <motion.div
-                      key={key}
-                      initial={{ opacity: 0, y: 6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      className="p-4 bg-white/[0.03] border border-border/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4 backdrop-blur-md"
-                    >
-                      <div>
-                        <div className="flex items-center gap-2 mb-1">
-                          <span className={cn("size-2 rounded-full", val.mode === "setup" ? "bg-accent" : "bg-accent/80")} />
-                          <h4 className="font-bold text-sm text-foreground">{title}</h4>
-                        </div>
-                        <span className="font-mono text-[10px] text-muted-foreground uppercase">
-                          {val.mode === "setup" 
-                            ? (isMk ? "Еднократно подесување" : "One-Time Setup")
-                            : (isMk ? "Месечна претплата" : "Monthly Subscription")}
-                        </span>
-                      </div>
-
-                      <div className="flex items-center gap-3">
-                        {/* Tier Selector if available */}
-                        {val.mode === "monthly" && service.monthlyTiers && service.monthlyTiers.length > 0 && (
-                          <div className="flex items-center gap-1 bg-black/60 p-1 border border-border/80 font-mono text-[10px]">
-                            {service.monthlyTiers.map((tItem, idx) => (
-                              <button
-                                key={idx}
-                                type="button"
-                                onClick={() => updateTierInBuilder(service, "monthly", idx)}
-                                className={cn(
-                                  "px-2 py-0.5 transition-colors",
-                                  val.tierIndex === idx
-                                    ? "bg-accent text-accent-foreground font-bold"
-                                    : "text-muted-foreground hover:text-foreground"
-                                )}
-                              >
-                                {isMk ? tItem.labelMk : tItem.labelEn}
-                              </button>
-                            ))}
-                          </div>
-                        )}
-
-                        <div className="text-right min-w-[90px]">
-                          {val.mode === "monthly" && recurringDiscountRate > 0 ? (
-                            <div>
-                              <span className="font-mono text-xs line-through text-muted-foreground block">
-                                €{val.price}/mo
-                              </span>
-                              <span className="font-mono text-sm font-bold text-accent block">
-                                €{itemDiscountedMonthlyPrice.toFixed(0)}/mo
-                              </span>
-                            </div>
-                          ) : (
-                            <span className="font-mono text-sm font-bold text-foreground block">
-                              €{val.price}{val.mode === "monthly" ? "/mo" : ""}
-                            </span>
-                          )}
-                        </div>
-
-                        <button
-                          type="button"
-                          onClick={() => removeBuilderItem(key)}
-                          className="text-muted-foreground hover:text-accent p-1 transition-colors font-mono text-xs"
-                          title="Remove item"
-                        >
-                          ✕
-                        </button>
-                      </div>
-                    </motion.div>
-                  );
-                })
-              )}
-            </div>
-
-            {/* TOTAL INVESTMENT CALCULATOR SUMMARY */}
-            <div className="lg:col-span-5">
-              <div className="p-6 border border-border/80 bg-black/60 flex flex-col gap-5 backdrop-blur-xl shadow-xl">
-                
-                <div className="flex items-center justify-between border-b border-border/60 pb-3">
-                  <h4 className="font-bold text-xs font-mono uppercase tracking-wider text-foreground">
-                    {isMk ? "Вкупна пресметка" : "Investment Summary"}
-                  </h4>
-                  <span className="font-mono text-[10px] bg-accent/20 text-accent border border-accent/30 px-2.5 py-0.5 font-bold uppercase">
-                    {selectedCount} {isMk ? "услуги" : "selected"}
+              {/* Total Due Today & Order CTA */}
+              <div className="flex flex-col items-start md:items-end gap-3 pt-4 md:pt-0 border-t md:border-t-0 border-foreground/15">
+                <div className="flex flex-col items-start md:items-end">
+                  <span className="text-[10px] uppercase text-muted-foreground font-semibold">
+                    {t("builder_due_today")}
+                  </span>
+                  <span className="text-3xl font-bold text-accent">
+                    €{Math.round(totalDueToday)}
                   </span>
                 </div>
 
-                <div className="space-y-3 font-mono">
-                  {/* ONE-TIME SETUP COSTS TOTAL */}
-                  <div className="p-4 bg-black/80 border border-border/80">
-                    <p className="text-[10px] uppercase text-muted-foreground mb-1 font-bold">
-                      {isMk ? "Вкупно еднократна инвестиција (Подесување):" : "Initial One-Time Setup Total:"}
-                    </p>
-                    <p className="text-3xl font-bold tracking-tight text-foreground">
-                      €{totalOneTime.toLocaleString()}
-                    </p>
-                  </div>
-
-                  {/* RECURRING MONTHLY TOTAL */}
-                  <div className="p-4 bg-black/80 border border-border/80 relative overflow-hidden">
-                    <div className="flex items-center justify-between mb-1">
-                      <p className="text-[10px] uppercase text-muted-foreground font-bold">
-                        {isMk ? "Вкупно месечна претплата:" : "Monthly Recurring Total:"}
-                      </p>
-
-                      {recurringDiscountRate > 0 && (
-                        <span className="text-[9px] font-bold text-accent uppercase bg-accent/15 px-1.5 py-0.5">
-                          -{recurringDiscountRate * 100}% {subscriptionPlan === "flex" ? "Flex" : "Prepaid"}
-                        </span>
-                      )}
-                    </div>
-
-                    <div className="flex items-baseline gap-2">
-                      {recurringDiscountRate > 0 && (
-                        <span className="text-sm line-through text-muted-foreground font-semibold">
-                          €{baseMonthlyTotal.toLocaleString()}/mo
-                        </span>
-                      )}
-                      <span className="text-3xl font-bold tracking-tight text-foreground">
-                        €{discountedMonthlyTotal.toLocaleString()}
-                        <span className="text-xs font-normal text-muted-foreground"> {isMk ? "/месец" : "/month"}</span>
-                      </span>
-                    </div>
-
-                    {/* Annual Savings Pill */}
-                    {annualSavings > 0 && (
-                      <div className="mt-2 pt-2 border-t border-border/60 text-[10px] text-accent font-bold flex items-center justify-between">
-                        <span>{isMk ? "Годишна заштеда со оваа опција:" : "Annual Plan Savings:"}</span>
-                        <span>€{annualSavings.toLocaleString()} / year</span>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* COMBINED FIRST PAYMENT / INVESTMENT SUMMARY */}
-                  <div className="p-4 bg-white/[0.04] border border-accent/40">
-                    <div className="flex justify-between items-center text-[10px] uppercase text-muted-foreground font-bold mb-1">
-                      <span>{isMk ? "Прва уплата при започнување:" : "First Payment Required:"}</span>
-                      <span className="text-accent">{subscriptionPlan.toUpperCase()}</span>
-                    </div>
-                    <div className="text-2xl font-bold text-foreground">
-                      €{firstPaymentTotal.toLocaleString()}
-                    </div>
-                    <div className="text-[9px] text-muted-foreground mt-1 leading-snug">
-                      {subscriptionPlan === "prepaid"
-                        ? (isMk ? "* Вклучува 100% еднократно подесување + целосна 1-годишна претплата со 40% попуст." : "* Includes setup + full 1-year upfront subscription (40% off).")
-                        : (isMk ? "* Вклучува 100% еднократно подесување + прв месец претплата." : "* Includes setup + first month recurring payment.")}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="space-y-2 mt-2">
-                  <button
-                    type="button"
-                    onClick={handleOrderCustomPackage}
-                    className="w-full btn-primary py-3.5 px-4 font-mono text-xs uppercase font-bold tracking-wider shadow-[0_0_20px_rgba(255,49,49,0.3)]"
-                  >
-                    {isMk ? "Порачај го овој пакет" : "Submit Custom Package"}
-                  </button>
-
-                  {selectedCount > 0 && (
-                    <button
-                      type="button"
-                      onClick={resetBuilder}
-                      className="w-full py-2 font-mono text-[10px] uppercase text-muted-foreground hover:text-foreground transition-colors text-center"
-                    >
-                      {isMk ? "Ресетирај ги сите избори" : "Reset All Selections"}
-                    </button>
-                  )}
-                </div>
+                <button
+                  type="button"
+                  onClick={handleOrderCustomPackage}
+                  className="btn-primary group w-full md:w-auto"
+                >
+                  <span className="btn-label flex items-center gap-2">
+                    <span>{t("builder_order_btn")}</span>
+                    <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
+                  </span>
+                </button>
               </div>
-            </div>
-          </div>
-        </div>
 
-        {/* 5. FOOTER BANNER BELOW PRICING SECTION */}
-        <div className="p-6 border border-border/80 bg-white/[0.02] backdrop-blur-md text-center">
-          <p className="font-mono text-xs lg:text-sm text-foreground/90 font-medium">
-            {isMk
-              ? "Заштедете до 40% со годишна претплата. Изберете флексибилни месечни плаќања или платете однапред за максимална заштеда."
-              : "Save up to 40% with an annual subscription. Choose flexible monthly payments or pay upfront to maximize your savings."}
-          </p>
+            </div>
+
+          </div>
         </div>
 
       </div>
