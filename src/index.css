@@ -44,6 +44,19 @@
   --accent-glass: color-mix(in srgb, var(--accent) 25%, transparent);
   --model-tone: dark;
 
+  /* Payment Distinction Theme Vars - Dark Mode */
+  --onetime-card-bg: color-mix(in srgb, var(--card) 82%, #3b0764 18%);
+  --onetime-card-border: rgba(168, 85, 247, 0.35);
+  --onetime-badge-bg: rgba(168, 85, 247, 0.18);
+  --onetime-badge-text: #d8b4fe;
+  --onetime-badge-border: rgba(168, 85, 247, 0.45);
+
+  --monthly-card-bg: color-mix(in srgb, var(--card) 82%, #083344 18%);
+  --monthly-card-border: rgba(6, 182, 212, 0.35);
+  --monthly-badge-bg: rgba(6, 182, 212, 0.18);
+  --monthly-badge-text: #67e8f9;
+  --monthly-badge-border: rgba(6, 182, 212, 0.45);
+
   --font-heading: "Unbounded", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-body: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-label: "IBM Plex Mono", ui-monospace, Menlo, monospace;
@@ -79,7 +92,57 @@
   --dur-base: 0.7s;
   --dur-slow: 1.2s;
   --reveal-distance: 2rem;
+}
 
+:root.light,
+[data-theme="light"] {
+  --primary-cta: #FF3131;
+  --primary-cta-text: #ffffff;
+  --secondary-cta: #f1f5f9;
+  --secondary-cta-text: #0f172a;
+  --background-accent: #FF3131;
+
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --primary: var(--primary-cta);
+  --primary-foreground: var(--primary-cta-text);
+  --secondary: var(--secondary-cta);
+  --secondary-foreground: var(--secondary-cta-text);
+  --muted: #f1f5f9;
+  --muted-foreground: #475569;
+  --accent: var(--background-accent);
+  --accent-foreground: #ffffff;
+  --deep: #f1f5f9;
+  --deep-foreground: #0f172a;
+  --destructive: #e5484d;
+  --destructive-foreground: #ffffff;
+  --border: #cbd5e1;
+  --input: #cbd5e1;
+  --ring: #FF3131;
+  --tint-1: #94a3b8;
+  --tint-2: #cbd5e1;
+  --tint-3: #e2e8f0;
+  --glow: #FF3131;
+  --glass: #ffffff;
+  --accent-glass: color-mix(in srgb, var(--accent) 15%, transparent);
+  --model-tone: light;
+
+  /* Payment Distinction Theme Vars - Light Mode */
+  --onetime-card-bg: #f3e8ff;
+  --onetime-card-border: #c084fc;
+  --onetime-badge-bg: #e9d5ff;
+  --onetime-badge-text: #6b21a8;
+  --onetime-badge-border: #a855f7;
+
+  --monthly-card-bg: #e0f2fe;
+  --monthly-card-border: #38bdf8;
+  --monthly-badge-bg: #bae6fd;
+  --monthly-badge-text: #0369a1;
+  --monthly-badge-border: #0284c7;
 }
 
 @theme inline {

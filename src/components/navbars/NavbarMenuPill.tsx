@@ -7,6 +7,7 @@ import { useLenis } from "lenis/react";
 import useMenuDialog from "@/components/kit/useMenuDialog";
 import { useLanguage } from "@/context/useLanguage";
 import MusicToggle from "@/components/ui/MusicToggle";
+import ThemeToggle from "@/components/ui/ThemeToggle";
 import { Home, ChevronUp, ArrowRight } from "lucide-react";
 
 type NavItem = { name: string; href: string };
@@ -186,6 +187,9 @@ const NavbarMenuPill = ({
 
             {/* Background Music Toggle */}
             <MusicToggle />
+
+            {/* Dark / Light Mode Toggle */}
+            <ThemeToggle />
 
             {/* Language Switcher Pill */}
             <div className="flex shrink-0 items-center rounded-full border border-foreground/30 bg-background/80 p-0.5 backdrop-blur-md font-mono text-[10px] sm:text-[11px]">
