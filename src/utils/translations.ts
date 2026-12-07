@@ -100,7 +100,7 @@ export const translations = {
     // Dedicated Pricing Page (/pricing)
     pricing_page_tag: "05 / ЦЕНОВНИК И КРЕАТОР",
     pricing_page_title: "Транспарентно одредување цени за сите бизнис потреби.",
-    pricing_page_subtitle: "Истражете ги нашите поединечни 9 категории на услуги, креирајте сопствен пакет со во живо пресметка или искористете го нашиот Complete Digital Package со 40% попуст.",
+    pricing_page_subtitle: "Истражете ги нашите поединечни 9 категории на услуги, креирајте сопствен пакет со во живо пресметка или искористете го нашиот Complete Digital Package со 20% попуст.",
 
     // 9 Categories
     cat_1_title: "1. Веб развој",
@@ -110,8 +110,8 @@ export const translations = {
     cat_2_title: "2. Дигитална аналитика и перформанси",
     cat_2_desc: "GA4 подесување, следење на конверзии, оптимизација на инки и извештаи за деловен раст.",
 
-    cat_3_title: "3. SEO Услуги",
-    cat_3_desc: "Технички аудити, оптимизација за пребарувачи, рангирање на клучени зборови и авторитет.",
+    cat_3_title: "3. SEO Услуги (само за веб-страници изработени од WEBNEX)",
+    cat_3_desc: "Технички аудити, оптимизација за пребарувачи, рангирање на клучни зборови и авторитет ексклузивно за WEBNEX веб-страници.",
 
     cat_4_title: "4. Управување со Google Business Profile",
     cat_4_desc: "Локална пребарувачка видливост, верификација на профил, Google Maps и оптимизација на рецензии.",
@@ -161,14 +161,14 @@ export const translations = {
     per_month: "/месец",
 
     // All-in-One Digital Package
-    allinone_badge: "40% ПОПУСТ",
+    allinone_badge: "20% ПОПУСТ",
     allinone_title: "Complete Digital Package",
-    allinone_desc: "Сеопфатно дигитално решение кое ги комбинира сите клучни стратешки, дизајнерски и маркетинг услуги за максимален авторитет.",
-    allinone_includes: "Вклучува: Стратегија на бренд (€1,000) + Business Веб платформа (€800) + SEO Подесување (€200) + Маркетинг стратегија (€900) + Google Business Profile (€100) + GA4 Аналитика (€200)",
+    allinone_desc: "Сеопфатно дигитално решение кое ги комбинира сите клучни стратешки, дизајнерски и маркетинг услуги со ексклузивен 20% попуст.",
+    allinone_includes: "Вклучува: Стратегија на бренд (€1,000) + Business Веб платформа (€800) + SEO Подесување (€150) + Маркетинг стратегија (€900) + Google Business Profile (€150) + GA4 Аналитика (€150)",
     allinone_excludes_note: "*Забелешка: Пакетот не вклучува трошоци за хостинг, домен, лиценци за софтвер и рекламни буџети.",
     allinone_original: "Стандардна вредност:",
-    allinone_discounted: "Промотивна цена:",
-    allinone_claim_btn: "Искористи 40% попуст",
+    allinone_discounted: "Промотивна цена (20% попуст):",
+    allinone_claim_btn: "Искористи 20% попуст",
 
     monthly_sec_title: "Месечни претплати и одржување",
     monthly_sec_subtitle: "Конзистентен раст и техничка сигурност со раздвоени месечни трошоци од еднократните инвестиции.",
@@ -354,7 +354,7 @@ export const translations = {
     // Dedicated Pricing Page (/pricing)
     pricing_page_tag: "05 / PRICING & CONFIGURATOR",
     pricing_page_title: "Transparent pricing for all business ambitions.",
-    pricing_page_subtitle: "Explore our 9 structured service categories, build your tailored package with live calculation, or claim our All-in-One Complete Digital Package with a 40% discount.",
+    pricing_page_subtitle: "Explore our 9 structured service categories, build your tailored package with live calculation, or claim our All-in-One Complete Digital Package with a 20% discount.",
 
     // 9 Categories
     cat_1_title: "1. Web Development",
@@ -364,8 +364,8 @@ export const translations = {
     cat_2_title: "2. Digital Analytics and Performance",
     cat_2_desc: "Custom GA4 property setup, GTM containers, conversion tracking, and monthly growth reporting.",
 
-    cat_3_title: "3. SEO Services",
-    cat_3_desc: "Comprehensive technical SEO health audits, keyword ranking, and link building authority.",
+    cat_3_title: "3. SEO Services (WEBNEX-built websites only)",
+    cat_3_desc: "Comprehensive technical SEO health audits, keyword ranking, and link building authority exclusively for WEBNEX-built websites.",
 
     cat_4_title: "4. Google Business Profile Management",
     cat_4_desc: "Local search presence, profile verification, maps optimization, and review management.",
@@ -415,14 +415,14 @@ export const translations = {
     per_month: "/month",
 
     // All-in-One Digital Package
-    allinone_badge: "40% DISCOUNT",
+    allinone_badge: "20% DISCOUNT",
     allinone_title: "Complete Digital Package",
-    allinone_desc: "All-inclusive digital suite combining essential strategy, custom website build, and targeted growth services for maximum digital authority.",
-    allinone_includes: "Includes: Brand Strategy (€1,000) + Business Web Platform (€800) + SEO Setup (€200) + Marketing Strategy (€900) + Google Business Profile (€100) + GA4 Analytics (€200)",
+    allinone_desc: "All-inclusive digital suite combining essential strategy, custom website build, and targeted growth services with an exclusive 20% discount.",
+    allinone_includes: "Includes: Brand Strategy (€1,000) + Business Web Platform (€800) + SEO Setup (€150) + Marketing Strategy (€900) + Google Business Profile (€150) + GA4 Analytics (€150)",
     allinone_excludes_note: "*Note: Excludes hosting, domains, software licences, and advertising budgets.",
     allinone_original: "Standard Value:",
-    allinone_discounted: "Discounted Price:",
-    allinone_claim_btn: "Claim 40% Discount",
+    allinone_discounted: "Discounted Price (20% OFF):",
+    allinone_claim_btn: "Claim 20% Discount",
 
     monthly_sec_title: "Monthly Subscriptions & Retainers",
     monthly_sec_subtitle: "Ensure steady continuous growth with recurring operational support cleanly separated from initial project builds.",

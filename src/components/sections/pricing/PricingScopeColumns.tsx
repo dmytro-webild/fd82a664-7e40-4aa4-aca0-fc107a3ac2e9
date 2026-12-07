@@ -19,6 +19,8 @@ export interface PackageItem {
   priceLabelMk: string;
   badgeEn?: string;
   badgeMk?: string;
+  summaryEn: string;
+  summaryMk: string;
   deliverablesEn: string[];
   deliverablesMk: string[];
   timelineEn?: string;
@@ -62,6 +64,8 @@ const CATEGORIES_DATA: ServiceCategory[] = [
         priceLabelMk: "€500",
         badgeEn: "1 Core Page • 1-2 Weeks",
         badgeMk: "1 Клучна страница • 1-2 Недели",
+        summaryEn: "A high-converting, single-page website designed to showcase your main offer and generate instant leads.",
+        summaryMk: "Веб-страница со висока конверзија дизајнирана да го истакне вашиот главен производ и да генерира лидови.",
         deliverablesEn: [
           "1 High-converting custom landing page",
           "Fully responsive & speed-optimized layout",
@@ -88,6 +92,8 @@ const CATEGORIES_DATA: ServiceCategory[] = [
         priceLabelMk: "€800",
         badgeEn: "Up to 7 Pages • 2-3 Weeks",
         badgeMk: "До 7 Страници • 2-3 Недели",
+        summaryEn: "A complete multi-page corporate website that establishes your digital authority and presents all services clearly.",
+        summaryMk: "Комплетна корпоративна веб-страница што го гради вашиот дигитален авторитет и ги презентира сите услуги.",
         deliverablesEn: [
           "5–7 Custom structured business pages",
           "Modern brand positioning & responsive UI",
@@ -114,6 +120,8 @@ const CATEGORIES_DATA: ServiceCategory[] = [
         priceLabelMk: "€1,000",
         badgeEn: "Up to 15 Pages • 3-4 Weeks",
         badgeMk: "До 15 Страници • 3-4 Недели",
+        summaryEn: "An immersive digital experience with custom interactive animations, 3D elements, and signature visual art direction.",
+        summaryMk: "Имерзивно дигитално искуство со интерактивни 3D анимации, премиум дизајн и супериорни перформанси.",
         deliverablesEn: [
           "Up to 15 pages with 3D & interactive animations",
           "Signature art direction & custom web components",
@@ -140,6 +148,8 @@ const CATEGORIES_DATA: ServiceCategory[] = [
         priceLabelMk: "од €2,000",
         badgeEn: "Unlimited Products • 4-6 Weeks",
         badgeMk: "Неограничени производи • 4-6 Недели",
+        summaryEn: "A robust online store with secure payment gateway integration, product catalog management, and conversion checkout.",
+        summaryMk: "Моќна онлајн продавница со безбедно плаќање, каталог на производи и брза наплата.",
         deliverablesEn: [
           "Scalable online store with payment gateway setup",
           "Product catalog structure & order management",
@@ -154,6 +164,30 @@ const CATEGORIES_DATA: ServiceCategory[] = [
         timelineMk: "4 – 6 Недели",
         noteEn: "Optional add-ons are available for further customization.",
         noteMk: "Достапни се дополнителни додатоци за дополнителна прилагоденост."
+      },
+      {
+        id: "web_addon_multilang",
+        categoryId: "web_dev",
+        titleEn: "Multi-Language Support (Add-on)",
+        titleMk: "Повеќејазична поддршка (Додаток)",
+        billingType: "onetime",
+        price: 200,
+        priceLabelEn: "€200",
+        priceLabelMk: "€200",
+        badgeEn: "Optional Add-on",
+        badgeMk: "Опционен додаток",
+        summaryEn: "Expand your audience reach by offering seamless language switching with localized metadata.",
+        summaryMk: "Проширете го досегот со повеќејазична поддршка и локализирани метаподатоци.",
+        deliverablesEn: [
+          "Complete i18n localization framework setup",
+          "Language switcher UI component integration",
+          "Multi-language SEO metadata & URL structure"
+        ],
+        deliverablesMk: [
+          "Комплетна i18n локализациска рамка",
+          "Прекинувач за јазик во навигацијата",
+          "Повеќејазична SEO структура и метаподатоци"
+        ]
       }
     ]
   },
@@ -164,111 +198,193 @@ const CATEGORIES_DATA: ServiceCategory[] = [
     numberTag: "02",
     titleEn: "Digital Analytics and Performance",
     titleMk: "Дигитална аналитика и перформанси",
-    descEn: "Custom GA4 property setup, GTM container architecture, and monthly analytics reporting.",
+    descEn: "Custom GA4 property setup, event tracking, conversion measurement, and monthly growth reporting.",
     descMk: "GA4 подесување, следење на конверзии, оптимизација на инки и извештаи за деловен раст.",
     packages: [
       {
         id: "ga4_setup",
         categoryId: "digital_analytics",
-        titleEn: "GA4 Setup & Integration",
-        titleMk: "GA4 Подесување & Интеграција",
+        titleEn: "Analytics Setup",
+        titleMk: "Аналитика Подесување",
         billingType: "onetime",
-        price: 200,
-        priceLabelEn: "€200",
-        priceLabelMk: "€200",
+        price: 150,
+        priceLabelEn: "€150",
+        priceLabelMk: "€150",
         badgeEn: "One-Time Setup",
         badgeMk: "Еднократно подесување",
+        summaryEn: "Complete GA4, Tag Manager, and event conversion setup to accurately track visitor activity and lead goals.",
+        summaryMk: "Комплетна конфигурација на GA4, Tag Manager и следење на конверзии за прецизни метрики.",
         deliverablesEn: [
           "Custom GA4 property setup & GTM container",
-          "Event conversion tracking & goal funnels",
-          "Custom analytics dashboard reporting"
+          "Key event conversion tracking & goal setup",
+          "Custom measurement & analytics verification"
         ],
         deliverablesMk: [
           "Прилагодено GA4 подесување и GTM контејнер",
-          "Следење на конверзии и цели",
-          "Прилагодени извештаи и контролна табла"
+          "Следење на клучни конверзии и цели",
+          "Верификација на мерење и метрики"
         ],
         timelineEn: "3 – 5 Days",
         timelineMk: "3 – 5 Дена"
       },
       {
-        id: "analytics_management",
+        id: "analytics_basic",
         categoryId: "digital_analytics",
-        titleEn: "Analytics Management",
-        titleMk: "Управување со аналитика",
+        titleEn: "Basic Analytics",
+        titleMk: "Основна Аналитика",
         billingType: "monthly",
-        price: 150,
-        priceLabelEn: "€150 / mo",
-        priceLabelMk: "€150 / мес.",
-        badgeEn: "Monthly Service",
-        badgeMk: "Месечна услуга",
+        price: 100,
+        priceLabelEn: "€100 / mo",
+        priceLabelMk: "€100 / мес.",
+        badgeEn: "Monthly Monitoring",
+        badgeMk: "Месечен мониторинг",
+        summaryEn: "Essential monthly reports tracking visitor traffic, top-performing pages, and key recommendations.",
+        summaryMk: "Основни месечни извештаи за сообраќајот, најпосетените страници и клучни препораки.",
         deliverablesEn: [
-          "Monthly performance reporting & data insights",
-          "Conversion funnel optimization & custom events",
-          "User flow analysis & strategic recommendations"
+          "Monthly traffic, visitors & top pages tracking",
+          "Performance breakdown & monthly reports",
+          "Actionable traffic improvement recommendations"
         ],
         deliverablesMk: [
-          "Месечни извештаи за перформанси и анализи",
-          "Оптимизација на инки за конверзија",
-          "Анализа на однесувањето на корисниците"
+          "Следење на сообраќај, посетители и најпосетени страници",
+          "Месечни извештаи за перформанси",
+          "Практични препораки за подобрување"
+        ]
+      },
+      {
+        id: "analytics_growth",
+        categoryId: "digital_analytics",
+        titleEn: "Growth Analytics",
+        titleMk: "Аналитика за Раст",
+        billingType: "monthly",
+        price: 200,
+        priceLabelEn: "€200 / mo",
+        priceLabelMk: "€200 / мес.",
+        badgeEn: "Growth Tier",
+        badgeMk: "Ниво на раст",
+        summaryEn: "Includes Basic features plus conversion funnel tracking, user behavior analysis, traffic source breakdown, and strategic guidance.",
+        summaryMk: "Ги вклучува сите основни карактеристики плус следење на конверзии, однесување на корисници и стратешки препораки.",
+        deliverablesEn: [
+          "Includes all Basic Analytics features",
+          "Conversion funnel & user behavior analysis",
+          "Traffic sources, landing pages & social channel reporting",
+          "Strategic growth recommendations & funnel optimization"
+        ],
+        deliverablesMk: [
+          "Ги вклучува сите карактеристики од Основна Аналитика",
+          "Анализа на инки за конверзија и однесување на корисници",
+          "Извештаи за извори на сообраќај, страници и социјални канали",
+          "Стратешки препораки за остварување раст"
+        ]
+      },
+      {
+        id: "analytics_advanced",
+        categoryId: "digital_analytics",
+        titleEn: "Advanced Analytics",
+        titleMk: "Напредна Аналитика",
+        billingType: "monthly",
+        price: 350,
+        priceLabelEn: "€350 / mo",
+        priceLabelMk: "€350 / мес.",
+        badgeEn: "Enterprise Tier",
+        badgeMk: "Премиум ниво",
+        summaryEn: "Includes Growth features plus e-commerce tracking, full customer journey mapping, campaign performance, custom dashboards, and competitor insights.",
+        summaryMk: "Ги вклучува сите карактеристики од Раст плус е-трговија, патување на купувачот, сопствени контролни табли и увиди.",
+        deliverablesEn: [
+          "Includes all Growth Analytics features",
+          "E-commerce revenue & customer journey mapping",
+          "Campaign performance & attribution tracking",
+          "Custom interactive dashboards & competitor insights"
+        ],
+        deliverablesMk: [
+          "Ги вклучува сите карактеристики од Аналитика за Раст",
+          "Приходи од е-трговија и мапирање на купувачот",
+          "Следење на перформанси на кампањи и атрибуција",
+          "Интерактивни контролни табли и анализа на конкуренција"
         ]
       }
     ]
   },
 
-  // 3. SEO Services
+  // 3. SEO Services (WEBNEX-built websites only)
   {
     id: "seo_services",
     numberTag: "03",
-    titleEn: "SEO Services",
-    titleMk: "SEO Услуги",
-    descEn: "Comprehensive technical health audits, search engine optimization, and keyword ranking.",
-    descMk: "Технички аудити, оптимизација за пребарувачи, рангирање на клучени зборови и авторитет.",
+    titleEn: "SEO Management (WEBNEX-built websites only)",
+    titleMk: "SEO Управување (само за WEBNEX веб-страници)",
+    descEn: "Search engine optimization and organic performance monitoring tailored exclusively for WEBNEX-built websites.",
+    descMk: "Оптимизација за пребарувачи и мониторинг на органски раст ексклузивно за веб-страници изработени од WEBNEX.",
     packages: [
       {
-        id: "seo_setup",
+        id: "seo_essentials",
         categoryId: "seo_services",
-        titleEn: "SEO Setup & Optimization",
-        titleMk: "SEO Подесување & Оптимизација",
-        billingType: "onetime",
-        price: 200,
-        priceLabelEn: "€200",
-        priceLabelMk: "€200",
-        badgeEn: "Initial Setup",
-        badgeMk: "Почетно подесување",
+        titleEn: "Essentials",
+        titleMk: "Есенцијален план",
+        billingType: "monthly",
+        price: 150,
+        priceLabelEn: "€150 / mo",
+        priceLabelMk: "€150 / мес.",
+        badgeEn: "Core Search Setup",
+        badgeMk: "Основно рангирање",
+        summaryEn: "Essential search engine optimization covering target keyword research and on-page technical fixes for steady visibility.",
+        summaryMk: "Основна оптимизација за пребарувачи со фокус на истражување клучни зборови и он-пејџ подобрувања.",
         deliverablesEn: [
-          "Comprehensive technical SEO health audit",
-          "On-page optimization & keyword structure",
-          "XML sitemaps, robots.txt & schema markup"
+          "Target keyword research & mapping (up to 10 core keywords)",
+          "On-page optimization (headings, meta titles & descriptions)",
+          "Technical health checks & monthly rank monitoring"
         ],
         deliverablesMk: [
-          "Комплетен технички SEO ревизорски извештај",
-          "On-page оптимизација и структура на клучни зборови",
-          "XML sitemaps, robots.txt и schema маркирање"
-        ],
-        timelineEn: "1 Week",
-        timelineMk: "1 Недела"
+          "Истражување на клучни зборови (до 10 клучни зборови)",
+          "On-page оптимизација (наслови, мета тагови и опис)",
+          "Технички проверки и месечно следење на рангот"
+        ]
       },
       {
-        id: "seo_management",
+        id: "seo_growth",
         categoryId: "seo_services",
-        titleEn: "SEO Management",
-        titleMk: "SEO Управување",
+        titleEn: "Growth",
+        titleMk: "План за Раст",
         billingType: "monthly",
         price: 300,
         priceLabelEn: "€300 / mo",
         priceLabelMk: "€300 / мес.",
-        badgeEn: "Monthly Optimization",
-        badgeMk: "Месечна оптимизација",
+        badgeEn: "Broader Reach",
+        badgeMk: "Поширок досег",
+        summaryEn: "Expanded keyword targeting, continuous content optimization, and active organic performance monitoring.",
+        summaryMk: "Проширено таргетирање клучни зборови, континуирана оптимизација на содржина и следење на органскиот раст.",
         deliverablesEn: [
-          "Monthly keyword ranking tracking & reports",
-          "Backlink authority building & competitor audits",
-          "Content optimization & technical monitoring"
+          "Broader keyword targeting (up to 25 keywords)",
+          "Ongoing content optimization & page structure refinement",
+          "Organic performance monitoring & traffic analytics reports"
         ],
         deliverablesMk: [
-          "Месечно следење на рангирањето на клучните зборови",
-          "Градење авторитетни линкови и анализа на конкуренција",
-          "Оптимизација на содржина и мониторинг"
+          "Пошироко таргетирање на клучни зборови (до 25 клучни зборови)",
+          "Континуирана оптимизација на содржина и структура",
+          "Мониторинг на органскиот раст и извештаи за сообраќај"
+        ]
+      },
+      {
+        id: "seo_authority",
+        categoryId: "seo_services",
+        titleEn: "Authority",
+        titleMk: "Авторитет",
+        billingType: "monthly",
+        price: 500,
+        priceLabelEn: "€500 / mo",
+        priceLabelMk: "€500 / мес.",
+        badgeEn: "Maximum Authority",
+        badgeMk: "Максимален авторитет",
+        summaryEn: "Advanced technical SEO, competitor search analysis, content expansion, and link building for top domain authority.",
+        summaryMk: "Напредно техничко SEO, анализа на конкуренција, проширување содржина и градење линкови за пазарен авторитет.",
+        deliverablesEn: [
+          "Advanced keyword targeting (up to 50 keywords)",
+          "Advanced technical SEO & priority infrastructure optimization",
+          "Competitor search strategy analysis & high-authority link building"
+        ],
+        deliverablesMk: [
+          "Напредно таргетирање клучни зборови (до 50 клучни зборови)",
+          "Напредно техничко SEO и приоритетна оптимизација",
+          "Анализа на конкуренција и градење авторитетни линкови"
         ]
       }
     ]
@@ -280,53 +396,105 @@ const CATEGORIES_DATA: ServiceCategory[] = [
     numberTag: "04",
     titleEn: "Google Business Profile Management",
     titleMk: "Управување со Google Business Profile",
-    descEn: "Local search presence, profile verification, Maps optimization, and review management.",
+    descEn: "Local search presence, profile verification, Maps optimization, and active review management.",
     descMk: "Локална пребарувачка видливост, верификација на профил, Google Maps и оптимизација на рецензии.",
     packages: [
       {
         id: "gbp_setup",
         categoryId: "gbp_management",
-        titleEn: "Google Business Profile Setup",
-        titleMk: "Google Business Profile Подесување",
+        titleEn: "Setup & Optimisation",
+        titleMk: "Подесување & Оптимизација",
         billingType: "onetime",
-        price: 100,
-        priceLabelEn: "€100",
-        priceLabelMk: "€100",
+        price: 150,
+        priceLabelEn: "€150",
+        priceLabelMk: "€150",
         badgeEn: "One-Time Setup",
         badgeMk: "Еднократно подесување",
+        summaryEn: "Complete profile creation, category optimization, business description, contacts, photo uploads, services, and direct review link setup.",
+        summaryMk: "Креирање на профил, категории, опис, контакти, галерија слики, услуги и директен линк за рецензии.",
         deliverablesEn: [
-          "Local business profile creation & verification",
-          "Service catalog & geo-location tagging",
-          "Optimized photo gallery & business identity"
+          "Profile creation & strategic category setup",
+          "Optimized business description, contacts & photos",
+          "Service listing creation & direct review collection link"
         ],
         deliverablesMk: [
-          "Креирање и верификација на локален профил",
-          "Каталог на услуги и гео-локациски ознаки",
-          "Оптимизирана галерија со слики и податоци"
+          "Креирање на профил и стратешки категории",
+          "Оптимизиран опис, контакти и галерија слики",
+          "Креирање список на услуги и линк за рецензии"
         ],
         timelineEn: "2 – 4 Days",
         timelineMk: "2 – 4 Дена"
       },
       {
-        id: "gbp_mgmt",
+        id: "gbp_basic",
         categoryId: "gbp_management",
-        titleEn: "Google Business Profile Management",
-        titleMk: "Google Business Profile Управување",
+        titleEn: "Basic Presence",
+        titleMk: "Основно Присуство",
         billingType: "monthly",
         price: 50,
         priceLabelEn: "€50 / mo",
         priceLabelMk: "€50 / мес.",
-        badgeEn: "Monthly Management",
-        badgeMk: "Месечно управување",
+        badgeEn: "Essential Support",
+        badgeMk: "Основно одржување",
+        summaryEn: "Continuous profile maintenance, accurate business detail verification, and regular information updates.",
+        summaryMk: "Континуирано одржување на профилот, точни информации и редовни ажурирања.",
         deliverablesEn: [
-          "Review response strategy & profile maintenance",
-          "Weekly updates & optimized photo posts",
-          "Local search ranking optimization"
+          "Ongoing profile maintenance & hour updates",
+          "Information accuracy & location data verification",
+          "Regular contact & service status updates"
         ],
         deliverablesMk: [
-          "Стратегија за одговор на рецензии и одржување",
-          "Неделни објави и слики",
-          "Оптимизација на локалното рангирање"
+          "Континуирано одржување и ажурирање на работно време",
+          "Верификација на адреса и податоци за контакт",
+          "Редовно опремување со точни деловни информации"
+        ]
+      },
+      {
+        id: "gbp_growth",
+        categoryId: "gbp_management",
+        titleEn: "Growth Management",
+        titleMk: "Управување за Раст",
+        billingType: "monthly",
+        price: 100,
+        priceLabelEn: "€100 / mo",
+        priceLabelMk: "€100 / мес.",
+        badgeEn: "Active Visibility",
+        badgeMk: "Активна видливост",
+        summaryEn: "Active local optimization, regular Google posts, customer review response management, and local search visibility tracking.",
+        summaryMk: "Проактивна оптимизација, неделни објави, одговори на рецензии и следење на локалното рангирање.",
+        deliverablesEn: [
+          "Weekly optimized Google profile posts & updates",
+          "Customer review monitoring & response management",
+          "Local visibility tracking & search position reporting"
+        ],
+        deliverablesMk: [
+          "Неделни оптимизирани објави и слики на профилот",
+          "Мониторинг на рецензии и професионални одговори",
+          "Следење на локалната видливост и позиција"
+        ]
+      },
+      {
+        id: "gbp_premium",
+        categoryId: "gbp_management",
+        titleEn: "Premium Visibility",
+        titleMk: "Премиум Видливост",
+        billingType: "onetime",
+        price: 0,
+        priceLabelEn: "Custom Quote",
+        priceLabelMk: "По барање",
+        badgeEn: "Tailored Multi-Location",
+        badgeMk: "Повеќе локации",
+        summaryEn: "Custom strategic visibility plan covering multi-location management, geo-grid tracking, and active local reputation campaigns.",
+        summaryMk: "Прилагодена стратегија за управување со повеќе локации, гео-мрежно следење и локална репутација.",
+        deliverablesEn: [
+          "Multi-location profile architecture & verification",
+          "Geo-grid local rank measurement & heatmaps",
+          "Targeted review acquisition campaigns & strategic consulting"
+        ],
+        deliverablesMk: [
+          "Архитектура и верификација за повеќе локации",
+          "Гео-мрежно следење на рангот и мапи",
+          "Активни кампањи за рецензии и советување"
         ]
       }
     ]
@@ -338,7 +506,7 @@ const CATEGORIES_DATA: ServiceCategory[] = [
     numberTag: "05",
     titleEn: "CRM Management",
     titleMk: "CRM Управување",
-    descEn: "Sales pipeline architecture, lead auto-assignment, and customer database segmentation.",
+    descEn: "Sales pipeline architecture, lead automation, customer database segmentation, and workflow optimization.",
     descMk: "Архитектура на продажни инки, автоматизација на лидови и сегментација на клиентска база.",
     packages: [
       {
@@ -350,17 +518,19 @@ const CATEGORIES_DATA: ServiceCategory[] = [
         price: 150,
         priceLabelEn: "€150",
         priceLabelMk: "€150",
-        badgeEn: "Pipeline Architecture",
-        badgeMk: "Архитектура на инка",
+        badgeEn: "Pipeline Setup",
+        badgeMk: "Подесување инка",
+        summaryEn: "Initial lead pipeline design, web form integration, lead auto-assignment, and automated welcome notifications.",
+        summaryMk: "Креирање на продажна инка, поврзување со веб форми и автоматско распределување на лидови.",
         deliverablesEn: [
           "Lead pipeline architecture & stage creation",
           "Website form integration & lead auto-assignment",
-          "Initial welcome email workflow setup"
+          "Initial welcome email workflow & notification triggers"
         ],
         deliverablesMk: [
           "Архитектура на продажни инки и фази",
           "Интеграција со веб форми и доделување лидови",
-          "Подесување на автоматизирани е-пошани пораки"
+          "Подесување на автоматизирани имејл пораки"
         ],
         timelineEn: "3 – 5 Days",
         timelineMk: "3 – 5 Дена"
@@ -374,17 +544,67 @@ const CATEGORIES_DATA: ServiceCategory[] = [
         price: 100,
         priceLabelEn: "€100 / mo",
         priceLabelMk: "€100 / мес.",
-        badgeEn: "Monthly Management",
-        badgeMk: "Месечно управување",
+        badgeEn: "Monthly Optimization",
+        badgeMk: "Месечна оптимизација",
+        summaryEn: "Lead funnel tracking, database tag segmentation, email automation maintenance, and conversion workflow optimization.",
+        summaryMk: "Следење на продажни инки, сегментација на базата и оптимизација на автоматизирани процеси.",
         deliverablesEn: [
           "Lead funnel tracking & conversion monitoring",
-          "Email automation updates & database segmentation",
+          "Email automation updates & database tag segmentation",
           "Integration maintenance & workflow optimization"
         ],
         deliverablesMk: [
           "Следење на продажни инки и конверзии",
           "Надградби на автоматизација и сегментација",
           "Оптимизација на работните процеси"
+        ]
+      },
+      {
+        id: "crm_addon_leadpipe",
+        categoryId: "crm_management",
+        titleEn: "Lead Pipeline Integration (Add-on)",
+        titleMk: "Интеграција на канали за лидови (Додаток)",
+        billingType: "onetime",
+        price: 100,
+        priceLabelEn: "€100",
+        priceLabelMk: "€100",
+        badgeEn: "Optional Add-on",
+        badgeMk: "Опционен додаток",
+        summaryEn: "Direct connection of external advertising channels (Facebook Ads, LinkedIn, WhatsApp) into your CRM pipeline.",
+        summaryMk: "Директно поврзување на надворешни рекламни канали (Facebook, LinkedIn, WhatsApp) со вашиот CRM.",
+        deliverablesEn: [
+          "Multi-channel ad account integration (Meta/LinkedIn)",
+          "Instant lead capture webhook setup",
+          "Automated lead routing & notification alerts"
+        ],
+        deliverablesMk: [
+          "Интеграција со рекламни сметки (Meta/LinkedIn)",
+          "Моментално зачувување лидови преку webhook",
+          "Автоматизирани известувања до тимот"
+        ]
+      },
+      {
+        id: "crm_addon_workflows",
+        categoryId: "crm_management",
+        titleEn: "Advanced Workflow Automation (Add-on)",
+        titleMk: "Напредна автоматизација (Додаток)",
+        billingType: "onetime",
+        price: 150,
+        priceLabelEn: "€150",
+        priceLabelMk: "€150",
+        badgeEn: "Optional Add-on",
+        badgeMk: "Опционен додаток",
+        summaryEn: "Build multi-step automated email sequences and deal movement triggers based on customer action points.",
+        summaryMk: "Креирање на автоматизирани имејл серии со повеќе чекори и автоматски задачи за продажба.",
+        deliverablesEn: [
+          "Multi-branch conditional automation paths",
+          "Custom deal stage triggers & automated task creation",
+          "Internal team reminder notifications & tracking"
+        ],
+        deliverablesMk: [
+          "Автоматизирани патеки со повеќе услови",
+          "Креирање автоматски задачи според статус",
+          "Известувања и потсетници за вработените"
         ]
       }
     ]
@@ -408,20 +628,70 @@ const CATEGORIES_DATA: ServiceCategory[] = [
         price: 1000,
         priceLabelEn: "€1,000",
         priceLabelMk: "€1,000",
-        badgeEn: "Project Package • 2-3 Weeks",
-        badgeMk: "Проектен пакет • 2-3 Недели",
+        badgeEn: "Core Foundation",
+        badgeMk: "Основен систем",
+        summaryEn: "Comprehensive strategic brand architecture defining core market positioning, target audience personas, and messaging framework.",
+        summaryMk: "Сеопфатна рамка за дефинирање на пазарната позиција, целната публика и клучните пораки.",
         deliverablesEn: [
-          "Complete brand positioning & value matrix",
-          "Target audience persona mapping & messaging",
-          "Visual identity direction & brand guidelines"
+          "Complete brand positioning & value proposition matrix",
+          "Target audience persona mapping & core messaging",
+          "Brand voice, identity direction & market analysis"
         ],
         deliverablesMk: [
-          "Комплетна матрица за позиционирање на бренд",
+          "Матрица за позиционирање на бренд и вредности",
           "Мапирање на целна публика и пораки",
-          "Визуелна насока и правила за идентитет"
+          "Глас на брендот, визуелна насока и пазарна анализа"
         ],
         timelineEn: "2 – 3 Weeks",
         timelineMk: "2 – 3 Недели"
+      },
+      {
+        id: "brand_addon_book",
+        categoryId: "brand_strategy",
+        titleEn: "Brand Book & Identity Guidelines (Add-on)",
+        titleMk: "Бренд Книга & Правила за Идентитет (Додаток)",
+        billingType: "onetime",
+        price: 500,
+        priceLabelEn: "€500",
+        priceLabelMk: "€500",
+        badgeEn: "Optional Add-on",
+        badgeMk: "Опционен додаток",
+        summaryEn: "An official PDF brand manual specifying logo clear space, typography rules, color tokens, and design standards.",
+        summaryMk: "Официјален PDF прирачник со сите правила за логото, боите, типографијата и дизајнот.",
+        deliverablesEn: [
+          "Official brand identity PDF guidelines document",
+          "Logo sizing, spacing & clear space rules",
+          "Typography hierarchy & color palette tokens"
+        ],
+        deliverablesMk: [
+          "Официјален PDF водич за брендирање",
+          "Правила за димензии и користење на логото",
+          "Типографска хиерархија и бои"
+        ]
+      },
+      {
+        id: "brand_addon_visual",
+        categoryId: "brand_strategy",
+        titleEn: "Visual Tone & Asset Directions (Add-on)",
+        titleMk: "Визуелен Тон & Упатства за Слики (Додаток)",
+        billingType: "onetime",
+        price: 400,
+        priceLabelEn: "€400",
+        priceLabelMk: "€400",
+        badgeEn: "Optional Add-on",
+        badgeMk: "Опционен додаток",
+        summaryEn: "Curated imagery moodboards, custom icon style guidelines, and social media media asset direction.",
+        summaryMk: "Селектирани идеи за фотографии, илустрации, стил на икони и темплејти за социјални мрежи.",
+        deliverablesEn: [
+          "Photography & imagery visual direction moodboards",
+          "Custom iconography style & illustration guidelines",
+          "Social media visual template layout directions"
+        ],
+        deliverablesMk: [
+          "Табли со идеи за визуелната насока на сликите",
+          "Стилски упатства за икони и илустрации",
+          "Упатства за дизајн на социјалните мрежи"
+        ]
       }
     ]
   },
@@ -432,7 +702,7 @@ const CATEGORIES_DATA: ServiceCategory[] = [
     numberTag: "07",
     titleEn: "Marketing Strategy and Planning",
     titleMk: "Маркетинг стратегија и планирање",
-    descEn: "Strategic marketing roadmaps, campaign funnel architecture, channel selection, and growth plans.",
+    descEn: "Strategic marketing roadmaps, campaign funnel architecture, acquisition channel selection, and scaling plans.",
     descMk: "Маркетинг мапи, архитектура на кампањи, избор на канали и развојни стратегии за раст.",
     rangeBadgeEn: "Range: €900 – €1,200",
     rangeBadgeMk: "Опсег: €900 – €1,200",
@@ -441,16 +711,18 @@ const CATEGORIES_DATA: ServiceCategory[] = [
         id: "mkt_strategy",
         categoryId: "marketing_strategy",
         titleEn: "Marketing Strategy",
-        titleMk: "Маркетинг стратегија",
+        titleMk: "Маркетинг Стратегија",
         billingType: "onetime",
         price: 900,
         priceLabelEn: "€900",
         priceLabelMk: "€900",
         badgeEn: "Core Strategy",
         badgeMk: "Основна стратегија",
+        summaryEn: "A structured marketing roadmap defining key promotional channels, campaign funnels, and initial budget allocation.",
+        summaryMk: "Структуиран план за маркетинг кој ги дефинира каналите, инките за кампањи и буџетот.",
         deliverablesEn: [
           "Comprehensive marketing strategy roadmap",
-          "Target channel selection & audience profiling",
+          "Target channel evaluation & audience profiling",
           "Campaign funnel architecture & budget allocation"
         ],
         deliverablesMk: [
@@ -465,16 +737,18 @@ const CATEGORIES_DATA: ServiceCategory[] = [
         id: "mkt_growth",
         categoryId: "marketing_strategy",
         titleEn: "Marketing Growth Strategy",
-        titleMk: "Маркетинг стратегија за раст",
+        titleMk: "Маркетинг Стратегија за Раст",
         billingType: "onetime",
-        price: 1100,
-        priceLabelEn: "€900 – €1,200",
-        priceLabelMk: "€900 – €1,200",
+        price: 1200,
+        priceLabelEn: "€1,200",
+        priceLabelMk: "€1,200",
         badgeEn: "Full Scale Growth",
         badgeMk: "Комплетен раст",
+        summaryEn: "Expanded growth marketing strategy featuring conversion rate optimization, omni-channel acquisition, and 12-month scaling targets.",
+        summaryMk: "Проширена стратегија за раст со оптимизација на конверзии, аквизиција на клиенти и развојни патеки.",
         deliverablesEn: [
           "Full-scale growth marketing plan & execution framework",
-          "Conversion rate optimization (CRO) architecture",
+          "Conversion Rate Optimization (CRO) architecture",
           "Omni-channel expansion roadmap & performance KPIs"
         ],
         deliverablesMk: [
@@ -494,7 +768,7 @@ const CATEGORIES_DATA: ServiceCategory[] = [
     numberTag: "08",
     titleEn: "Content Strategy and Planning",
     titleMk: "Стратегија и планирање содржина",
-    descEn: "Targeted social media graphic creation, carousel posts, and video strategy for digital authority.",
+    descEn: "Targeted social media graphic creation, interactive carousel posts, and video Reels strategy.",
     descMk: "Таргетирана содржина за социјални мрежи, графички објави, карусели и рилс видео стратегија.",
     packages: [
       {
@@ -508,6 +782,8 @@ const CATEGORIES_DATA: ServiceCategory[] = [
         priceLabelMk: "€200 / мес.",
         badgeEn: "Starter Tier",
         badgeMk: "Стартер ниво",
+        summaryEn: "Essential social media package delivering 4 custom static graphic posts and 2 interactive carousel posts monthly.",
+        summaryMk: "Месечно објавување на 4 прилагодени графички објави и 2 карусел објави со копирајтинг.",
         deliverablesEn: [
           "4 Custom graphic posts per month",
           "2 Interactive carousel posts per month",
@@ -517,9 +793,7 @@ const CATEGORIES_DATA: ServiceCategory[] = [
           "4 Прилагодени графички објави месечно",
           "2 Интерактивни карусел објави месечно",
           "Календар на содржини и копирајтинг"
-        ],
-        noteEn: "Custom video reels creation available upon request.",
-        noteMk: "Дополнителна изработка на видео рилс по барање."
+        ]
       },
       {
         id: "content_growth",
@@ -532,6 +806,8 @@ const CATEGORIES_DATA: ServiceCategory[] = [
         priceLabelMk: "€350 / мес.",
         badgeEn: "Growth Tier",
         badgeMk: "Ниво на раст",
+        summaryEn: "Consistent publishing delivering 8 custom static graphic posts and 4 interactive carousel posts monthly to drive engagement.",
+        summaryMk: "Конзистентно објавување на 8 графички објави и 4 карусели за зголемување на ангажманот.",
         deliverablesEn: [
           "8 Custom graphic posts per month",
           "4 Interactive carousel posts per month",
@@ -541,9 +817,7 @@ const CATEGORIES_DATA: ServiceCategory[] = [
           "8 Прилагодени графички објави месечно",
           "4 Интерактивни карусел објави месечно",
           "Оптимизација за ангажман на публиката"
-        ],
-        noteEn: "Custom video reels creation available upon request.",
-        noteMk: "Дополнителна изработка на видео рилс по барање."
+        ]
       },
       {
         id: "content_premium",
@@ -556,6 +830,8 @@ const CATEGORIES_DATA: ServiceCategory[] = [
         priceLabelMk: "€500 / мес.",
         badgeEn: "Premium Tier",
         badgeMk: "Премиум ниво",
+        summaryEn: "High-frequency strategy delivering 12 custom static graphic posts, 6 interactive carousel posts, and video Reels storytelling direction.",
+        summaryMk: "Премиум пакет со 12 графички објави, 6 карусели и креативна насока за видео рилс.",
         deliverablesEn: [
           "12 Custom graphic posts per month",
           "6 Interactive carousel posts per month",
@@ -565,9 +841,31 @@ const CATEGORIES_DATA: ServiceCategory[] = [
           "12 Прилагодени графички објави месечно",
           "6 Интерактивни карусел објави месечно",
           "Рилс видео стратегија и креативна насока"
+        ]
+      },
+      {
+        id: "content_addon_reels",
+        categoryId: "content_strategy",
+        titleEn: "Custom Video Reels (Add-on)",
+        titleMk: "Изработка на Видео Рилс (Додаток)",
+        billingType: "onetime",
+        price: 35,
+        priceLabelEn: "€35 – €50 / reel",
+        priceLabelMk: "€35 – €50 / рилс",
+        badgeEn: "Optional Add-on",
+        badgeMk: "Опционен додаток",
+        summaryEn: "Short-form video editing and motion graphic creation for Instagram & TikTok (Basic Reels €35, Advanced Reels €50).",
+        summaryMk: "Монтажа и графика за Instagram & TikTok рилс од материјали на клиентот (Основни €35, Напредни €50).",
+        deliverablesEn: [
+          "Short-form video editing (client footage)",
+          "Basic Reels (€35/reel) & Advanced Reels (€50/reel)",
+          "Subtitles, motion hooks & audio trending alignment"
         ],
-        noteEn: "Custom video reels creation available upon request (Basic Reels €35, Advanced Reels €50).",
-        noteMk: "Дополнителна изработка на рилс (Основни €35, Напредни €50)."
+        deliverablesMk: [
+          "Монтажа на куси видеа од материјали на клиентот",
+          "Основни рилси (€35/рилс) и Напредни рилси (€50/рилс)",
+          "Субтитри, моушн графици и трендинг звук"
+        ]
       }
     ]
   },
@@ -592,6 +890,8 @@ const CATEGORIES_DATA: ServiceCategory[] = [
         priceLabelMk: "€50 / мес.",
         badgeEn: "Basic Care",
         badgeMk: "Основна поддршка",
+        summaryEn: "Fundamental website security upkeep, automated weekly cloud backups, and 24/7 uptime monitoring.",
+        summaryMk: "Основно техничко одржување со безбедносни ажурирања, неделни бекапи и 24/7 мониторинг.",
         deliverablesEn: [
           "Security updates & patch monitoring",
           "Automated weekly cloud backups",
@@ -614,10 +914,12 @@ const CATEGORIES_DATA: ServiceCategory[] = [
         priceLabelMk: "€75 / мес.",
         badgeEn: "Standard Care",
         badgeMk: "Стандардна поддршка",
+        summaryEn: "Includes all Basic Care features plus 2 hours of monthly content updates and routine maintenance tweaks.",
+        summaryMk: "Сите основни карактеристики од одржувањето плус до 2 часа месечни измени на содржината.",
         deliverablesEn: [
           "All Basic care features included",
-          "Cloud backups & security monitoring",
-          "Up to 2 hours of monthly content edits"
+          "Automated cloud backups & security monitoring",
+          "Up to 2 hours of monthly content edits & updates"
         ],
         deliverablesMk: [
           "Сите карактеристики од Основното одржување",
@@ -636,6 +938,8 @@ const CATEGORIES_DATA: ServiceCategory[] = [
         priceLabelMk: "€100 / мес.",
         badgeEn: "Priority Care",
         badgeMk: "Приоритетна поддршка",
+        summaryEn: "Priority technical support, 24/7 proactive monitoring, unlimited minor content updates, and monthly speed tuning.",
+        summaryMk: "Приоритетна поддршка, 24/7 мониторинг, неограничени мали измени и месечна оптимизација на брзина.",
         deliverablesEn: [
           "Priority technical support & 24/7 monitoring",
           "Unlimited minor content updates & tweaks",
@@ -683,7 +987,7 @@ const PricingScopeColumns = ({
   const [selectedPackageIds, setSelectedPackageIds] = useState<string[]>([
     "web_business",
     "ga4_setup",
-    "seo_setup"
+    "seo_essentials"
   ]);
 
   // Subscription Plan Selection ("monthly" = 0%, "flex" = 20%, "prepaid" = 40%)
@@ -741,11 +1045,18 @@ const PricingScopeColumns = ({
     ? totalOneTime + (discountedMonthlyTotal * 12)
     : totalOneTime + discountedMonthlyTotal;
 
-  // Claim 40% Discount All-In-One Package Handler
+  // Claim 20% Discount All-In-One Complete Digital Package Handler
   const handleClaimAllInOne = () => {
-    const allInOneIds = ["brand_positioning", "web_business", "seo_setup", "mkt_strategy", "gbp_setup", "ga4_setup"];
+    const allInOneIds = [
+      "brand_positioning",
+      "web_business",
+      "seo_essentials",
+      "mkt_strategy",
+      "gbp_setup",
+      "ga4_setup"
+    ];
     setSelectedPackageIds(allInOneIds);
-    setSubscriptionPlan("prepaid");
+    setSubscriptionPlan("monthly");
 
     const builderElem = document.getElementById("package-builder") || document.getElementById("contact");
     if (builderElem) {
@@ -858,7 +1169,7 @@ const PricingScopeColumns = ({
           </div>
         </div>
 
-        {/* 40% DISCOUNT ALL-IN-ONE COMPLETE DIGITAL PACKAGE BANNER */}
+        {/* 20% DISCOUNT ALL-IN-ONE COMPLETE DIGITAL PACKAGE BANNER */}
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -898,10 +1209,10 @@ const PricingScopeColumns = ({
                   {t("allinone_original")} €3,200
                 </span>
                 <span className="font-mono text-2xl lg:text-3xl font-bold text-accent">
-                  €1,920
+                  €2,560
                 </span>
                 <span className="font-mono text-[10px] uppercase text-emerald-400 font-semibold mt-0.5">
-                  ✦ {isMk ? "Заштеда од €1,280 (40% Попуст)" : "Save €1,280 (40% OFF)"}
+                  ✦ {isMk ? "Заштеда од €640 (20% Попуст)" : "Save €640 (20% OFF)"}
                 </span>
               </div>
 
@@ -972,9 +1283,9 @@ const PricingScopeColumns = ({
                       {/* Main Aligned Row Content */}
                       <div className="p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
 
-                        {/* Left: Title & Badges */}
+                        {/* Left: Title, Badges & Client-Friendly Explanatory Sentence */}
                         <div className="flex-1 min-w-0">
-                          <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                          <div className="flex flex-wrap items-center gap-2 mb-1">
                             <span className="text-base sm:text-lg font-medium text-foreground tracking-tight">
                               {isMk ? pkg.titleMk : pkg.titleEn}
                             </span>
@@ -995,6 +1306,11 @@ const PricingScopeColumns = ({
                               </span>
                             )}
                           </div>
+
+                          {/* Short Client-Friendly Explanatory Sentence */}
+                          <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-2 font-sans">
+                            {isMk ? pkg.summaryMk : pkg.summaryEn}
+                          </p>
 
                           <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground font-sans">
                             {pkg.timelineEn && (
