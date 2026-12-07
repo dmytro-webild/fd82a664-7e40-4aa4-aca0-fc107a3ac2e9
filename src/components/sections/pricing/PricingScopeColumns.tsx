@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
@@ -7,13 +7,22 @@ import { useKitMotion } from "@/components/kit/kitMotion";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
+export interface ServiceTier {
+  labelEn: string;
+  labelMk: string;
+  price: number;
+  descEn?: string;
+  descMk?: string;
+}
+
 export interface ServiceFlipItem {
   id: string;
-  category: "web" | "digital" | "monthly";
+  category: "web" | "digital" | "maintenance" | "content";
   titleEn: string;
   titleMk: string;
+  
   // Front details (One-Time Setup)
-  setupPrice: number | null; // null for custom quote like e-commerce
+  setupPrice: number | null; // null for custom quote or package-only
   setupPriceLabelEn: string;
   setupPriceLabelMk: string;
   deliverablesEn: string[];
@@ -30,7 +39,7 @@ export interface ServiceFlipItem {
   monthlyPrice: number | null;
   monthlyPriceLabelEn: string;
   monthlyPriceLabelMk: string;
-  monthlyTiers?: { labelEn: string; labelMk: string; price: number }[];
+  monthlyTiers?: ServiceTier[];
   monthlyDescEn: string;
   monthlyDescMk: string;
   diffNoteEn?: string;
@@ -38,7 +47,7 @@ export interface ServiceFlipItem {
 }
 
 const SERVICES_DATA: ServiceFlipItem[] = [
-  // WEB DEVELOPMENT
+  // 1. WEB DEVELOPMENT (€500–€2,000+ Range)
   {
     id: "web_landing",
     category: "web",
@@ -61,7 +70,7 @@ const SERVICES_DATA: ServiceFlipItem[] = [
     pageCapacityMk: "1 Клучна страница",
     timelineEn: "1 – 2 Weeks",
     timelineMk: "1 – 2 Недели",
-    addonsNoteEn: "Optional add-ons available for further customization.",
+    addonsNoteEn: "Optional add-ons are available for further customization.",
     addonsNoteMk: "Достапни се дополнителни додатоци за дополнителна прилагоденост.",
     hasMonthlyOption: true,
     monthlyPrice: 50,
@@ -69,8 +78,8 @@ const SERVICES_DATA: ServiceFlipItem[] = [
     monthlyPriceLabelMk: "€50 / мес.",
     monthlyDescEn: "Basic Website Support & Maintenance: security patches, cloud backups, and uptime monitoring.",
     monthlyDescMk: "Основно одржување и поддршка: безбедносни ажурирања, бекап и мониторинг.",
-    diffNoteEn: "One-time setup designs and launches your landing page. Monthly support keeps it secure & online.",
-    diffNoteMk: "Еднократното подесување ја дизајнира страницата. Месечното одржување ја одржува сигурна."
+    diffNoteEn: "One-time setup builds and launches your page. Monthly support keeps it secure, updated & online.",
+    diffNoteMk: "Еднократното подесување ја гради страницата. Месечното одржување ја одржува сигурна."
   },
   {
     id: "web_business",
@@ -94,7 +103,7 @@ const SERVICES_DATA: ServiceFlipItem[] = [
     pageCapacityMk: "До 7 Страници",
     timelineEn: "2 – 3 Weeks",
     timelineMk: "2 – 3 Недели",
-    addonsNoteEn: "Optional add-ons available for further customization.",
+    addonsNoteEn: "Optional add-ons are available for further customization.",
     addonsNoteMk: "Достапни се дополнителни додатоци за дополнителна прилагоденост.",
     hasMonthlyOption: true,
     monthlyPrice: 75,
@@ -102,7 +111,7 @@ const SERVICES_DATA: ServiceFlipItem[] = [
     monthlyPriceLabelMk: "€75 / мес.",
     monthlyDescEn: "Standard Website Support: security updates, backups + 2 hours of monthly content edits.",
     monthlyDescMk: "Стандардно одржување: безбедност, бекап + 2 часа месечни измени на содржина.",
-    diffNoteEn: "Initial setup builds complete platform. Monthly support provides ongoing edits and technical care.",
+    diffNoteEn: "Initial setup delivers complete website platform. Monthly support provides ongoing edits and care.",
     diffNoteMk: "Почетното подесување ја гради платформата. Месечната поддршка овозможува измени и поддршка."
   },
   {
@@ -127,7 +136,7 @@ const SERVICES_DATA: ServiceFlipItem[] = [
     pageCapacityMk: "До 15 Страници",
     timelineEn: "3 – 4 Weeks",
     timelineMk: "3 – 4 Недели",
-    addonsNoteEn: "Optional add-ons available for further customization.",
+    addonsNoteEn: "Optional add-ons are available for further customization.",
     addonsNoteMk: "Достапни се дополнителни додатоци за дополнителна прилагоденост.",
     hasMonthlyOption: true,
     monthlyPrice: 100,
@@ -160,7 +169,7 @@ const SERVICES_DATA: ServiceFlipItem[] = [
     pageCapacityMk: "Неограничени производи",
     timelineEn: "4 – 6 Weeks",
     timelineMk: "4 – 6 Недели",
-    addonsNoteEn: "Optional add-ons available for further customization.",
+    addonsNoteEn: "Optional add-ons are available for further customization.",
     addonsNoteMk: "Достапни се дополнителни додатоци за дополнителна прилагоденост.",
     hasMonthlyOption: true,
     monthlyPrice: 150,
@@ -172,7 +181,7 @@ const SERVICES_DATA: ServiceFlipItem[] = [
     diffNoteMk: "Подесувањето ја гради продавницата. Месечното управување ги одржува трансакциите."
   },
 
-  // DIGITAL SERVICES
+  // 2. DIGITAL SETUP & MANAGEMENT
   {
     id: "ds_ga4",
     category: "digital",
@@ -201,10 +210,10 @@ const SERVICES_DATA: ServiceFlipItem[] = [
     monthlyPrice: 150,
     monthlyPriceLabelEn: "€150 / mo",
     monthlyPriceLabelMk: "€150 / мес.",
-    monthlyDescEn: "Analytics Management: monthly performance reporting, user conversion funnel analysis & custom tracking.",
+    monthlyDescEn: "Analytics Management: monthly performance reporting, conversion funnel analysis & custom tracking.",
     monthlyDescMk: "Управување со аналитика: месечни извештаи за перформанси, анализа на конверзии и следење.",
-    diffNoteEn: "Setup builds data tracking infrastructure. Monthly management translates raw metrics into actionable growth decisions.",
-    diffNoteMk: "Подесувањето ја гради инфрастуктурата за податоци. Месечното управување ги претвора во раст."
+    diffNoteEn: "Initial setup builds tracking setup. Monthly management turns raw metrics into strategic growth.",
+    diffNoteMk: "Подесувањето ја гради аналитиката. Месечното управување ги претвора податоците во раст."
   },
   {
     id: "ds_seo",
@@ -234,9 +243,9 @@ const SERVICES_DATA: ServiceFlipItem[] = [
     monthlyPrice: 300,
     monthlyPriceLabelEn: "€300 / mo",
     monthlyPriceLabelMk: "€300 / мес.",
-    monthlyDescEn: "SEO Management: monthly keyword ranking tracking, backlink authority building, content updates & competitor analysis.",
+    monthlyDescEn: "SEO Management: monthly keyword ranking tracking, backlink authority building & competitor audits.",
     monthlyDescMk: "SEO Управување: следење на рангирање, градење авторитетни линкови и извештаи за раст.",
-    diffNoteEn: "Initial setup fixes search engine readability. Monthly management continuously drives domain authority & organic keyword rankings.",
+    diffNoteEn: "Initial setup fixes search readability. Monthly management continuously drives domain ranking.",
     diffNoteMk: "Подесувањето ги средува основите. Месечното управување континуирано го зголемува рангот."
   },
   {
@@ -267,9 +276,9 @@ const SERVICES_DATA: ServiceFlipItem[] = [
     monthlyPrice: 50,
     monthlyPriceLabelEn: "€50 / mo",
     monthlyPriceLabelMk: "€50 / мес.",
-    monthlyDescEn: "GBP Management: review management strategy, weekly post updates, local ranking optimization.",
+    monthlyDescEn: "GBP Management: review response strategy, weekly updates & local ranking optimization.",
     monthlyDescMk: "Управување со GBP: одговори на рецензии, неделни објави и оптимизација на локален ранг.",
-    diffNoteEn: "Setup puts your business on Google Maps. Monthly management keeps your profile top-ranked for local customer searches.",
+    diffNoteEn: "Setup registers your business on Google Maps. Monthly management keeps your profile top-ranked.",
     diffNoteMk: "Подесувањето ве става на Google Maps. Месечното управување ве одржува на врвот."
   },
   {
@@ -300,21 +309,21 @@ const SERVICES_DATA: ServiceFlipItem[] = [
     monthlyPrice: 100,
     monthlyPriceLabelEn: "€100 / mo",
     monthlyPriceLabelMk: "€100 / мес.",
-    monthlyDescEn: "CRM Management: lead funnel tracking, email automation updates, database hygiene & client segmentation.",
+    monthlyDescEn: "CRM Management: lead funnel tracking, email automation updates & client database segmentation.",
     monthlyDescMk: "Управување со CRM: следење на продажни инки, надградби на автоматизација и сегментација.",
-    diffNoteEn: "Setup connects inbound leads into pipelines. Monthly management optimizes conversion automation and client retention.",
+    diffNoteEn: "Setup connects inbound leads into pipelines. Monthly management optimizes automated conversion.",
     diffNoteMk: "Подесувањето ги поврзува лидовите. Месечното управување ги оптимизира автоматизациите."
   },
 
-  // MONTHLY SUBSCRIPTION PACKAGES
+  // 3. WEBSITE MAINTENANCE
   {
     id: "monthly_maintenance",
-    category: "monthly",
+    category: "maintenance",
     titleEn: "Website Maintenance & Support",
     titleMk: "Одржување и поддршка на веб-страница",
     setupPrice: null,
-    setupPriceLabelEn: "Monthly Package",
-    setupPriceLabelMk: "Месечен пакет",
+    setupPriceLabelEn: "Subscription Tier",
+    setupPriceLabelMk: "Ниво на претплата",
     deliverablesEn: [
       "Basic (€50/mo): Security updates & cloud backups",
       "Standard (€75/mo): Security + 2 hrs monthly content edits",
@@ -329,58 +338,65 @@ const SERVICES_DATA: ServiceFlipItem[] = [
     pageCapacityMk: "Континуирана грижа",
     timelineEn: "Monthly Recurring",
     timelineMk: "Месечна претплата",
-    addonsNoteEn: "Select the tier that best fits your business support needs.",
-    addonsNoteMk: "Изберете го нивото што одговара на вашите деловни потреби.",
+    addonsNoteEn: "Select the maintenance tier that fits your website operational needs.",
+    addonsNoteMk: "Изберете го нивото на одржување што одговара на вашите оперативни потреби.",
     hasMonthlyOption: true,
     monthlyPrice: 50,
     monthlyPriceLabelEn: "€50 – €100 / mo",
     monthlyPriceLabelMk: "€50 – €100 / мес.",
     monthlyTiers: [
-      { labelEn: "Basic", labelMk: "Основен", price: 50 },
-      { labelEn: "Standard", labelMk: "Стандард", price: 75 },
-      { labelEn: "Advanced", labelMk: "Напреден", price: 100 }
+      { labelEn: "Basic", labelMk: "Основен", price: 50, descEn: "Security updates & backups", descMk: "Безбедност и бекап" },
+      { labelEn: "Standard", labelMk: "Стандард", price: 75, descEn: "Security + 2 hrs content edits", descMk: "Безбедност + 2 часа измени" },
+      { labelEn: "Advanced", labelMk: "Напреден", price: 100, descEn: "24/7 Priority care & uptime", descMk: "24/7 Приоритетна нега" }
     ],
     monthlyDescEn: "Comprehensive recurring maintenance plans ensuring maximum website security, speed & reliability.",
-    monthlyDescMk: "Месечни планови за одржување што обезбедуваат безбедност, брзина и сигурност."
+    monthlyDescMk: "Месечни плановни за одржување што обезбедуваат безбедност, брзина и сигурност."
   },
+
+  // 4. CONTENT PLANNING & STRATEGY
   {
     id: "monthly_content",
-    category: "monthly",
+    category: "content",
     titleEn: "Content Planning & Strategy",
     titleMk: "Стратегија и планирање содржина",
     setupPrice: null,
-    setupPriceLabelEn: "Monthly Package",
-    setupPriceLabelMk: "Месечен пакет",
+    setupPriceLabelEn: "Subscription Tier",
+    setupPriceLabelMk: "Ниво на претплата",
     deliverablesEn: [
       "Starter (€200/mo): 4 Graphic posts + 2 Carousel posts",
-      "Editorial content calendar & matrix planning",
-      "Copywriting structure & visual asset creation"
+      "Growth (€350/mo): 8 Graphic posts + 4 Carousel posts",
+      "Premium (€500/mo): 12 Graphic posts + 6 Carousel + Reels strategy"
     ],
     deliverablesMk: [
       "Стартер (€200/мес): 4 Графички објави + 2 Карусел објави",
-      "Едиторијален календар за содржина и планирање",
-      "Копирајтинг структура и визуелен дизајн"
+      "Раст (€350/мес): 8 Графички објави + 4 Карусел објави",
+      "Премиум (€500/мес): 12 Графички објави + 6 Карусел + Рилс"
     ],
-    pageCapacityEn: "Monthly Content Deliverables",
-    pageCapacityMk: "Месечна испорака на содржина",
+    pageCapacityEn: "Monthly Deliverables",
+    pageCapacityMk: "Месечна испорака",
     timelineEn: "Monthly Recurring",
     timelineMk: "Месечна претплата",
-    addonsNoteEn: "Custom add-on reels creation available upon request.",
+    addonsNoteEn: "Custom video reels creation available upon request.",
     addonsNoteMk: "Дополнителна изработка на видео рилс по барање.",
     hasMonthlyOption: true,
     monthlyPrice: 200,
-    monthlyPriceLabelEn: "€200 / mo",
-    monthlyPriceLabelMk: "€200 / мес.",
+    monthlyPriceLabelEn: "€200 – €500 / mo",
+    monthlyPriceLabelMk: "€200 – €500 / мес.",
     monthlyTiers: [
-      { labelEn: "Starter", labelMk: "Стартер", price: 200 }
+      { labelEn: "Starter", labelMk: "Стартер", price: 200, descEn: "4 Graphic posts, 2 Carousels", descMk: "4 Графички, 2 Карусели" },
+      { labelEn: "Growth", labelMk: "Раст", price: 350, descEn: "8 Graphic posts, 4 Carousels", descMk: "8 Графички, 4 Карусели" },
+      { labelEn: "Premium", labelMk: "Премиум", price: 500, descEn: "12 Graphic, 6 Carousels + Reels", descMk: "12 Графички, 6 Карусели + Рилс" }
     ],
     monthlyDescEn: "Targeted graphic and carousel social media content creation to establish consistent brand authority.",
     monthlyDescMk: "Таргетирана содржина за социјални мрежи за конзистентен бренд авторитет."
   }
 ];
 
+export type SubscriptionOptionKey = "monthly" | "flex" | "prepaid";
+
 type SelectedServiceState = {
-  [serviceId: string]: {
+  [key: string]: {
+    serviceId: string;
     mode: "setup" | "monthly";
     tierIndex: number;
     price: number;
@@ -391,13 +407,12 @@ type PricingScopeColumnsProps = {
   tag?: string;
   title?: string;
   description?: string;
-  items?: unknown[];
   ariaLabel?: string;
   className?: string;
 };
 
 const PricingScopeColumns = ({
-  tag = "05 / Pricing & Builder",
+  tag = "05 / Liquid Glass Pricing",
   title,
   description,
   ariaLabel,
@@ -408,20 +423,27 @@ const PricingScopeColumns = ({
   const reduce = useReducedMotion() ?? false;
   const { ease, slow } = useKitMotion();
 
-  const [activeTab, setActiveTab] = useState<"all" | "web" | "digital" | "monthly">("all");
+  const [activeTab, setActiveTab] = useState<"all" | "web" | "digital" | "maintenance" | "content">("all");
   const [flippedCards, setFlippedCards] = useState<Record<string, boolean>>({});
   
-  // Package Builder State
+  // Subscription Plan Selection for Client Package Builder
+  // monthly = 0% off, flex = 20% off monthly with 12mo commit, prepaid = 40% off upfront
+  const [subscriptionPlan, setSubscriptionPlan] = useState<SubscriptionOptionKey>("monthly");
+
+  // Package Builder Selected Items State
   const [selectedServices, setSelectedServices] = useState<SelectedServiceState>({
-    web_business: { mode: "setup", tierIndex: 0, price: 800 },
-    ds_ga4: { mode: "setup", tierIndex: 0, price: 200 },
-    ds_seo: { mode: "setup", tierIndex: 0, price: 200 }
+    web_business_setup: { serviceId: "web_business", mode: "setup", tierIndex: 0, price: 800 },
+    ds_ga4_setup: { serviceId: "ds_ga4", mode: "setup", tierIndex: 0, price: 200 },
+    ds_seo_setup: { serviceId: "ds_seo", mode: "setup", tierIndex: 0, price: 200 }
   });
 
-  const sectionTitle = title ?? (isMk ? "Интерактивен ценовник и креатор на пакет" : "Interactive 3D Pricing & Package Builder");
+  const sectionTitle = title ?? (isMk ? "Интерактивен ценовник и креатор на пакет" : "Interactive Liquid Glass Pricing & Package Builder");
   const sectionDesc = description ?? (isMk 
-    ? "Истражете ги поединечните 3D картички со еднократни и месечни опции, или склапирајте сопствен пакет со реална пресметка."
-    : "Explore interactive 3D flip cards separating setup costs from monthly subscriptions, or build a custom package in real time.");
+    ? "Истражете ги поединечните 3D флип картички со еднократни и месечни опции, со опции за годишен попуст до 40%."
+    : "Explore interactive 3D flip cards separating setup costs from monthly subscriptions, with flex and annual prepaid discounts up to 40%.");
+
+  const words = sectionTitle.split(/\s+/);
+  const labelSteps = tag ? tag.length : 0;
 
   const toggleFlip = (id: string, e?: React.MouseEvent) => {
     if (e) e.stopPropagation();
@@ -445,7 +467,7 @@ const PricingScopeColumns = ({
             price = service.monthlyPrice || 0;
           }
         }
-        next[key] = { mode, tierIndex, price };
+        next[key] = { serviceId: service.id, mode, tierIndex, price };
       }
       return next;
     });
@@ -468,7 +490,7 @@ const PricingScopeColumns = ({
 
     setSelectedServices(prev => ({
       ...prev,
-      [key]: { mode, tierIndex, price }
+      [key]: { serviceId: service.id, mode, tierIndex, price }
     }));
   };
 
@@ -482,33 +504,54 @@ const PricingScopeColumns = ({
 
   const resetBuilder = () => {
     setSelectedServices({});
+    setSubscriptionPlan("monthly");
   };
 
-  // Calculate totals
+  // --- CALCULATION LOGIC ---
+  // One-time setup sum is NEVER discounted by subscription plan
   let totalOneTime = 0;
-  let totalMonthly = 0;
+  // Base monthly sum before plan discount
+  let baseMonthlyTotal = 0;
 
-  Object.entries(selectedServices).forEach(([key, val]) => {
-    const serviceId = key.replace(/_(setup|monthly)$/, "");
-    const service = SERVICES_DATA.find(s => s.id === serviceId);
-    if (!service) return;
-
+  Object.values(selectedServices).forEach((val) => {
     if (val.mode === "setup") {
       totalOneTime += val.price;
     } else {
-      totalMonthly += val.price;
+      baseMonthlyTotal += val.price;
     }
   });
 
+  // Calculate discount percentage for monthly recurring based on subscription plan
+  let recurringDiscountRate = 0; // 0%, 20%, 40%
+  if (subscriptionPlan === "flex") {
+    recurringDiscountRate = 0.20;
+  } else if (subscriptionPlan === "prepaid") {
+    recurringDiscountRate = 0.40;
+  }
+
+  const monthlyDiscountAmount = baseMonthlyTotal * recurringDiscountRate;
+  const discountedMonthlyTotal = baseMonthlyTotal - monthlyDiscountAmount;
+  
+  // Annual savings from subscription plan
+  const annualSavings = monthlyDiscountAmount * 12;
+
+  // First payment required:
+  // If prepaid: One-time setup + (discountedMonthlyTotal * 12)
+  // If monthly or flex: One-time setup + discountedMonthlyTotal
+  const firstPaymentTotal = subscriptionPlan === "prepaid"
+    ? totalOneTime + (discountedMonthlyTotal * 12)
+    : totalOneTime + discountedMonthlyTotal;
+
   const selectedCount = Object.keys(selectedServices).length;
 
+  // Handler for ALL IN ONE DIGITAL (€4,500 value -> 20% off -> €3,600)
   const handleClaimAllInOne = () => {
     const allInOneKeys: SelectedServiceState = {
-      web_business: { mode: "setup", tierIndex: 0, price: 800 },
-      ds_ga4: { mode: "setup", tierIndex: 0, price: 200 },
-      ds_seo: { mode: "setup", tierIndex: 0, price: 200 },
-      ds_gbp: { mode: "setup", tierIndex: 0, price: 100 },
-      ds_crm: { mode: "setup", tierIndex: 0, price: 150 }
+      web_business_setup: { serviceId: "web_business", mode: "setup", tierIndex: 0, price: 800 },
+      ds_ga4_setup: { serviceId: "ds_ga4", mode: "setup", tierIndex: 0, price: 200 },
+      ds_seo_setup: { serviceId: "ds_seo", mode: "setup", tierIndex: 0, price: 200 },
+      ds_gbp_setup: { serviceId: "ds_gbp", mode: "setup", tierIndex: 0, price: 100 },
+      ds_crm_setup: { serviceId: "ds_crm", mode: "setup", tierIndex: 0, price: 150 }
     };
     setSelectedServices(allInOneKeys);
 
@@ -530,159 +573,202 @@ const PricingScopeColumns = ({
     return service.category === activeTab;
   });
 
-  const labelSteps = tag ? tag.length : 0;
-
   return (
     <section
       aria-label={ariaLabel ?? sectionTitle}
       className={cn("relative py-[var(--section-space)] text-foreground overflow-hidden", className)}
     >
-      <div className="kit-glass mx-auto flex w-[var(--container)] flex-col p-[1.375rem] lg:p-[clamp(2rem,3vw,3rem)]">
+      {/* Background Subtle Ambient Glows matching site tokens */}
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[45rem] h-[30rem] bg-accent/10 blur-[140px] rounded-full pointer-events-none z-0" />
+      <div className="absolute bottom-10 right-10 w-[35rem] h-[25rem] bg-white/[0.03] blur-[110px] rounded-full pointer-events-none z-0" />
+
+      {/* Primary Outer Container matching site section standard kit-glass */}
+      <div className="kit-glass mx-auto flex w-[var(--container)] flex-col gap-10 p-[1.375rem] lg:p-[clamp(2rem,3vw,3rem)] border border-border/80 backdrop-blur-xl bg-card/60 relative overflow-hidden shadow-2xl">
+        
         {/* Section Header */}
-        {tag && (
-          <motion.p
-            initial={reduce ? false : { clipPath: "inset(0% 100% 0% 0%)" }}
-            whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }}
-            viewport={{ once: true }}
-            transition={{ duration: labelSteps * 0.02, ease: (t: number) => Math.ceil(t * labelSteps) / labelSteps }}
-            className="self-start whitespace-nowrap font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase leading-[1.5]"
-          >
-            {tag}
-          </motion.p>
-        )}
-
-        <div className="mt-[1.75rem] flex flex-col gap-[1.5rem] lg:mt-[2.5rem] lg:flex-row lg:items-end lg:justify-between lg:gap-[3rem]">
-          <h2 className="min-w-0 text-balance text-[length:var(--text-h2)] leading-[1.05] [overflow-wrap:anywhere]">
-            {sectionTitle}
-          </h2>
-          {sectionDesc && (
-            <p className="max-w-[24rem] shrink-0 text-balance text-[length:var(--text-body)] leading-[1.5] text-muted-foreground">
-              {sectionDesc}
-            </p>
-          )}
-        </div>
-
-        {/* Category Filter Pills */}
-        <div className="mt-8 flex flex-wrap gap-2 border-b border-foreground/15 pb-6">
-          {[
-            { id: "all", label: isMk ? "Сите услуги" : "All Services" },
-            { id: "web", label: isMk ? "Веб развој" : "Web Development" },
-            { id: "digital", label: isMk ? "Дигитални услуги" : "Digital Services" },
-            { id: "monthly", label: isMk ? "Месечни пакети" : "Monthly Packages" }
-          ].map(cat => (
-            <button
-              key={cat.id}
-              type="button"
-              onClick={() => setActiveTab(cat.id as typeof activeTab)}
-              className={cn(
-                "font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] px-3.5 py-1.5 transition-colors border",
-                activeTab === cat.id
-                  ? "bg-accent text-accent-foreground border-accent font-semibold"
-                  : "bg-background/40 border-foreground/20 text-muted-foreground hover:text-foreground hover:border-foreground/40"
-              )}
+        <div className="flex flex-col gap-6 relative z-10">
+          {tag && (
+            <motion.p
+              initial={reduce ? false : { clipPath: "inset(0% 100% 0% 0%)" }}
+              whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }}
+              viewport={{ once: true }}
+              transition={{ duration: labelSteps * 0.02, ease: (t: number) => Math.ceil(t * labelSteps) / labelSteps }}
+              className="self-start whitespace-nowrap font-mono text-[length:var(--text-label)] uppercase leading-[1.5] text-accent font-semibold tracking-[var(--label-tracking)]"
             >
-              {cat.label}
-            </button>
-          ))}
+              {tag}
+            </motion.p>
+          )}
+
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <h2 className="text-balance text-[length:var(--text-h2)] leading-[1.05] tracking-tight text-foreground font-extrabold">
+                {words.map((word, i) => (
+                  <Fragment key={i}>
+                    <div className="-mb-[0.15em] inline-block overflow-hidden pb-[0.15em] align-bottom">
+                      <motion.div
+                        initial={reduce ? false : { y: "110%" }}
+                        whileInView={{ y: "0%" }}
+                        viewport={{ once: true }}
+                        transition={{ duration: slow, ease, delay: labelSteps * 0.02 + i * 0.04 }}
+                        className="inline-block"
+                      >
+                        {word}
+                      </motion.div>
+                    </div>
+                    {i < words.length - 1 && " "}
+                  </Fragment>
+                ))}
+              </h2>
+              {sectionDesc && (
+                <p className="mt-3 max-w-2xl text-balance text-[length:var(--text-body-lg)] leading-[1.4] text-muted-foreground">
+                  {sectionDesc}
+                </p>
+              )}
+            </div>
+
+            {/* Price Range Badge for Web Dev */}
+            <div className="shrink-0 p-3.5 border border-border/80 bg-black/50 backdrop-blur-md flex flex-col items-start lg:items-end">
+              <span className="font-mono text-[10px] uppercase text-muted-foreground tracking-wider">
+                {isMk ? "Веб развој почетен опсег:" : "Web Development Range:"}
+              </span>
+              <span className="text-2xl font-bold font-mono text-accent">
+                €500 – €2,000+
+              </span>
+            </div>
+          </div>
+
+          {/* Category Filter Tabs */}
+          <div className="mt-4 flex flex-wrap gap-2 pt-6 border-t border-border/60">
+            {[
+              { id: "all", label: isMk ? "Сите услуги" : "All Services" },
+              { id: "web", label: isMk ? "Веб развој (€500–€2k+)" : "Web Dev (€500–€2k+)" },
+              { id: "digital", label: isMk ? "Дигитални услуги & CRM" : "Digital Setup & Management" },
+              { id: "maintenance", label: isMk ? "Одржување веб-сајт" : "Website Maintenance" },
+              { id: "content", label: isMk ? "Планирање содржина" : "Content & Strategy" }
+            ].map(cat => (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => setActiveTab(cat.id as typeof activeTab)}
+                className={cn(
+                  "font-mono text-[length:var(--text-label)] uppercase tracking-wider px-4 py-2 transition-all border",
+                  activeTab === cat.id
+                    ? "bg-accent text-accent-foreground border-accent font-bold shadow-[0_0_15px_rgba(255,49,49,0.3)]"
+                    : "bg-white/[0.03] border-border text-muted-foreground hover:text-foreground hover:border-foreground/30 hover:bg-white/[0.06]"
+                )}
+              >
+                {cat.label}
+              </button>
+            ))}
+          </div>
         </div>
 
-        {/* FEATURED ALL-IN-ONE DIGITAL PACKAGE HIGHLIGHT (Original €4,500 value, 40% OFF -> €2,700) */}
+        {/* 3. ALL IN ONE DIGITAL LIQUID GLASS HIGHLIGHT PANEL */}
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: slow, ease }}
-          className="mt-10 kit-card p-6 lg:p-8 border border-accent/40 relative overflow-hidden"
+          className="relative border border-accent/40 bg-gradient-to-br from-accent/10 via-black/80 to-card/90 p-6 lg:p-8 backdrop-blur-2xl shadow-2xl overflow-hidden"
         >
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          {/* Top Edge Reflection Line */}
+          <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-accent to-transparent pointer-events-none" />
+
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 relative z-10">
             <div className="flex-1">
-              <div className="flex items-center gap-3 mb-3">
-                <span className="font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase text-accent tracking-widest font-semibold">
-                  ✦ {isMk ? "ПРЕМИУМ ПАКЕТ" : "PREMIUM ALL-IN-ONE BUNDLE"}
+              <div className="flex flex-wrap items-center gap-3 mb-3">
+                <span className="font-mono text-[11px] uppercase text-accent tracking-widest font-bold flex items-center gap-1.5">
+                  <span className="size-2 rounded-full bg-accent animate-ping" />
+                  ✦ {isMk ? "ALL IN ONE DIGITAL ПРЕМИУМ" : "ALL IN ONE DIGITAL BUNDLE"}
                 </span>
-                <span className="font-[family-name:var(--font-label)] text-[10px] uppercase px-2 py-0.5 bg-accent text-accent-foreground font-bold">
-                  {isMk ? "40% ПОПУСТ" : "40% DISCOUNT"}
+                <span className="font-mono text-[10px] uppercase px-2.5 py-0.5 bg-accent text-accent-foreground font-bold">
+                  {isMk ? "20% ЕДНОКРАТЕН ПОПУСТ" : "20% ONE-TIME DISCOUNT"}
                 </span>
               </div>
 
-              <h3 className="text-[length:var(--text-h3)] leading-[1.1] mb-2 font-normal text-foreground">
+              <h3 className="text-[length:var(--text-h3)] leading-[1.1] mb-2 font-bold text-foreground">
                 {isMk ? "Комплетен All-in-One дигитален пакет" : "All-in-One Digital Package"}
               </h3>
-              <p className="text-[length:var(--text-body)] text-muted-foreground leading-[1.5] max-w-2xl mb-6">
+
+              <p className="text-[length:var(--text-body)] text-muted-foreground leading-relaxed max-w-2xl mb-6">
                 {isMk 
-                  ? "Целосна стратешка и дигитална трансформација: ги комбинира сите 5 почетни услуги за максимално деловно присуство и конверзија."
-                  : "Complete strategic & technical deployment: combines Web Development, Brand Strategy, GA4 Setup, SEO Setup, GBP & CRM into one power package."}
+                  ? "Целосно стратешко и техничко подесување: ги комбинира сите клучни почетни услуги во една премиум тактичка инвестиција."
+                  : "Comprehensive strategic & technical deployment combining Business Website (€800), GA4 (€200), SEO (€200), GBP (€100) & CRM (€150) setup into one power solution."}
               </p>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 font-[family-name:var(--font-label)] text-[11px] p-4 bg-background/50 border border-foreground/10 mb-3">
+              {/* Package Breakdown Grid */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 font-mono text-xs p-4 border border-border/80 bg-black/60 backdrop-blur-md mb-3">
                 <div className="flex items-center gap-2 text-foreground">
                   <span className="text-accent font-bold">✓</span>
-                  <span>{isMk ? "Business Веб-страница (€800)" : "Business Website (€800 setup)"}</span>
+                  <span>{isMk ? "Business Веб-страница (Подесување €800)" : "Business Website (€800 setup)"}</span>
                 </div>
                 <div className="flex items-center gap-2 text-foreground">
                   <span className="text-accent font-bold">✓</span>
-                  <span>{isMk ? "Стратегија на бренд & содржина" : "Brand & Content Strategy"}</span>
+                  <span>{isMk ? "GA4 Аналитика (Подесување €200)" : "GA4 Analytics (€200 setup)"}</span>
                 </div>
                 <div className="flex items-center gap-2 text-foreground">
                   <span className="text-accent font-bold">✓</span>
-                  <span>{isMk ? "GA4 Аналитика подесување (€200)" : "GA4 Analytics Setup (€200)"}</span>
+                  <span>{isMk ? "Техничко SEO (Подесување €200)" : "Technical SEO Audit (€200 setup)"}</span>
                 </div>
                 <div className="flex items-center gap-2 text-foreground">
                   <span className="text-accent font-bold">✓</span>
-                  <span>{isMk ? "Техничко SEO подесување (€200)" : "Technical SEO Setup (€200)"}</span>
+                  <span>{isMk ? "Google Business Profile (€100)" : "Google Business Profile (€100 setup)"}</span>
                 </div>
-                <div className="flex items-center gap-2 text-foreground">
+                <div className="flex items-center gap-2 text-foreground sm:col-span-2">
                   <span className="text-accent font-bold">✓</span>
-                  <span>{isMk ? "Google Business Profile (€100)" : "Google Business Profile (€100)"}</span>
-                </div>
-                <div className="flex items-center gap-2 text-foreground">
-                  <span className="text-accent font-bold">✓</span>
-                  <span>{isMk ? "CRM и софтвер интеграција (€150)" : "CRM Integration (€150 setup)"}</span>
+                  <span>{isMk ? "CRM & Софтверска Интеграција (€150)" : "CRM & Automation Setup (€150 setup)"}</span>
                 </div>
               </div>
 
-              <p className="font-[family-name:var(--font-label)] text-[10px] text-muted-foreground/80">
-                {isMk ? "* Забелешка: Пакетот опфаќа еднократна инвестиција. Хостинг и софтверски лиценци се според избор." : "* Note: One-time setup investment package. Hosting & third-party SaaS licenses separated."}
+              <p className="font-mono text-[10px] text-muted-foreground/90 italic">
+                {isMk 
+                  ? "* Забелешка: Ова го покрива почетното еднократно подесување. Идните месечни менаџменти и претплати се избираат одделно и не се трајно вклучени бесплатно."
+                  : "* Note: Covers complete initial setup. Ongoing monthly management is structured separately and is not permanently included."}
               </p>
             </div>
 
-            <div className="lg:w-[18rem] shrink-0 flex flex-col items-start lg:items-end justify-center border-t lg:border-t-0 lg:border-l border-foreground/15 pt-6 lg:pt-0 lg:pl-8">
-              <div className="font-[family-name:var(--font-label)] text-[11px] text-muted-foreground uppercase mb-1">
-                {isMk ? "Редовна вредност:" : "Original Value:"} <span className="line-through text-muted-foreground/70 font-semibold">€4,500</span>
+            {/* Price Box */}
+            <div className="lg:w-[20rem] shrink-0 flex flex-col items-start lg:items-end justify-center border-t lg:border-t-0 lg:border-l border-border/80 pt-6 lg:pt-0 lg:pl-8">
+              <div className="font-mono text-xs text-muted-foreground uppercase mb-1">
+                {isMk ? "Редовна комбинирана вредност:" : "Regular Combined Value:"} <span className="line-through text-muted-foreground/80 font-bold">€4,500</span>
               </div>
 
-              <div className="mb-6">
-                <div className="font-[family-name:var(--font-label)] text-[10px] uppercase text-accent font-semibold mb-0.5">
-                  {isMk ? "Крајна промо цена (40% заштеда):" : "Final Price (40% OFF):"}
+              <div className="font-mono text-xs text-accent uppercase mb-2 font-bold">
+                {isMk ? "Заштеда со 20% попуст:" : "20% Discount Savings:"} <span>-€900</span>
+              </div>
+
+              <div className="mb-6 text-left lg:text-right">
+                <div className="font-mono text-[10px] uppercase text-accent font-semibold mb-0.5">
+                  {isMk ? "Крајна цена за подесување:" : "Final One-time Setup Price:"}
                 </div>
-                <div className="text-4xl lg:text-5xl font-[family-name:var(--font-label)] font-bold text-foreground tracking-tight">
-                  €2,700
+                <div className="text-4xl lg:text-5xl font-mono font-bold text-foreground tracking-tight">
+                  €3,600
                 </div>
-                <div className="font-[family-name:var(--font-label)] text-[11px] text-muted-foreground mt-1">
-                  {isMk ? "Еднократно плаќање" : "One-time setup payment"}
+                <div className="font-mono text-[11px] text-muted-foreground mt-1">
+                  {isMk ? "Еднократно подесување" : "One-time setup investment"}
                 </div>
               </div>
 
               <button
                 type="button"
                 onClick={handleClaimAllInOne}
-                className="w-full btn-primary py-3 px-4 font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] font-semibold"
+                className="w-full btn-primary py-3.5 px-6 font-mono text-xs uppercase tracking-widest font-bold shadow-[0_0_20px_rgba(255,49,49,0.3)]"
               >
-                {isMk ? "Искористи All-in-One (€2,700)" : "Claim All-in-One (€2,700)"}
+                {isMk ? "Искористи All-in-One (€3,600)" : "Claim ALL IN ONE (€3,600)"}
               </button>
             </div>
           </div>
         </motion.div>
 
-        {/* 3D FLIP CARDS GRID SECTION */}
-        <div className="mt-12">
-          <div className="flex items-center justify-between mb-6">
-            <h3 className="text-[length:var(--text-h3)] leading-[1.1] font-normal text-foreground">
-              {isMk ? "Услуги со 3D интерактивни картички" : "Interactive 3D Service Cards"}
+        {/* 1. 3D FLIP CARDS GRID SECTION */}
+        <div>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+            <h3 className="text-[length:var(--text-h3)] leading-[1.1] font-bold text-foreground">
+              {isMk ? "Интерактивни 3D картички за сите услуги" : "Interactive 3D Service Cards"}
             </h3>
-            <span className="font-[family-name:var(--font-label)] text-[11px] text-muted-foreground uppercase flex items-center gap-1.5">
-              <span className="size-1.5 rounded-full bg-accent animate-pulse" />
-              {isMk ? "Кликнете за ротација 🔄" : "Click card to flip 🔄"}
+            <span className="font-mono text-xs text-muted-foreground uppercase flex items-center gap-2">
+              <span className="size-2 rounded-full bg-accent animate-pulse" />
+              {isMk ? "Кликнете 🔄 на картичката за ротација" : "Click 🔄 on card to flip back & forth"}
             </span>
           </div>
 
@@ -696,7 +782,7 @@ const PricingScopeColumns = ({
               return (
                 <div
                   key={service.id}
-                  className="perspective-1000 h-[33rem] w-full group cursor-pointer"
+                  className="perspective-1000 h-[34.5rem] w-full group cursor-pointer"
                   onClick={(e) => toggleFlip(service.id, e)}
                 >
                   <div
@@ -708,16 +794,19 @@ const PricingScopeColumns = ({
                     {/* FRONT FACE: ONE-TIME SETUP COST */}
                     <div
                       className={cn(
-                        "absolute inset-0 w-full h-full backface-hidden kit-card p-6 flex flex-col justify-between border transition-colors duration-300 bg-card/90",
+                        "absolute inset-0 w-full h-full backface-hidden p-6 flex flex-col justify-between border backdrop-blur-xl bg-gradient-to-b from-white/[0.05] via-card/90 to-black transition-all duration-300 shadow-xl",
                         isSetupSelected
-                          ? "border-accent bg-accent/5"
-                          : "border-foreground/15 hover:border-foreground/40"
+                          ? "border-accent shadow-[0_0_20px_rgba(255,49,49,0.25)] bg-accent/5"
+                          : "border-border/80 hover:border-border"
                       )}
                     >
+                      {/* Glossy top border light */}
+                      <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent pointer-events-none" />
+
                       <div>
                         {/* Header Badges */}
-                        <div className="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-foreground/10">
-                          <span className="font-[family-name:var(--font-label)] text-[10px] tracking-wider uppercase text-foreground/80 font-semibold flex items-center gap-1.5">
+                        <div className="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-border/60">
+                          <span className="font-mono text-[10px] tracking-widest uppercase text-foreground/90 font-bold flex items-center gap-1.5">
                             <span className="size-1.5 rounded-full bg-accent" />
                             {isMk ? "Еднократно подесување" : "One-Time Setup"}
                           </span>
@@ -725,8 +814,8 @@ const PricingScopeColumns = ({
                           <button
                             type="button"
                             onClick={(e) => toggleFlip(service.id, e)}
-                            className="px-2.5 py-1 font-[family-name:var(--font-label)] text-[10px] uppercase border border-foreground/20 hover:border-accent hover:text-accent bg-background/60 text-muted-foreground transition-colors flex items-center gap-1"
-                            title={isMk ? "Преминај на месечна опција" : "Flip to monthly package"}
+                            className="px-2.5 py-1 font-mono text-[10px] uppercase border border-border hover:border-accent hover:text-accent bg-black/60 text-muted-foreground transition-all flex items-center gap-1"
+                            title={isMk ? "Видете ја месечната претплата" : "View monthly subscription"}
                           >
                             <span>🔄</span>
                             <span>{isMk ? "Месечно" : "Monthly"}</span>
@@ -734,23 +823,23 @@ const PricingScopeColumns = ({
                         </div>
 
                         {/* Title & Price */}
-                        <h4 className="text-[length:var(--text-h3)] leading-[1.1] mb-2 font-normal text-foreground">
+                        <h4 className="text-[length:var(--text-h3)] leading-[1.15] mb-2 font-bold text-foreground">
                           {title}
                         </h4>
 
                         <div className="flex items-baseline gap-2 mb-4">
-                          <span className="text-3xl font-bold font-[family-name:var(--font-label)] text-foreground tracking-tight">
+                          <span className="text-3xl font-bold font-mono text-foreground tracking-tight">
                             {isMk ? service.setupPriceLabelMk : service.setupPriceLabelEn}
                           </span>
                           {service.setupPrice !== null && (
-                            <span className="font-[family-name:var(--font-label)] text-[10px] text-muted-foreground uppercase">
-                              {isMk ? "еднократно" : "one-time"}
+                            <span className="font-mono text-[10px] text-muted-foreground uppercase">
+                              {isMk ? "подесување" : "setup fee"}
                             </span>
                           )}
                         </div>
 
                         {/* Meta Specs */}
-                        <div className="grid grid-cols-2 gap-2 mb-4 p-2.5 bg-background/60 border border-foreground/10 font-[family-name:var(--font-label)] text-[11px]">
+                        <div className="grid grid-cols-2 gap-2 mb-4 p-2.5 bg-black/50 border border-border/80 font-mono text-[11px]">
                           <div>
                             <span className="text-muted-foreground block text-[9px] uppercase">{isMk ? "Капацитет" : "Scope"}</span>
                             <span className="font-medium text-foreground">{isMk ? service.pageCapacityMk : service.pageCapacityEn}</span>
@@ -775,7 +864,7 @@ const PricingScopeColumns = ({
                       <div>
                         {/* Optional Add-ons Note */}
                         {service.addonsNoteEn && (
-                          <p className="font-[family-name:var(--font-label)] text-[10px] text-muted-foreground/80 italic mb-4">
+                          <p className="font-mono text-[10px] text-muted-foreground/80 italic mb-4">
                             {isMk ? service.addonsNoteMk : service.addonsNoteEn}
                           </p>
                         )}
@@ -789,18 +878,18 @@ const PricingScopeColumns = ({
                               toggleServiceInBuilder(service, "setup");
                             }}
                             className={cn(
-                              "w-full py-2.5 px-4 font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] transition-all duration-200 border flex items-center justify-center gap-2",
+                              "w-full py-2.5 px-4 font-mono text-xs uppercase tracking-wider transition-all duration-200 border flex items-center justify-center gap-2",
                               isSetupSelected
-                                ? "bg-accent text-accent-foreground border-accent font-semibold"
-                                : "bg-background/80 border-foreground/20 text-foreground hover:bg-foreground hover:text-background"
+                                ? "bg-accent text-accent-foreground border-accent font-bold shadow-[0_0_15px_rgba(255,49,49,0.3)]"
+                                : "bg-white/[0.04] border-border text-foreground hover:bg-foreground hover:text-background"
                             )}
                           >
                             {isSetupSelected ? (
                               <>
-                                <svg className="size-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <svg className="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 13l4 4L19 7" />
                                 </svg>
-                                {isMk ? "Додадено во креатор" : "In Package Builder"}
+                                {isMk ? "Во креатор (Еднократно)" : "In Package Builder (Setup)"}
                               </>
                             ) : (
                               <>
@@ -816,9 +905,9 @@ const PricingScopeColumns = ({
                               e.stopPropagation();
                               handleOrderCustomPackage();
                             }}
-                            className="w-full btn-secondary py-2.5 px-4 font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase font-semibold"
+                            className="w-full btn-secondary py-2.5 px-4 font-mono text-xs uppercase font-bold"
                           >
-                            {isMk ? "Побарај прилагодена понуда" : "Request Custom Quote"}
+                            {isMk ? "Побарај понуда" : "Request Custom Quote"}
                           </button>
                         )}
                       </div>
@@ -827,25 +916,28 @@ const PricingScopeColumns = ({
                     {/* BACK FACE: MONTHLY SUBSCRIPTION PACKAGES */}
                     <div
                       className={cn(
-                        "absolute inset-0 w-full h-full backface-hidden rotate-y-180 kit-card p-6 flex flex-col justify-between border transition-colors duration-300 bg-card/95",
+                        "absolute inset-0 w-full h-full backface-hidden rotate-y-180 p-6 flex flex-col justify-between border backdrop-blur-xl bg-gradient-to-b from-white/[0.06] via-card/95 to-black transition-all duration-300 shadow-xl",
                         isMonthlySelected
-                          ? "border-accent bg-accent/5"
-                          : "border-foreground/20 hover:border-foreground/40"
+                          ? "border-accent shadow-[0_0_20px_rgba(255,49,49,0.25)] bg-accent/5"
+                          : "border-border/80 hover:border-border"
                       )}
                     >
+                      {/* Glossy top border light */}
+                      <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-accent/50 to-transparent pointer-events-none" />
+
                       <div>
                         {/* Header Badges */}
-                        <div className="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-foreground/10">
-                          <span className="font-[family-name:var(--font-label)] text-[10px] tracking-wider uppercase text-accent font-semibold flex items-center gap-1.5">
+                        <div className="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-border/60">
+                          <span className="font-mono text-[10px] tracking-widest uppercase text-accent font-bold flex items-center gap-1.5">
                             <span className="size-1.5 rounded-full bg-accent animate-pulse" />
-                            {isMk ? "Месечен пакет" : "Monthly Recurring"}
+                            {isMk ? "Месечна претплата" : "Monthly Subscription"}
                           </span>
 
                           <button
                             type="button"
                             onClick={(e) => toggleFlip(service.id, e)}
-                            className="px-2.5 py-1 font-[family-name:var(--font-label)] text-[10px] uppercase border border-foreground/20 hover:border-accent hover:text-accent bg-background/60 text-muted-foreground transition-colors flex items-center gap-1"
-                            title={isMk ? "Преминај на еднократно подесување" : "Flip to setup card"}
+                            className="px-2.5 py-1 font-mono text-[10px] uppercase border border-border hover:border-accent hover:text-accent bg-black/60 text-muted-foreground transition-all flex items-center gap-1"
+                            title={isMk ? "Видете го еднократното подесување" : "View one-time setup"}
                           >
                             <span>🔄</span>
                             <span>{isMk ? "Еднократно" : "Setup"}</span>
@@ -853,12 +945,12 @@ const PricingScopeColumns = ({
                         </div>
 
                         {/* Title & Monthly Price */}
-                        <h4 className="text-[length:var(--text-h3)] leading-[1.1] mb-2 font-normal text-foreground">
+                        <h4 className="text-[length:var(--text-h3)] leading-[1.15] mb-2 font-bold text-foreground">
                           {title}
                         </h4>
 
                         <div className="flex items-baseline gap-2 mb-4">
-                          <span className="text-3xl font-bold font-[family-name:var(--font-label)] text-foreground tracking-tight">
+                          <span className="text-3xl font-bold font-mono text-foreground tracking-tight">
                             {isMk ? service.monthlyPriceLabelMk : service.monthlyPriceLabelEn}
                           </span>
                         </div>
@@ -868,10 +960,12 @@ const PricingScopeColumns = ({
                           {isMk ? service.monthlyDescMk : service.monthlyDescEn}
                         </p>
 
-                        {/* Tier selection buttons if multi-tier */}
+                        {/* Multi-tier choices if present */}
                         {service.monthlyTiers && service.monthlyTiers.length > 0 && (
-                          <div className="mb-4 space-y-1.5">
-                            <span className="font-[family-name:var(--font-label)] text-[10px] uppercase text-muted-foreground block">{isMk ? "Изберете ниво:" : "Select tier:"}</span>
+                          <div className="mb-4 space-y-2">
+                            <span className="font-mono text-[10px] uppercase text-muted-foreground block font-bold">
+                              {isMk ? "Изберете ниво на претплата:" : "Select subscription tier:"}
+                            </span>
                             <div className="flex flex-wrap gap-1.5">
                               {service.monthlyTiers.map((tier, tIdx) => {
                                 const selectedKey = `${service.id}_monthly`;
@@ -889,13 +983,13 @@ const PricingScopeColumns = ({
                                       }
                                     }}
                                     className={cn(
-                                      "px-2.5 py-1 font-[family-name:var(--font-label)] text-[10px] transition-all border",
+                                      "px-3 py-1.5 font-mono text-[10px] transition-all border text-left",
                                       isMonthlySelected && currentTier === tIdx
-                                        ? "bg-accent text-accent-foreground border-accent font-semibold"
-                                        : "bg-background/60 border-foreground/20 text-muted-foreground hover:text-foreground"
+                                        ? "bg-accent text-accent-foreground border-accent font-bold shadow-[0_0_10px_rgba(255,49,49,0.3)]"
+                                        : "bg-white/[0.04] border-border text-muted-foreground hover:text-foreground"
                                     )}
                                   >
-                                    {isMk ? tier.labelMk : tier.labelEn} (€{tier.price})
+                                    <div>{isMk ? tier.labelMk : tier.labelEn} (€{tier.price}/mo)</div>
                                   </button>
                                 );
                               })}
@@ -905,8 +999,8 @@ const PricingScopeColumns = ({
 
                         {/* Difference Callout Note */}
                         {service.diffNoteEn && (
-                          <div className="p-3 bg-background/70 border border-foreground/10 text-[11px] leading-relaxed text-muted-foreground mb-4">
-                            <span className="font-[family-name:var(--font-label)] text-accent font-semibold block mb-0.5">
+                          <div className="p-3 bg-black/40 border border-border/80 text-[11px] leading-relaxed text-muted-foreground mb-4">
+                            <span className="font-mono text-accent font-bold block mb-0.5 text-[10px] uppercase">
                               {isMk ? "Разлика од еднократно:" : "Difference from setup:"}
                             </span>
                             {isMk ? service.diffNoteMk : service.diffNoteEn}
@@ -923,18 +1017,18 @@ const PricingScopeColumns = ({
                             toggleServiceInBuilder(service, "monthly");
                           }}
                           className={cn(
-                            "w-full py-2.5 px-4 font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] transition-all duration-200 border flex items-center justify-center gap-2",
+                            "w-full py-2.5 px-4 font-mono text-xs uppercase tracking-wider transition-all duration-200 border flex items-center justify-center gap-2",
                             isMonthlySelected
-                              ? "bg-accent text-accent-foreground border-accent font-semibold"
-                              : "bg-background/80 border-foreground/20 text-foreground hover:bg-foreground hover:text-background"
+                              ? "bg-accent text-accent-foreground border-accent font-bold shadow-[0_0_15px_rgba(255,49,49,0.3)]"
+                              : "bg-white/[0.04] border-border text-foreground hover:bg-foreground hover:text-background"
                           )}
                         >
                           {isMonthlySelected ? (
                             <>
-                              <svg className="size-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <svg className="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 13l4 4L19 7" />
                               </svg>
-                              {isMk ? "Додадено во креатор" : "In Package Builder"}
+                              {isMk ? "Во креатор (Месечно)" : "In Package Builder (Monthly)"}
                             </>
                           ) : (
                             <>
@@ -952,57 +1046,133 @@ const PricingScopeColumns = ({
           </div>
         </div>
 
-        {/* CLIENT PACKAGE BUILDER (LIVE CONFIGURATOR) */}
-        <div id="configurator" className="mt-16 kit-card p-6 lg:p-8 border border-foreground/20 relative">
-          <div className="mb-6 pb-6 border-b border-foreground/15">
-            <div className="flex items-center gap-2 mb-2">
-              <span className="size-1.5 rounded-full bg-accent animate-pulse" />
-              <p className="font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase text-accent tracking-[var(--label-tracking)] font-semibold">
-                {isMk ? "ФАЗА 2 – КРЕАТОР НА ПАКЕТ ВО РЕАЛНО ВРЕМЕ" : "STAGE 2 – LIVE PACKAGE BUILDER"}
+        {/* 4. CLIENT PACKAGE BUILDER & SUBSCRIPTION OPTIONS PANEL */}
+        <div id="configurator" className="relative border border-border/80 bg-gradient-to-b from-card/90 via-black/90 to-black p-6 lg:p-8 backdrop-blur-2xl shadow-2xl">
+          {/* Top Edge Reflective Line */}
+          <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent pointer-events-none" />
+
+          {/* Builder Title & Subscription Selector */}
+          <div className="mb-8 pb-6 border-b border-border/60 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div>
+              <div className="flex items-center gap-2 mb-2">
+                <span className="size-2 rounded-full bg-accent animate-pulse" />
+                <p className="font-mono text-xs uppercase text-accent tracking-widest font-bold">
+                  {isMk ? "ФАЗА 2 – КРЕАТОР НА ПАКЕТ ВО РЕАЛНО ВРЕМЕ" : "STAGE 2 – LIVE PACKAGE CALCULATOR"}
+                </p>
+              </div>
+              <h3 className="text-[length:var(--text-h2)] leading-[1.05] font-bold tracking-tight text-foreground">
+                {isMk ? "Вашиот прилагоден пакет" : "Client Package Builder"}
+              </h3>
+              <p className="text-xs text-muted-foreground mt-2 max-w-xl leading-relaxed">
+                {isMk 
+                  ? "Пресметката во живо ги раздвојува еднократните почетни трошоци од месечната претплата. Изберете модел за дополнителна заштеда."
+                  : "Live interactive calculator separating one-time setup fees from recurring subscriptions. Select a plan to unlock savings."}
               </p>
             </div>
-            <h3 className="text-[length:var(--text-h2)] leading-[1.05] font-normal tracking-[-0.03em]">
-              {isMk ? "Вашиот прилагоден пакет" : "Your Custom Package Summary"}
-            </h3>
-            <p className="text-xs text-muted-foreground mt-2 max-w-xl">
-              {isMk 
-                ? "Пресметката се ажурира во живо за да ги раздвои почетните еднократни трошоци од редовната месечна поддршка."
-                : "Real-time calculation separating initial setup costs from recurring monthly subscriptions."}
-            </p>
+
+            {/* 2. SUBSCRIPTION OPTIONS SELECTOR (Monthly / Annual Flex 20% / Annual Prepaid 40%) */}
+            <div className="shrink-0 p-4 border border-border/80 bg-black/40 backdrop-blur-md">
+              <span className="font-mono text-[10px] uppercase text-muted-foreground block mb-2 font-bold tracking-wider">
+                {isMk ? "Модел на претплата (Месечни трошоци):" : "Subscription Model (Recurring Only):"}
+              </span>
+
+              <div className="grid grid-cols-3 gap-2 font-mono text-xs">
+                {/* MONTHLY */}
+                <button
+                  type="button"
+                  onClick={() => setSubscriptionPlan("monthly")}
+                  className={cn(
+                    "p-2.5 border transition-all text-center flex flex-col items-center justify-center",
+                    subscriptionPlan === "monthly"
+                      ? "bg-accent text-accent-foreground border-accent font-bold shadow-[0_0_12px_rgba(255,49,49,0.3)]"
+                      : "bg-white/[0.03] border-border text-muted-foreground hover:text-foreground hover:border-foreground/30"
+                  )}
+                >
+                  <span className="font-bold text-[11px]">{isMk ? "Месечно" : "Monthly"}</span>
+                  <span className="text-[9px] opacity-80 mt-0.5">{isMk ? "Редовна цена" : "Regular Price"}</span>
+                </button>
+
+                {/* ANNUAL FLEX (-20%) */}
+                <button
+                  type="button"
+                  onClick={() => setSubscriptionPlan("flex")}
+                  className={cn(
+                    "p-2.5 border transition-all text-center flex flex-col items-center justify-center relative overflow-hidden",
+                    subscriptionPlan === "flex"
+                      ? "bg-accent text-accent-foreground border-accent font-bold shadow-[0_0_12px_rgba(255,49,49,0.3)]"
+                      : "bg-white/[0.03] border-border text-muted-foreground hover:text-foreground hover:border-foreground/30"
+                  )}
+                >
+                  <span className="font-bold text-[11px]">{isMk ? "Annual Flex" : "Annual Flex"}</span>
+                  <span className="text-[9px] font-bold text-accent-foreground/90 mt-0.5">-20% {isMk ? "Попуст" : "Off"}</span>
+                  <span className="text-[8px] opacity-75">{isMk ? "12м обврска" : "12mo commit"}</span>
+                </button>
+
+                {/* ANNUAL PREPAID (-40%) */}
+                <button
+                  type="button"
+                  onClick={() => setSubscriptionPlan("prepaid")}
+                  className={cn(
+                    "p-2.5 border transition-all text-center flex flex-col items-center justify-center relative overflow-hidden",
+                    subscriptionPlan === "prepaid"
+                      ? "bg-accent text-accent-foreground border-accent font-bold shadow-[0_0_12px_rgba(255,49,49,0.3)]"
+                      : "bg-white/[0.03] border-border text-muted-foreground hover:text-foreground hover:border-foreground/30"
+                  )}
+                >
+                  <span className="font-bold text-[11px]">{isMk ? "Annual Prepaid" : "Annual Prepaid"}</span>
+                  <span className="text-[9px] font-bold mt-0.5">-40% {isMk ? "Попуст" : "Off"}</span>
+                  <span className="text-[8px] opacity-75">{isMk ? "Однапред" : "Upfront"}</span>
+                </button>
+              </div>
+
+              <p className="font-mono text-[9px] text-muted-foreground/80 mt-2">
+                {isMk 
+                  ? "* Попустите се применуваат исклучиво на месечните претплати, не на еднократните подесувања."
+                  : "* Discounts apply only to recurring monthly subscriptions, never to setup fees."}
+              </p>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Selected items breakdown */}
             <div className="lg:col-span-7 flex flex-col gap-3">
+              <span className="font-mono text-[10px] uppercase text-muted-foreground font-bold tracking-wider mb-1">
+                {isMk ? "Избрани услуги и компоненти:" : "Selected Services & Components:"}
+              </span>
+
               {selectedCount === 0 ? (
-                <div className="p-8 text-center border border-dashed border-foreground/20 py-12 bg-background/40">
-                  <p className="text-muted-foreground font-[family-name:var(--font-label)] text-xs max-w-md mx-auto">
+                <div className="p-8 text-center border border-dashed border-border/80 py-12 bg-white/[0.01]">
+                  <p className="text-muted-foreground font-mono text-xs max-w-md mx-auto">
                     {isMk 
                       ? "Немате избрано услуги. Кликнете на копчето '+ Додај' на било која од 3D картичките погоре."
-                      : "No services selected. Click '+ Add' on any 3D flip card above to build your custom package."}
+                      : "No services selected. Click '+ Add Setup' or '+ Add Monthly' on any card above to build your custom package."}
                   </p>
                 </div>
               ) : (
                 Object.entries(selectedServices).map(([key, val]) => {
-                  const serviceId = key.replace(/_(setup|monthly)$/, "");
-                  const service = SERVICES_DATA.find(s => s.id === serviceId);
+                  const service = SERVICES_DATA.find(s => s.id === val.serviceId);
                   if (!service) return null;
 
                   const title = isMk ? service.titleMk : service.titleEn;
+
+                  // Compute discounted monthly price for item display if in monthly mode
+                  const itemDiscountedMonthlyPrice = val.mode === "monthly"
+                    ? val.price * (1 - recurringDiscountRate)
+                    : val.price;
 
                   return (
                     <motion.div
                       key={key}
                       initial={{ opacity: 0, y: 6 }}
                       animate={{ opacity: 1, y: 0 }}
-                      className="p-4 bg-background/60 border border-foreground/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                      className="p-4 bg-white/[0.03] border border-border/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4 backdrop-blur-md"
                     >
                       <div>
                         <div className="flex items-center gap-2 mb-1">
-                          <span className={cn("size-1.5 rounded-full", val.mode === "setup" ? "bg-accent" : "bg-foreground")} />
-                          <h4 className="font-medium text-sm text-foreground">{title}</h4>
+                          <span className={cn("size-2 rounded-full", val.mode === "setup" ? "bg-accent" : "bg-accent/80")} />
+                          <h4 className="font-bold text-sm text-foreground">{title}</h4>
                         </div>
-                        <span className="font-[family-name:var(--font-label)] text-[10px] text-muted-foreground uppercase">
+                        <span className="font-mono text-[10px] text-muted-foreground uppercase">
                           {val.mode === "setup" 
                             ? (isMk ? "Еднократно подесување" : "One-Time Setup")
                             : (isMk ? "Месечна претплата" : "Monthly Subscription")}
@@ -1012,7 +1182,7 @@ const PricingScopeColumns = ({
                       <div className="flex items-center gap-3">
                         {/* Tier Selector if available */}
                         {val.mode === "monthly" && service.monthlyTiers && service.monthlyTiers.length > 0 && (
-                          <div className="flex items-center gap-1 bg-card p-1 border border-foreground/15 font-[family-name:var(--font-label)] text-[10px]">
+                          <div className="flex items-center gap-1 bg-black/60 p-1 border border-border/80 font-mono text-[10px]">
                             {service.monthlyTiers.map((tItem, idx) => (
                               <button
                                 key={idx}
@@ -1021,7 +1191,7 @@ const PricingScopeColumns = ({
                                 className={cn(
                                   "px-2 py-0.5 transition-colors",
                                   val.tierIndex === idx
-                                    ? "bg-accent text-accent-foreground font-semibold"
+                                    ? "bg-accent text-accent-foreground font-bold"
                                     : "text-muted-foreground hover:text-foreground"
                                 )}
                               >
@@ -1031,14 +1201,27 @@ const PricingScopeColumns = ({
                           </div>
                         )}
 
-                        <span className="font-[family-name:var(--font-label)] text-sm font-bold text-foreground min-w-[70px] text-right">
-                          €{val.price}{val.mode === "monthly" ? "/mo" : ""}
-                        </span>
+                        <div className="text-right min-w-[90px]">
+                          {val.mode === "monthly" && recurringDiscountRate > 0 ? (
+                            <div>
+                              <span className="font-mono text-xs line-through text-muted-foreground block">
+                                €{val.price}/mo
+                              </span>
+                              <span className="font-mono text-sm font-bold text-accent block">
+                                €{itemDiscountedMonthlyPrice.toFixed(0)}/mo
+                              </span>
+                            </div>
+                          ) : (
+                            <span className="font-mono text-sm font-bold text-foreground block">
+                              €{val.price}{val.mode === "monthly" ? "/mo" : ""}
+                            </span>
+                          )}
+                        </div>
 
                         <button
                           type="button"
                           onClick={() => removeBuilderItem(key)}
-                          className="text-muted-foreground hover:text-accent p-1 transition-colors font-[family-name:var(--font-label)] text-xs"
+                          className="text-muted-foreground hover:text-accent p-1 transition-colors font-mono text-xs"
                           title="Remove item"
                         >
                           ✕
@@ -1050,35 +1233,79 @@ const PricingScopeColumns = ({
               )}
             </div>
 
-            {/* Total investment summary box */}
+            {/* TOTAL INVESTMENT CALCULATOR SUMMARY */}
             <div className="lg:col-span-5">
-              <div className="p-6 border border-foreground/20 bg-background/80 flex flex-col gap-4">
-                <div className="flex items-center justify-between border-b border-foreground/15 pb-3">
-                  <h4 className="font-normal text-sm font-[family-name:var(--font-label)] uppercase text-foreground">{isMk ? "Вкупен преглед" : "Investment Totals"}</h4>
-                  <span className="font-[family-name:var(--font-label)] text-[10px] bg-accent/20 text-accent px-2 py-0.5 font-bold uppercase">
-                    {selectedCount} {isMk ? "услуги" : "items"}
+              <div className="p-6 border border-border/80 bg-black/60 flex flex-col gap-5 backdrop-blur-xl shadow-xl">
+                
+                <div className="flex items-center justify-between border-b border-border/60 pb-3">
+                  <h4 className="font-bold text-xs font-mono uppercase tracking-wider text-foreground">
+                    {isMk ? "Вкупна пресметка" : "Investment Summary"}
+                  </h4>
+                  <span className="font-mono text-[10px] bg-accent/20 text-accent border border-accent/30 px-2.5 py-0.5 font-bold uppercase">
+                    {selectedCount} {isMk ? "услуги" : "selected"}
                   </span>
                 </div>
 
-                <div className="space-y-3">
-                  {/* One-time Total */}
-                  <div className="p-3.5 bg-card border border-foreground/15">
-                    <p className="font-[family-name:var(--font-label)] text-[10px] uppercase text-muted-foreground mb-1">
-                      {isMk ? "Вкупно еднократна инвестиција" : "Initial One-Time Investment"}
+                <div className="space-y-3 font-mono">
+                  {/* ONE-TIME SETUP COSTS TOTAL */}
+                  <div className="p-4 bg-black/80 border border-border/80">
+                    <p className="text-[10px] uppercase text-muted-foreground mb-1 font-bold">
+                      {isMk ? "Вкупно еднократна инвестиција (Подесување):" : "Initial One-Time Setup Total:"}
                     </p>
-                    <p className="text-3xl font-bold font-[family-name:var(--font-label)] tracking-tight text-foreground">
+                    <p className="text-3xl font-bold tracking-tight text-foreground">
                       €{totalOneTime.toLocaleString()}
                     </p>
                   </div>
 
-                  {/* Monthly Total */}
-                  <div className="p-3.5 bg-card border border-foreground/15">
-                    <p className="font-[family-name:var(--font-label)] text-[10px] uppercase text-muted-foreground mb-1">
-                      {isMk ? "Вкупно месечна претплата" : "Monthly Recurring Investment"}
-                    </p>
-                    <p className="text-3xl font-bold font-[family-name:var(--font-label)] tracking-tight text-foreground">
-                      €{totalMonthly.toLocaleString()}<span className="text-xs font-normal text-muted-foreground"> {isMk ? "/месец" : "/month"}</span>
-                    </p>
+                  {/* RECURRING MONTHLY TOTAL */}
+                  <div className="p-4 bg-black/80 border border-border/80 relative overflow-hidden">
+                    <div className="flex items-center justify-between mb-1">
+                      <p className="text-[10px] uppercase text-muted-foreground font-bold">
+                        {isMk ? "Вкупно месечна претплата:" : "Monthly Recurring Total:"}
+                      </p>
+
+                      {recurringDiscountRate > 0 && (
+                        <span className="text-[9px] font-bold text-accent uppercase bg-accent/15 px-1.5 py-0.5">
+                          -{recurringDiscountRate * 100}% {subscriptionPlan === "flex" ? "Flex" : "Prepaid"}
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="flex items-baseline gap-2">
+                      {recurringDiscountRate > 0 && (
+                        <span className="text-sm line-through text-muted-foreground font-semibold">
+                          €{baseMonthlyTotal.toLocaleString()}/mo
+                        </span>
+                      )}
+                      <span className="text-3xl font-bold tracking-tight text-foreground">
+                        €{discountedMonthlyTotal.toLocaleString()}
+                        <span className="text-xs font-normal text-muted-foreground"> {isMk ? "/месец" : "/month"}</span>
+                      </span>
+                    </div>
+
+                    {/* Annual Savings Pill */}
+                    {annualSavings > 0 && (
+                      <div className="mt-2 pt-2 border-t border-border/60 text-[10px] text-accent font-bold flex items-center justify-between">
+                        <span>{isMk ? "Годишна заштеда со оваа опција:" : "Annual Plan Savings:"}</span>
+                        <span>€{annualSavings.toLocaleString()} / year</span>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* COMBINED FIRST PAYMENT / INVESTMENT SUMMARY */}
+                  <div className="p-4 bg-white/[0.04] border border-accent/40">
+                    <div className="flex justify-between items-center text-[10px] uppercase text-muted-foreground font-bold mb-1">
+                      <span>{isMk ? "Прва уплата при започнување:" : "First Payment Required:"}</span>
+                      <span className="text-accent">{subscriptionPlan.toUpperCase()}</span>
+                    </div>
+                    <div className="text-2xl font-bold text-foreground">
+                      €{firstPaymentTotal.toLocaleString()}
+                    </div>
+                    <div className="text-[9px] text-muted-foreground mt-1 leading-snug">
+                      {subscriptionPlan === "prepaid"
+                        ? (isMk ? "* Вклучува 100% еднократно подесување + целосна 1-годишна претплата со 40% попуст." : "* Includes setup + full 1-year upfront subscription (40% off).")
+                        : (isMk ? "* Вклучува 100% еднократно подесување + прв месец претплата." : "* Includes setup + first month recurring payment.")}
+                    </div>
                   </div>
                 </div>
 
@@ -1086,18 +1313,18 @@ const PricingScopeColumns = ({
                   <button
                     type="button"
                     onClick={handleOrderCustomPackage}
-                    className="w-full btn-primary py-3 px-4 font-[family-name:var(--font-label)] text-[length:var(--text-label)] uppercase font-semibold"
+                    className="w-full btn-primary py-3.5 px-4 font-mono text-xs uppercase font-bold tracking-wider shadow-[0_0_20px_rgba(255,49,49,0.3)]"
                   >
-                    {isMk ? "Порачај прилагоден пакет" : "Order Custom Package"}
+                    {isMk ? "Порачај го овој пакет" : "Submit Custom Package"}
                   </button>
 
                   {selectedCount > 0 && (
                     <button
                       type="button"
                       onClick={resetBuilder}
-                      className="w-full py-1.5 font-[family-name:var(--font-label)] text-[10px] uppercase text-muted-foreground hover:text-foreground transition-colors text-center"
+                      className="w-full py-2 font-mono text-[10px] uppercase text-muted-foreground hover:text-foreground transition-colors text-center"
                     >
-                      {isMk ? "Ресетирај го изборот" : "Reset Selection"}
+                      {isMk ? "Ресетирај ги сите избори" : "Reset All Selections"}
                     </button>
                   )}
                 </div>
@@ -1105,6 +1332,16 @@ const PricingScopeColumns = ({
             </div>
           </div>
         </div>
+
+        {/* 5. FOOTER BANNER BELOW PRICING SECTION */}
+        <div className="p-6 border border-border/80 bg-white/[0.02] backdrop-blur-md text-center">
+          <p className="font-mono text-xs lg:text-sm text-foreground/90 font-medium">
+            {isMk
+              ? "Заштедете до 40% со годишна претплата. Изберете флексибилни месечни плаќања или платете однапред за максимална заштеда."
+              : "Save up to 40% with an annual subscription. Choose flexible monthly payments or pay upfront to maximize your savings."}
+          </p>
+        </div>
+
       </div>
     </section>
   );
