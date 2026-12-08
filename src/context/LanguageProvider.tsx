@@ -5,6 +5,10 @@ import { LanguageContext } from './LanguageContext';
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [language, setLanguageState] = useState<Language>(() => {
     if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      const urlLang = params.get('lang') as Language;
+      if (urlLang === 'mk' || urlLang === 'en') return urlLang;
+
       const saved = localStorage.getItem('webnex_lang') as Language;
       if (saved === 'mk' || saved === 'en') return saved;
     }
@@ -31,7 +35,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       updateMetaDescription("WEBNEX is a creative digital agency offering strategy, web development, SEO, and social media marketing.");
     }
 
-    updateHreflangTags();
+    updateHreflangTags(language);
   }, [language]);
 
   const t = (key: TranslationKey): string => {
@@ -55,7 +59,12 @@ function updateMetaDescription(description: string) {
   meta.setAttribute('content', description);
 }
 
-function updateHreflangTags() {
+function updateHreflangTags(currentLang: Language) {
+  if (typeof window === 'undefined') return;
+
+  const origin = window.location.origin;
+  const pathname = window.location.pathname;
+
   let mkTag = document.querySelector('link[hreflang="mk"]') as HTMLLinkElement | null;
   if (!mkTag) {
     mkTag = document.createElement('link');
@@ -63,7 +72,7 @@ function updateHreflangTags() {
     mkTag.setAttribute('hreflang', 'mk');
     document.head.appendChild(mkTag);
   }
-  mkTag.setAttribute('href', window.location.origin + window.location.pathname);
+  mkTag.setAttribute('href', origin + pathname);
 
   let enTag = document.querySelector('link[hreflang="en"]') as HTMLLinkElement | null;
   if (!enTag) {
@@ -72,5 +81,22 @@ function updateHreflangTags() {
     enTag.setAttribute('hreflang', 'en');
     document.head.appendChild(enTag);
   }
-  enTag.setAttribute('href', window.location.origin + window.location.pathname + '?lang=en');
+  enTag.setAttribute('href', origin + pathname + '?lang=en');
+
+  let defaultTag = document.querySelector('link[hreflang="x-default"]') as HTMLLinkElement | null;
+  if (!defaultTag) {
+    defaultTag = document.createElement('link');
+    defaultTag.setAttribute('rel', 'alternate');
+    defaultTag.setAttribute('hreflang', 'x-default');
+    document.head.appendChild(defaultTag);
+  }
+  defaultTag.setAttribute('href', origin + pathname);
+
+  let canonicalTag = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+  if (!canonicalTag) {
+    canonicalTag = document.createElement('link');
+    canonicalTag.setAttribute('rel', 'canonical');
+    document.head.appendChild(canonicalTag);
+  }
+  canonicalTag.setAttribute('href', origin + pathname + (currentLang === 'en' ? '?lang=en' : ''));
 }
