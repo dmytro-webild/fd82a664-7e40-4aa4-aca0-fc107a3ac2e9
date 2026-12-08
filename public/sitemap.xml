@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://getwebnex.com/</loc>
+    <xhtml:link rel="alternate" hreflang="mk" href="https://getwebnex.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getwebnex.com/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getwebnex.com/"/>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://getwebnex.com/?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="mk" href="https://getwebnex.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getwebnex.com/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getwebnex.com/"/>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://getwebnex.com/services</loc>
+    <xhtml:link rel="alternate" hreflang="mk" href="https://getwebnex.com/services"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getwebnex.com/services?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getwebnex.com/services"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://getwebnex.com/services?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="mk" href="https://getwebnex.com/services"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getwebnex.com/services?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getwebnex.com/services"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://getwebnex.com/pricing</loc>
+    <xhtml:link rel="alternate" hreflang="mk" href="https://getwebnex.com/pricing"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getwebnex.com/pricing?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getwebnex.com/pricing"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://getwebnex.com/pricing?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="mk" href="https://getwebnex.com/pricing"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getwebnex.com/pricing?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getwebnex.com/pricing"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+</urlset>
